@@ -180,7 +180,7 @@ export default function PesananMasuk() {
                                 <ChevronLeft size={18} />
                             </button>
 
-                            {/* loop menggunakan visiblePages hasil ksadalkulasi maksimal 6 item */}
+                            {/* loop menggunakan visiblePages hasil ksadalkulasi madwksimal 6 item */}
                             {visiblePages.map((page) => (
                                 <button
                                     key={page}
