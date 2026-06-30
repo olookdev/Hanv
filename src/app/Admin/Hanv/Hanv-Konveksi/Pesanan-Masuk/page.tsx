@@ -1,0 +1,188 @@
+"use client";
+
+import { useState } from "react";
+import NavbarAdmin from "@/app/components/Admin/navbarAdmin";
+import SidebarAdmin from "@/app/components/Admin/sidebarAdmin";
+import {
+    Check,
+    X,
+    Eye,
+    ChevronLeft,
+    ChevronRight, Search, ChevronDown, SlidersHorizontal
+} from "lucide-react";
+
+interface Order {
+    id: number;
+    tanggal: string;
+    nama: string;
+    instansi: string;
+    kontak: string;
+    produk: string;
+    qty: number;
+}
+
+export default function PesananMasuk() {
+    const data: Order[] = [
+        {
+            id: 1,
+            tanggal: "10/10/2001",
+            nama: "Nama",
+            instansi: "Insransi",
+            kontak: "Kontak",
+            produk: "Produk",
+            qty: 100,
+        },
+
+    ];
+    const ITEMS_PER_PAGE = 8;
+
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const totalPages = Math.ceil(
+        data.length / ITEMS_PER_PAGE
+    );
+
+    const paginatedData = data.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+    );
+
+    const maxPagesToShow = 6;
+    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+    let endPage = startPage + maxPagesToShow - 1;
+
+    if (endPage > totalPages) {
+        endPage = totalPages;
+        startPage = Math.max(1, endPage - maxPagesToShow + 1);
+    }
+
+    const visiblePages = Array.from(
+        { length: endPage - startPage + 1 },
+        (_, index) => startPage + index
+    );
+    return (
+        <main className="bg-[#fafafa] min-h-screen text-gray-800">
+            <NavbarAdmin />
+
+            <SidebarAdmin />
+
+            <section className="flex-1 lg:pl-55 pt-10 min-h-screen transition-all duration-300">
+                <div className="px-2 py-4 sm:p-6 md:p-8">
+
+                    <div className="mb-6">
+                        <h1 className="text-2xl font-bold tracking-tight text-gray-900">Pesanan Masuk</h1>
+                        <p className="text-sm text-gray-500 mt-1">Kelola dan proses semua orderan konveksi yang masuk dari pelanggan.</p>
+                    </div>
+
+                    <div className="flex gap-x-4 justify-between">
+                        <div className="relative w-full sm:w-80 group">
+                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400 group-focus-within:text-[#1a1a1a] transition-colors duration-200">
+                                <Search size={18} />
+                            </span>
+                            <input
+                                type="text"
+                                placeholder="Cari..."
+                                className="w-full rounded-lg pl-10 pr-4 py-2 bg-white border border-gray-500 text-sm text-[#1a1a1a] placeholder-gray-400 focus:outline-none focus:border-[#1a1a1a] focus:ring-1 focus:ring-[#1a1a1a] transition-all duration-200 shadow-sm"
+                            />
+                        </div>
+                        <button className="flex items-center justify-between w-30 sm:w-40 px-4 py-2 bg-white rounded-lg border border-gray-500 text-sm font-medium text-[#1a1a1a] hover:border-[#1a1a1a] hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-[#1a1a1a] transition-all duration-200 shadow-sm cursor-pointer">
+                            <div className="flex items-center gap-2">
+                                <SlidersHorizontal size={16} className="text-gray-400" />
+                                <span>Filter</span>
+                            </div>
+                            <ChevronDown size={16} className="text-gray-400 transition-transform duration-200 group-hover:translate-y-0.5" />
+                        </button>
+                    </div>
+
+                    <div className="w-full pt-10">
+                        {/* FIX TINGGI MINIMAL: Ditambahkan kelas h-[530px] (bisa Anda sesuaikan) */}
+                        <div className="overflow-x-auto shadow-lg min-h-132.5 flex flex-col justify-between bg-white rounded-lg">
+                            <table className="w-full min-w-225">
+                                <thead>
+                                    <tr className="bg-[#F06A00] text-white">
+                                        <th className="rounded-tl-lg border-b border-[#1a1a1a] px-3 py-4 text-center">No</th>
+                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Tanggal</th>
+                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Nama</th>
+                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Instansi</th>
+                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Kontak</th>
+                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Produk</th>
+                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">QTY</th>
+                                        <th className="rounded-tr-lg border-b border-[#1a1a1a] px-3 py-4 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {paginatedData.map((item, index) => (
+                                        <tr key={item.id} className="h-14.25">
+                                            <td className="border-b border-gray-400 p-4 text-center">
+                                                {(currentPage - 1) * ITEMS_PER_PAGE + index + 1}
+                                            </td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.tanggal}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.nama}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.instansi}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.kontak}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.produk}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center font-semibold">{item.qty}</td>
+                                            <td className="border-b border-gray-400 p-4">
+                                                <div className="flex justify-center gap-3">
+                                                    <button className="hover:scale-110 transition">
+                                                        <Eye size={18} className="text-gray-800" />
+                                                    </button>
+                                                    <button className="hover:scale-110 transition">
+                                                        <Check size={18} className="text-gray-800" />
+                                                    </button>
+                                                    <button className="hover:scale-110 transition">
+                                                        <X size={18} className="text-red-500" />
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+
+                                    {/* DI SINI DIUBAH: Baris pengisi kosong juga dibuat sebaris utuh */}
+                                    {paginatedData.length < ITEMS_PER_PAGE &&
+                                        Array.from({ length: ITEMS_PER_PAGE - paginatedData.length }).map((_, i) => (
+                                            <tr key={`empty-${i}`} className="h-14.25"><td colSpan={8} className="border-b border-transparent">&nbsp;</td></tr>
+                                        ))
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {/* PAGINATION PANEL */}
+                        <div className="mt-4 flex justify-center items-center gap-2">
+                            <button
+                                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                                disabled={currentPage === 1}
+                                className="h-10 w-10 rounded border shadow-sm bg-white flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                            >
+                                <ChevronLeft size={18} />
+                            </button>
+
+                            {/* loop menggunakan visiblePages hasil kalkulasi maksimal 6 item */}
+                            {visiblePages.map((page) => (
+                                <button
+                                    key={page}
+                                    onClick={() => setCurrentPage(page)}
+                                    className={`h-10 w-10 rounded border shadow-sm font-semibold transition cursor-pointer
+                                ${currentPage === page ? "bg-[#F06A00] text-white" : "bg-white"}`}
+                                >
+                                    {page}
+                                </button>
+                            ))}
+
+                            <button
+                                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                                disabled={currentPage === totalPages}
+                                className="h-10 w-10 rounded border shadow-sm bg-white flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                            >
+                                <ChevronRight size={18} />
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    );
+}

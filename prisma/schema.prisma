@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Order {
+  id              String   @id @default(cuid())
+
+  namaPemesan     String
+  namaInstansi    String?
+  nomorTelepon    String
+
+  sablonBordir    String
+  kodeWarna       String?
+  jenisFont       String?
+  kancing         String?
+  resleting       String?
+  furing          String?
+  kantong         String?
+  linkDesain      String?
+  keterangan      String?
+
+  kategori        String
+  produk          String
+  qtyMerch        Int?
+
+  // STATUS
+  status          OrderStatus @default(PENDING)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  items           OrderItem[]
+  personalData    PersonalData[]
+}
+
+enum OrderStatus {
+  PENDING
+  APPROVED
+  FINISHED
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id])
+
+  lengan    String? // Pendek / Panjang / Bolong (null kalau merch)
+  ukuran    String  // XS, S, M, custom name
+
+  qty       Int     @default(1)
+
+  @@index([orderId])
+}
+
+model PersonalData {
+  id        String @id @default(cuid())
+
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id])
+
+  lengan    String?
+  ukuran    String?
+
+  nama      String?
+  nomor     String?
+  jabatan   String?
+
+  itemIndex Int? // opsional kalau mau mapping ke row frontend
+
+  @@index([orderId])
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
