@@ -3,14 +3,17 @@
 import { useEffect, useState } from "react";
 import NavbarAdmin from "@/app/components/Admin/navbarAdmin";
 import SidebarAdmin from "@/app/components/Admin/sidebarAdmin";
-
+import DetailPesanan from "@/app/components/Admin/detailPesanan";
 import {
     Check,
     X,
     Eye,
     ChevronLeft,
-    ChevronRight, Search, ChevronDown, SlidersHorizontal
+    ChevronRight, Search, ChevronDown, SlidersHorizontal,
+    LoaderCircle
 } from "lucide-react";
+
+
 
 type Order = {
     id: string;
@@ -30,6 +33,12 @@ type Order = {
 export default function PesananMasuk() {
     const [data, setData] = useState<Order[]>([]);
     const [loading, setLoading] = useState(true);
+    const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [selectedOrder, setSelectedOrder] = useState<any>(null);
+
+    const [openDetail, setOpenDetail] = useState(false);
+
+    const [loadingId, setLoadingId] = useState<string | null>(null);
 
     useEffect(() => {
         fetchOrders();
@@ -37,7 +46,7 @@ export default function PesananMasuk() {
 
     async function fetchOrders() {
         try {
-            const res = await fetch("/api/pesananMasuk");
+            const res = await fetch("/api/order");
 
             const json = await res.json();
 
@@ -81,13 +90,92 @@ export default function PesananMasuk() {
         { length: endPage - startPage + 1 },
         (_, index) => startPage + index
     );
+
+    async function handleDelete(id: string) {
+        const confirmDelete = window.confirm(
+            "Yakin ingin menghapus pesanan ini?"
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+            setDeletingId(id);
+
+            const res = await fetch(`/api/order/${id}`, {
+                method: "DELETE",
+            });
+
+            const json = await res.json();
+
+            if (json.success) {
+                await fetchOrders();
+            } else {
+                alert("Gagal menghapus");
+            }
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setDeletingId(null);
+        }
+    }
+
+    async function handleApprove(id: string) {
+        const confirmApprove = window.confirm(
+            "Terima pesanan ini?"
+        );
+
+        if (!confirmApprove) return;
+
+        try {
+            const res = await fetch(`/api/order/${id}/diterima`, {
+                method: "PATCH",
+            });
+
+            const json = await res.json();
+
+            if (json.success) {
+                fetchOrders();
+            } else {
+                alert(json.message);
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Terjadi kesalahan");
+        }
+    }
+
+    const handleDetail = async (id: string) => {
+        try {
+            setLoadingId(id);
+
+            const res = await fetch(`/api/order/${id}`);
+
+            const json = await res.json();
+
+            if (!json.success) {
+                alert("Gagal mengambil detail pesanan.");
+                return;
+            }
+
+            setSelectedOrder(json.data);
+
+            setOpenDetail(true);
+        } catch (error) {
+            console.error(error);
+
+            alert("Terjadi kesalahan.");
+        } finally {
+            setLoadingId(null);
+        }
+    };
+
     return (
         <main className="bg-[#fafafa] min-h-screen text-gray-800">
             <NavbarAdmin />
 
             <SidebarAdmin />
 
-            <section className="flex-1 lg:pl-55 pt-10 min-h-screen transition-all duration-300">
+            <section className="flex-1 lg:pl-65 pt-15 min-h-screen transition-all duration-300">
                 <div className="px-2 py-4 sm:p-6 md:p-8">
 
                     <div className="mb-6">
@@ -146,13 +234,38 @@ export default function PesananMasuk() {
                                             <td className="border-b border-gray-400 p-4 text-center font-semibold">{getTotalQty(item)}</td>
                                             <td className="border-b border-gray-400 p-4">
                                                 <div className="flex justify-center gap-3">
-                                                    <button className="hover:scale-110 transition">
-                                                        <Eye size={18} className="text-gray-800" />
+                                                    <button
+                                                        onClick={() => handleDetail(item.id)}
+                                                    >
+
+                                                        {loadingId === item.id ? (
+
+                                                            <LoaderCircle
+                                                                size={18}
+                                                                className="animate-spin text-blue-600"
+                                                            />
+
+                                                        ) : (
+
+                                                            <Eye
+                                                                size={18}
+                                                                className="text-blue-600"
+                                                            />
+
+                                                        )}
+
                                                     </button>
-                                                    <button className="hover:scale-110 transition">
-                                                        <Check size={18} className="text-gray-800" />
+                                                    <button
+                                                        onClick={() => handleApprove(item.id)}
+                                                        className="hover:scale-110 transition cursor-pointer"
+                                                    >
+                                                        <Check size={18} className="text-green-600" />
                                                     </button>
-                                                    <button className="hover:scale-110 transition">
+                                                    <button
+                                                        onClick={() => handleDelete(item.id)}
+                                                        disabled={deletingId === item.id}
+                                                        className="hover:scale-110 transition disabled:opacity-50 cursor-pointer"
+                                                    >
                                                         <X size={18} className="text-red-500" />
                                                     </button>
                                                 </div>
@@ -160,7 +273,6 @@ export default function PesananMasuk() {
                                         </tr>
                                     ))}
 
-                                    {/* DI SINI DIUBAH: Baris pengisi kosong juga dibuat sebaris utuh */}
                                     {paginatedData.length < ITEMS_PER_PAGE &&
                                         Array.from({ length: ITEMS_PER_PAGE - paginatedData.length }).map((_, i) => (
                                             <tr key={`empty-${i}`} className="h-14.25"><td colSpan={8} className="border-b border-transparent">&nbsp;</td></tr>
@@ -180,7 +292,6 @@ export default function PesananMasuk() {
                                 <ChevronLeft size={18} />
                             </button>
 
-                            {/* loop menggunakan visibdwalePages hasil ksadalkulasi madwksimal 6 item */}
                             {visiblePages.map((page) => (
                                 <button
                                     key={page}
@@ -204,6 +315,14 @@ export default function PesananMasuk() {
 
                 </div>
             </section>
+            <DetailPesanan
+                open={openDetail}
+                order={selectedOrder}
+                onClose={() => {
+                    setOpenDetail(false);
+                    setSelectedOrder(null);
+                }}
+            />
         </main>
     );
 }

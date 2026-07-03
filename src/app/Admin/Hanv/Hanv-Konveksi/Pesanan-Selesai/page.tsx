@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import NavbarAdmin from "@/app/components/Admin/navbarAdmin";
 import SidebarAdmin from "@/app/components/Admin/sidebarAdmin";
 import {
@@ -10,92 +10,50 @@ import {
     ChevronLeft,
     ChevronRight, Search, ChevronDown, SlidersHorizontal
 } from "lucide-react";
+import { button } from "framer-motion/client";
 
-interface Order {
-    id: number;
-    tanggal: string;
-    nama: string;
-    instansi: string;
-    kontak: string;
+type Order = {
+    id: string;
+    createdAt: string;
+    namaPemesan: string;
+    namaInstansi: string | null;
+    nomorTelepon: string;
     produk: string;
-    qty: number;
-}
+    qtyMerch: number | null;
+    items: {
+        qty: number;
+    }[];
+};
 
 export default function PesananSelesai() {
-    const data: Order[] = [
-        {
-            id: 1,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 2,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 3,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 4,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 5,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 6,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 7,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-        {
-            id: 8,
-            tanggal: "10/10/2001",
-            nama: "Nama",
-            instansi: "Insransi",
-            kontak: "Kontak",
-            produk: "Produk",
-            qty: 100,
-        },
-    ];
+    const [data, setData] = useState<Order[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [deletingId, setDeletingId] = useState<string | null>(null);
+
+    useEffect(() => {
+        fetchOrders();
+    }, []);
+
+    async function fetchOrders() {
+        try {
+            const res = await fetch("/api/order/selesai");
+
+            const json = await res.json();
+
+            setData(json.data);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    const getTotalQty = (order: Order) => {
+        if (order.qtyMerch) return order.qtyMerch;
+
+        return order.items.reduce(
+            (total, item) => total + item.qty,
+            0
+        );
+    };
     const ITEMS_PER_PAGE = 8;
 
     const [currentPage, setCurrentPage] = useState(1);
@@ -122,6 +80,35 @@ export default function PesananSelesai() {
         { length: endPage - startPage + 1 },
         (_, index) => startPage + index
     );
+
+
+    async function handleDelete(id: string) {
+        const confirmDelete = window.confirm(
+            "Yakin ingin menghapus pesanan ini?"
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+            setDeletingId(id);
+
+            const res = await fetch(`/api/order/${id}`, {
+                method: "DELETE",
+            });
+
+            const json = await res.json();
+
+            if (json.success) {
+                await fetchOrders();
+            } else {
+                alert("Gagal menghapus");
+            }
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setDeletingId(null);
+        }
+    }
     return (
         <main className="bg-[#fafafa] min-h-screen text-gray-800">
             <NavbarAdmin />
@@ -179,21 +166,23 @@ export default function PesananSelesai() {
                                             <td className="border-b border-gray-400 p-4 text-center">
                                                 {(currentPage - 1) * ITEMS_PER_PAGE + index + 1}
                                             </td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.tanggal}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.nama}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.instansi}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.kontak}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">  {new Date(item.createdAt).toLocaleDateString("id-ID")}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.namaPemesan}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.namaInstansi ?? "-"}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center">{item.nomorTelepon}</td>
                                             <td className="border-b border-gray-400 p-4 text-center">{item.produk}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center font-semibold">{item.qty}</td>
+                                            <td className="border-b border-gray-400 p-4 text-center font-semibold">{getTotalQty(item)}</td>
                                             <td className="border-b border-gray-400 p-4">
                                                 <div className="flex justify-center gap-3">
                                                     <button className="hover:scale-110 transition">
                                                         <Eye size={18} className="text-gray-800" />
                                                     </button>
-                                                    <button className="hover:scale-110 transition">
-                                                        <Check size={18} className="text-gray-800" />
-                                                    </button>
-                                                    <button className="hover:scale-110 transition">
+
+                                                    <button
+                                                        onClick={() => handleDelete(item.id)}
+                                                        disabled={deletingId === item.id}
+                                                        className="hover:scale-110 transition disabled:opacity-50 cursor-pointer"
+                                                    >
                                                         <X size={18} className="text-red-500" />
                                                     </button>
                                                 </div>

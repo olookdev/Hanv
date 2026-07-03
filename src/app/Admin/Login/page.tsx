@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie"; // 1. Import library cookie
+
 
 export default function LoginPage() {
     const router = useRouter();
@@ -33,6 +33,7 @@ export default function LoginPage() {
 
             const res = await fetch("/api/login", {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json",
                 },
@@ -47,16 +48,6 @@ export default function LoginPage() {
             if (!data.success) {
                 triggerToast(data.message || "Username atau password salah!", "error");
                 return;
-            }
-
-            // 2. SIMPAN TOKEN KE COOKIES
-            // Asumsi API Anda mengembalikan property token (misal: data.token)
-            if (data.token) {
-                // Menyimpan token yang akan kedaluwarsa dalam 1 hari (bisa disesuaikan)
-                Cookies.set("token", data.token, { expires: 1, secure: true, sameSite: "strict" });
-
-                // Opsi Alternatif: Jika ingin pakai LocalStorage (pilih salah satu saja)
-                // localStorage.setItem("token", data.token);
             }
 
             triggerToast("Login berhasil! Mengalihkan...", "success");

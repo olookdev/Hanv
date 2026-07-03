@@ -2,29 +2,29 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export async function GET() {
+export async function PATCH(
+    req: Request,
+    { params }: { params: Promise<{ id: string }> }
+) {
     try {
-        const orders = await prisma.order.findMany({
+        const { id } = await params;
+
+        await prisma.order.update({
             where: {
-                status: "PENDING",
+                id,
             },
-            include: {
-                items: true,
-            },
-            orderBy: {
-                createdAt: "desc",
+            data: {
+                status: "FINISHED",
             },
         });
 
         return Response.json({
             success: true,
-            data: orders,
         });
-    } catch (error) {
+    } catch {
         return Response.json(
             {
                 success: false,
-                message: "Gagal mengambil data",
             },
             {
                 status: 500,

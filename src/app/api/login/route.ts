@@ -1,15 +1,17 @@
-import { randomUUID } from "crypto";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
+import { SignJWT } from "jose";
 import { NextResponse } from "next/server";
 
 const prisma = new PrismaClient();
+
+const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 
 export async function POST(req: Request) {
     try {
         const { username, password } = await req.json();
 
-        const admin = await (prisma as any).admin.findUnique({
+        const admin = await prisma.admin.findUnique({
             where: {
                 username,
             },
@@ -25,10 +27,7 @@ export async function POST(req: Request) {
             );
         }
 
-        const valid = await bcrypt.compare(
-            password,
-            admin.password
-        );
+        const valid = await bcrypt.compare(password, admin.password);
 
         if (!valid) {
             return NextResponse.json(
@@ -40,27 +39,36 @@ export async function POST(req: Request) {
             );
         }
 
-        // 1. Generate token
-        const token = randomUUID();
+        // Generate JWT menggunakan jose
+        const token = await new SignJWT({
+            id: admin.id,
+            username: admin.username,
+            role: "admin",
+        })
+            .setProtectedHeader({
+                alg: "HS256",
+            })
+            .setIssuedAt()
+            .setExpirationTime("8h")
+            .sign(secret);
 
-        // 2. Buat respons JSON biasa (bukan redirect) agar dibaca frontend
         const response = NextResponse.json({
             success: true,
             message: "Login berhasil",
-            token: token // Opsional: dikirim jika frontend butuh simpan di state, tapi cookie sudah otomatis aman
         });
 
-        // 3. Pasang cookie langsung dari server side (Aman dari XSS karena httpOnly)
         response.cookies.set("token", token, {
-            httpOnly: true, // Tidak bisa dibaca lewat javascript client
+            httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             path: "/",
-            maxAge: 60 * 60 * 8, // 8 Jam otomatis hangus
+            maxAge: 60 * 60 * 8,
         });
 
         return response;
     } catch (error) {
+        console.error(error);
+
         return NextResponse.json(
             {
                 success: false,

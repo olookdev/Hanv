@@ -9,40 +9,40 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
 model Order {
-  id              String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  namaPemesan     String
-  namaInstansi    String?
-  nomorTelepon    String
+  namaPemesan  String
+  namaInstansi String?
+  nomorTelepon String
 
-  sablonBordir    String
-  kodeWarna       String?
-  jenisFont       String?
-  kancing         String?
-  resleting       String?
-  furing          String?
-  kantong         String?
-  linkDesain      String?
-  keterangan      String?
+  sablonBordir String
+  kodeWarna    String?
+  jenisFont    String?
+  kancing      String?
+  resleting    String?
+  furing       String?
+  kantong      String?
+  linkDesain   String?
+  keterangan   String?
 
-  kategori        String
-  produk          String
-  qtyMerch        Int?
+  kategori String
+  produk   String
+  qtyMerch Int?
 
   // STATUS
-  status          OrderStatus @default(PENDING)
+  status OrderStatus @default(PENDING)
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  items           OrderItem[]
-  personalData    PersonalData[]
+  items        OrderItem[]
+  personalData PersonalData[]
 }
 
 enum OrderStatus {
@@ -52,33 +52,32 @@ enum OrderStatus {
 }
 
 model OrderItem {
-  id        String @id @default(cuid())
+  id String @id @default(cuid())
 
-  orderId   String
-  order     Order  @relation(fields: [orderId], references: [id])
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
-  lengan    String? // Pendek / Panjang / Bolong (null kalau merch)
-  ukuran    String  // XS, S, M, custom name
-
-  qty       Int     @default(1)
+  lengan String?
+  ukuran String
+  qty    Int     @default(1)
 
   @@index([orderId])
 }
 
 model PersonalData {
-  id        String @id @default(cuid())
+  id String @id @default(cuid())
 
-  orderId   String
-  order     Order  @relation(fields: [orderId], references: [id])
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
-  lengan    String?
-  ukuran    String?
+  lengan String?
+  ukuran String?
 
-  nama      String?
-  nomor     String?
-  jabatan   String?
+  nama    String?
+  nomor   String?
+  jabatan String?
 
-  itemIndex Int? // opsional kalau mau mapping ke row frontend
+  itemIndex Int?
 
   @@index([orderId])
 }
