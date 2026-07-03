@@ -1,9 +1,10 @@
-import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcrypt";
+
+import prisma from "@/lib/prisma";
+import bcrypt from "bcryptjs";
 import { SignJWT } from "jose";
 import { NextResponse } from "next/server";
 
-const prisma = new PrismaClient();
+
 
 const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 

@@ -391,9 +391,8 @@ export default function DetailPesanan({
                     {/* ================================================= */}
 
                     <div className="bg-white border rounded-xl shadow-sm">
-
                         <div className="px-6 py-4 border-b">
-                            <h2 className="text-lg font-bold">
+                            <h2 className="text-lg font-bold text-gray-800">
                                 Detail Ukuran Pesanan
                             </h2>
                         </div>
@@ -405,35 +404,28 @@ export default function DetailPesanan({
                         ) : (
                             (() => {
                                 const defaultUkuran = [
-                                    "XS",
-                                    "S",
-                                    "M",
-                                    "L",
-                                    "XL",
-                                    "2XL",
-                                    "3XL",
-                                    "4XL",
-                                    "5XL",
+                                    "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"
                                 ];
 
-                                const customUkuran = order.items
-                                    .map((i) => i.ukuran.toUpperCase())
-                                    .filter((u) => !defaultUkuran.includes(u));
-
-                                // Gabungkan ukuran default + custom (tanpa duplikat)
-                                const ukuranList = [
-                                    ...defaultUkuran,
-                                    ...new Set(customUkuran),
+                                // Ambil semua ukuran custom yang unik dari item pesanan
+                                const customUkuran = [
+                                    ...new Set(
+                                        order.items
+                                            .map((i) => i.ukuran.toUpperCase())
+                                            .filter((u) => !defaultUkuran.includes(u))
+                                    )
                                 ];
+
+                                // Gabungkan: Ukuran default selalu di atas, ukuran custom selalu di bawah
+                                const ukuranList = [...defaultUkuran, ...customUkuran];
+
                                 const jenisLengan = [
                                     ...new Set(order.items.map((i) => i.lengan)),
                                 ];
 
                                 return (
                                     <div className="grid md:grid-cols-2 gap-6 p-6">
-
                                         {jenisLengan.map((lengan) => {
-
                                             const dataLengan = order.items.filter(
                                                 (i) => i.lengan === lengan
                                             );
@@ -441,54 +433,61 @@ export default function DetailPesanan({
                                             return (
                                                 <div
                                                     key={lengan}
-                                                    className="border rounded-xl overflow-hidden"
+                                                    className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-gray-50/30"
                                                 >
-
-                                                    <div className="bg-[#F06A00] text-white font-bold px-4 py-3 uppercase">
-                                                        Lengan {lengan}
+                                                    {/* Header Card Lengan */}
+                                                    <div className="bg-[#F06A00] text-white font-bold px-4 py-3 uppercase tracking-wide text-sm flex justify-between items-center">
+                                                        <span>Lengan {lengan}</span>
+                                                        <span className="text-xs bg-black/10 px-2 py-0.5 rounded-full">
+                                                            Total: {dataLengan.reduce((acc, item) => acc + (item.qty ?? 0), 0)} Pcs
+                                                        </span>
                                                     </div>
 
-                                                    <table className="w-full">
+                                                    {/* Grid 2 Kolom untuk menghemat ruang vertikal */}
+                                                    <div className="grid grid-cols-2 gap-px bg-gray-200 border-t border-gray-200">
+                                                        {ukuranList.map((ukuran) => {
+                                                            const item = dataLengan.find(
+                                                                (i) => i.ukuran.toUpperCase() === ukuran.toUpperCase()
+                                                            );
 
-                                                        <tbody>
+                                                            const isCustom = !defaultUkuran.includes(ukuran);
 
-                                                            {ukuranList.map((ukuran) => {
-
-                                                                const item = dataLengan.find(
-                                                                    (i) => i.ukuran.toUpperCase() === ukuran.toUpperCase()
-                                                                );
-
-                                                                return (
-                                                                    <tr
-                                                                        key={ukuran}
-                                                                        className="border-t"
-                                                                    >
-
-                                                                        <td className="px-4 py-3 font-medium">
+                                                            return (
+                                                                <div
+                                                                    key={ukuran}
+                                                                    className={`flex justify-between items-center px-4 py-3 bg-white ${isCustom
+                                                                            ? "bg-amber-50/60 hover:bg-amber-50"
+                                                                            : "hover:bg-gray-50"
+                                                                        }`}
+                                                                >
+                                                                    {/* Label Ukuran */}
+                                                                    <div className="flex items-center gap-1.5 min-w-0">
+                                                                        {isCustom && (
+                                                                            <span className="text-[10px] uppercase font-bold tracking-tight bg-amber-200 text-amber-900 px-1 py-0.5 rounded">
+                                                                                Cust
+                                                                            </span>
+                                                                        )}
+                                                                        <span className={`text-sm uppercase ${isCustom ? "font-semibold text-amber-900" : "font-medium text-gray-600"}`}>
                                                                             {ukuran}
-                                                                        </td>
+                                                                        </span>
+                                                                    </div>
 
-                                                                        <td className="px-4 py-3 text-center font-bold">
-                                                                            {item?.qty ?? 0}
-                                                                        </td>
-
-                                                                    </tr>
-                                                                );
-                                                            })}
-
-                                                        </tbody>
-
-                                                    </table>
-
+                                                                    {/* Nilai Qty */}
+                                                                    <span className={`text-sm font-bold tabular-nums ${item?.qty ? "text-gray-900" : "text-gray-300 font-normal"
+                                                                        }`}>
+                                                                        {item?.qty ?? 0}
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
                                                 </div>
                                             );
                                         })}
-
                                     </div>
                                 );
                             })()
                         )}
-
                     </div>
 
                     {/* ================================================= */}
