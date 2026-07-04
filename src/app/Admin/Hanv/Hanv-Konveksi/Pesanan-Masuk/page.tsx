@@ -153,7 +153,7 @@ export default function PesananMasuk() {
     };
 
     return (
-        <main className="bg-[#fafafa] min-h-screen text-gray-800">
+        <main className="bg-[#fafafa] min-h-screen">
             <NavbarAdmin />
             <SidebarAdmin />
 

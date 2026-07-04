@@ -1,6 +1,11 @@
 "use client";
 
 import { X, Phone, User, Building2, Package } from "lucide-react";
+import { pdf } from "@react-pdf/renderer";
+import OrderPDF from "@/app/components/Admin/pdf/orderPdf";
+import { Download, FileText } from "lucide-react";
+import { useRef, useState } from "react";
+import BuatSpk from "./buatSpk";
 
 type OrderDetail = {
     id: string;
@@ -61,12 +66,33 @@ export default function DetailPesanan({
         ? order.qtyMerch
         : order.items.reduce((a, b) => a + b.qty, 0);
 
+    const handleDownload = async () => {
 
+        const blob = await pdf(
+            <OrderPDF order={order} />
+        ).toBlob();
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download = `Detail-Pesanan-${order.namaPemesan}.pdf`;
+
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+    };
+    const [openSPK, setOpenSPK] = useState(false);
+
+    const pdfRef = useRef<HTMLDivElement>(null);
 
     return (
         <div className="fixed inset-0 z-999 bg-black/40 backdrop-blur-sm flex justify-center items-center p-5">
 
-            <div className="w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-white rounded-2xl shadow-2xl">
+            <div ref={pdfRef} className="w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-white rounded-2xl shadow-2xl">
 
                 {/* ================= HEADER ================= */}
 
@@ -456,8 +482,8 @@ export default function DetailPesanan({
                                                                 <div
                                                                     key={ukuran}
                                                                     className={`flex justify-between items-center px-4 py-3 bg-white ${isCustom
-                                                                            ? "bg-amber-50/60 hover:bg-amber-50"
-                                                                            : "hover:bg-gray-50"
+                                                                        ? "bg-amber-50/60 hover:bg-amber-50"
+                                                                        : "hover:bg-gray-50"
                                                                         }`}
                                                                 >
                                                                     {/* Label Ukuran */}
@@ -606,7 +632,23 @@ export default function DetailPesanan({
 
                 {/* ================= FOOTER ================= */}
 
-                <div className="sticky bottom-0 bg-white border-t px-8 py-5 flex justify-end rounded-b-2xl">
+                <div className="sticky bottom-0 bg-white border-t px-8 py-5 flex justify-end gap-3 rounded-b-2xl">
+
+                    <button
+                        onClick={handleDownload}
+                        className="flex items-center gap-2 px-6 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold transition"
+                    >
+                        <Download size={18} />
+                        Download PDF
+                    </button>
+
+                    <button
+                        onClick={() => setOpenSPK(true)}
+                        className="flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+                    >
+                        <FileText size={18} />
+                        Generate SPK
+                    </button>
 
                     <button
                         onClick={onClose}
@@ -618,7 +660,11 @@ export default function DetailPesanan({
                 </div>
 
             </div>
-
+            <BuatSpk
+                open={openSPK}
+                order={order}
+                onClose={() => setOpenSPK(false)}
+            />
         </div>
 
     );

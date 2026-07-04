@@ -10,7 +10,7 @@ export default function Produk() {
 
             <SidebarAdmin />
 
-            <section className="flex-1 lg:pl-55 pt-10 min-h-screen transition-all duration-300">
+            <section className="flex-1 lg:pl-65 pt-15 min-h-screen transition-all duration-300">
             </section>
         </main>
     )

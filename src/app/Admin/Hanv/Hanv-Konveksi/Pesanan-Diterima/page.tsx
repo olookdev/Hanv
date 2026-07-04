@@ -138,7 +138,7 @@ export default function PesananDiterima() {
 
             <SidebarAdmin />
 
-            <section className="flex-1 lg:pl-55 pt-10 min-h-screen transition-all duration-300">
+            <section className="flex-1 lg:pl-65 pt-15 min-h-screen transition-all duration-300">
                 <div className="px-2 py-4 sm:p-6 md:p-8">
 
                     {/* Header Halaman */}

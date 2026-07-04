@@ -10,7 +10,7 @@ export default function Settings() {
             <NavbarAdmin />
 
             <SidebarAdmin />
-            <section className="flex-1 lg:pl-55 pt-10 min-h-screen transition-all duration-300">
+            <section className="flex-1 lg:pl-65 pt-15 min-h-screen transition-all duration-300">
                 <div className="px-2 py-4 sm:p-6 md:p-8">
                     <h1 className="flex justify-center pb-5 text-2xl md:text-4xl font-bold tracking-tight text-gray-900">Pengaturan</h1>
                     <div className="border-black border shadow-lg p-5 h-full rounded-xl">
