@@ -29,9 +29,7 @@ interface OrderData {
 
   personalData: {
     id: string;
-    nama: string | null;
-    nomor: string | null;
-    jabatan: string | null;
+    fields: Record<string, string>;
     ukuran: string | null;
     lengan: string | null;
   }[];
@@ -219,6 +217,15 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
     borderImages.length > 3
       ? 100
       : 150;
+
+  const personalColumns = [
+    ...new Set(
+      order.personalData.flatMap((item) =>
+        Object.keys(item.fields ?? {})
+      )
+    ),
+  ];
+
   return (
     <Document>
       {/* HALAMAN 1: Lorem Ipsum */}
@@ -558,7 +565,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
             >
               <Text
                 style={{
-                  width: "8%",
+                  width: "6%",
                   padding: 6,
                   fontSize: 8,
                   textAlign: "center",
@@ -572,7 +579,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
 
               <Text
                 style={{
-                  width: "14%",
+                  width: "10%",
                   padding: 6,
                   fontSize: 8,
                   textAlign: "center",
@@ -586,7 +593,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
 
               <Text
                 style={{
-                  width: "14%",
+                  width: "10%",
                   padding: 6,
                   fontSize: 8,
                   textAlign: "center",
@@ -598,46 +605,22 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
                 Lengan
               </Text>
 
-              <Text
-                style={{
-                  width: "24%",
-                  padding: 6,
-                  fontSize: 8,
-                  textAlign: "center",
-                  color: "#fff",
-                  borderRight: "1 solid #fff",
-                  fontFamily: "Helvetica-Bold",
-                }}
-              >
-                Nama
-              </Text>
-
-              <Text
-                style={{
-                  width: "20%",
-                  padding: 6,
-                  fontSize: 8,
-                  textAlign: "center",
-                  color: "#fff",
-                  borderRight: "1 solid #fff",
-                  fontFamily: "Helvetica-Bold",
-                }}
-              >
-                Nomor
-              </Text>
-
-              <Text
-                style={{
-                  width: "20%",
-                  padding: 6,
-                  fontSize: 8,
-                  textAlign: "center",
-                  color: "#fff",
-                  fontFamily: "Helvetica-Bold",
-                }}
-              >
-                Jabatan
-              </Text>
+              {personalColumns.map((column) => (
+                <Text
+                  key={column}
+                  style={{
+                    flex: 1,
+                    padding: 6,
+                    fontSize: 8,
+                    textAlign: "center",
+                    color: "#fff",
+                    borderRight: "1 solid #fff",
+                    fontFamily: "Helvetica-Bold",
+                  }}
+                >
+                  {column}
+                </Text>
+              ))}
             </View>
 
             {/* Body */}
@@ -652,9 +635,9 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               >
                 <Text
                   style={{
-                    width: "8%",
+                    width: "6%",
                     padding: 5,
-                    fontSize: 7,
+                    fontSize: 9,
                     textAlign: "center",
                     borderRight: "1 solid #ddd",
                   }}
@@ -664,9 +647,9 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
 
                 <Text
                   style={{
-                    width: "14%",
+                    width: "10%",
                     padding: 5,
-                    fontSize: 7,
+                    fontSize: 9,
                     textAlign: "center",
                     borderRight: "1 solid #ddd",
                   }}
@@ -676,9 +659,9 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
 
                 <Text
                   style={{
-                    width: "14%",
+                    width: "10%",
                     padding: 5,
-                    fontSize: 7,
+                    fontSize: 9,
                     textAlign: "center",
                     borderRight: "1 solid #ddd",
                   }}
@@ -686,39 +669,20 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
                   {person.lengan ?? "-"}
                 </Text>
 
-                <Text
-                  style={{
-                    width: "24%",
-                    padding: 5,
-                    fontSize: 7,
-                    borderRight: "1 solid #ddd",
-                  }}
-                >
-                  {person.nama ?? "-"}
-                </Text>
-
-                <Text
-                  style={{
-                    width: "20%",
-                    padding: 5,
-                    fontSize: 7,
-                    textAlign: "center",
-                    borderRight: "1 solid #ddd",
-                  }}
-                >
-                  {person.nomor ?? "-"}
-                </Text>
-
-                <Text
-                  style={{
-                    width: "20%",
-                    padding: 5,
-                    fontSize: 7,
-                    textAlign: "center",
-                  }}
-                >
-                  {person.jabatan ?? "-"}
-                </Text>
+                {personalColumns.map((column) => (
+                  <Text
+                    key={column}
+                    style={{
+                      flex: 1,
+                      padding: 5,
+                      fontSize: 9,
+                      textAlign: "center",
+                      borderRight: "1 solid #ddd",
+                    }}
+                  >
+                    {person.fields?.[column] || "-"}
+                  </Text>
+                ))}
               </View>
             ))}
           </View>

@@ -41,11 +41,9 @@ type OrderDetail = {
 
     personalData: {
         id: string;
-        nama: string | null;
-        nomor: string | null;
-        jabatan: string | null;
         ukuran: string | null;
         lengan: string | null;
+        fields: Record<string, string>;
     }[];
 };
 
@@ -64,6 +62,13 @@ export default function DetailPesanan({
     const router = useRouter();
 
     if (!open || !order) return null;
+    const personalColumns = [
+        ...new Set(
+            order.personalData.flatMap((item) =>
+                Object.keys(item.fields ?? {})
+            )
+        ),
+    ];
 
     const totalQty = order.qtyMerch
         ? order.qtyMerch
@@ -72,7 +77,8 @@ export default function DetailPesanan({
     const handleDownload = async () => {
 
         const blob = await pdf(
-            <OrderPDF order={order} />
+            // cast to any to avoid conflicting OrderDetail type definitions
+            <OrderPDF order={order as any} />
         ).toBlob();
 
         const url = URL.createObjectURL(blob);
@@ -564,17 +570,14 @@ export default function DetailPesanan({
                                                 Lengan
                                             </th>
 
-                                            <th className="px-4 py-3 text-center">
-                                                Nama
-                                            </th>
-
-                                            <th className="px-4 py-3 text-center">
-                                                Nomor
-                                            </th>
-
-                                            <th className="px-4 py-3 text-center">
-                                                Jabatan
-                                            </th>
+                                            {personalColumns.map((col) => (
+                                                <th
+                                                    key={col}
+                                                    className="px-4 py-3 text-center"
+                                                >
+                                                    {col}
+                                                </th>
+                                            ))}
 
                                         </tr>
 
@@ -600,17 +603,14 @@ export default function DetailPesanan({
                                                     {person.lengan ?? "-"}
                                                 </td>
 
-                                                <td className="text-center">
-                                                    {person.nama ?? "-"}
-                                                </td>
-
-                                                <td className="text-center">
-                                                    {person.nomor ?? "-"}
-                                                </td>
-
-                                                <td className="text-center">
-                                                    {person.jabatan ?? "-"}
-                                                </td>
+                                                {personalColumns.map((col) => (
+                                                    <td
+                                                        key={col}
+                                                        className="text-center"
+                                                    >
+                                                        {person.fields?.[col] || "-"}
+                                                    </td>
+                                                ))}
 
 
 

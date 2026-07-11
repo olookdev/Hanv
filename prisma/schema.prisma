@@ -68,16 +68,14 @@ model PersonalData {
   id String @id @default(cuid())
 
   orderId String
-  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   lengan String?
   ukuran String?
 
-  nama    String?
-  nomor   String?
-  jabatan String?
-
   itemIndex Int?
+
+  fields Json?
 
   @@index([orderId])
 }

@@ -23,9 +23,13 @@ export default function Pesan() {
 
     const [enablePersonalData, setEnablePersonalData] = useState(false);
 
-    const [showNama, setShowNama] = useState(true);
-    const [showNomor, setShowNomor] = useState(true);
-    const [showJabatan, setShowJabatan] = useState(true);
+    const [columns, setColumns] = useState([
+        "Nama",
+        "Nomor",
+        "Jabatan",
+    ]);
+
+    const [newColumn, setNewColumn] = useState("");
 
 
 
@@ -232,9 +236,9 @@ export default function Pesan() {
             setPersonalData(
                 Array.from({ length: qtyMerch }, (_, i) => ({
                     itemIndex: i,
-                    nama: "",
-                    nomor: "",
-                    jabatan: "",
+                    fields: Object.fromEntries(
+                        columns.map(col => [col, ""])
+                    ),
                     ukuran: null,
                     lengan: null,
                 }))
@@ -243,27 +247,35 @@ export default function Pesan() {
             setPersonalData(
                 generatedRows.map((row, i) => ({
                     itemIndex: i,
-                    nama: "",
-                    nomor: "",
-                    jabatan: "",
                     ukuran: row.ukuran,
                     lengan: row.lengan,
+                    fields: Object.fromEntries(
+                        columns.map(col => [col, ""])
+                    ),
                 }))
             );
         }
-    }, [generatedRows, qtyMerch, enablePersonalData, isMerchs]);
+    }, [generatedRows, qtyMerch, enablePersonalData, isMerchs, columns,]);
 
     const updatePersonalData = (
         index: number,
-        field: "nama" | "nomor" | "jabatan",
+        field: string,
         value: string
     ) => {
-        setPersonalData((prev) =>
+        setPersonalData(prev =>
             prev.map((item, i) =>
                 i === index
                     ? {
                         ...item,
-                        [field]: value,
+                        fields: {
+                            ...Object.fromEntries(
+                                columns.map(col => [
+                                    col,
+                                    item.fields?.[col] ?? "",
+                                ])
+                            ),
+                            [field]: value,
+                        },
                     }
                     : item
             )
@@ -420,9 +432,13 @@ export default function Pesan() {
 
         // Data tambahan
         setEnablePersonalData(false);
-        setShowNama(true);
-        setShowNomor(true);
-        setShowJabatan(true);
+        setColumns([
+            "Nama",
+            "Nomor",
+            "Jabatan",
+        ]);
+
+        setNewColumn("");
         setPersonalData([]);
     };
 
@@ -773,40 +789,49 @@ export default function Pesan() {
                         {enablePersonalData && (
                             <div className="flex flex-wrap gap-4 mt-4">
 
-                                <label className="flex items-center gap-2">
+                                {columns.map((col, index) => (
+                                    <label
+                                        key={col}
+                                        className="flex items-center gap-2"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked
+                                            onChange={() =>
+                                                setColumns(prev =>
+                                                    prev.filter((_, i) => i !== index)
+                                                )
+                                            }
+                                        />
+                                        {col}
+                                    </label>
+                                ))}
+                                <div className="flex gap-2 mt-4">
                                     <input
-                                        type="checkbox"
-                                        checked={showNama}
-                                        onChange={() =>
-                                            setShowNama(!showNama)
-                                        }
+                                        value={newColumn}
+                                        onChange={(e) => setNewColumn(e.target.value)}
+                                        placeholder="Nama kolom baru"
+                                        className="border rounded p-2"
                                     />
-                                    Nama
-                                </label>
 
-                                <label className="flex items-center gap-2">
-                                    <input
-                                        type="checkbox"
-                                        checked={showNomor}
-                                        onChange={() =>
-                                            setShowNomor(!showNomor)
-                                        }
-                                    />
-                                    {isMerchs ? "Nomor" : "Nomor Punggung"}
-                                </label>
-
-                                <label className="flex items-center gap-2">
-                                    <input
-                                        type="checkbox"
-                                        checked={showJabatan}
-                                        onChange={() =>
-                                            setShowJabatan(!showJabatan)
-                                        }
-                                    />
-                                    Jabatan
-                                </label>
-
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            if (
+                                                newColumn.trim() &&
+                                                !columns.includes(newColumn.trim())
+                                            ) {
+                                                setColumns(prev => [...prev, newColumn.trim()]);
+                                                setNewColumn("");
+                                            }
+                                        }}
+                                        className="bg-blue-600 text-white px-4 rounded"
+                                    >
+                                        Tambah
+                                    </button>
+                                </div>
                             </div>
+
                         )}
                     </div>
 
@@ -821,21 +846,11 @@ export default function Pesan() {
                                         <th className="p-3">Lengan</th>
                                         <th className="p-3">Ukuran</th>
 
-                                        {showNama && (
-                                            <th className="p-3">Nama</th>
-                                        )}
-
-                                        {showNomor && (
-                                            <th className="p-3">
-                                                No Punggung
+                                        {columns.map(col => (
+                                            <th className="p-3" key={col}>
+                                                {col}
                                             </th>
-                                        )}
-
-                                        {showJabatan && (
-                                            <th className="p-3">
-                                                Jabatan
-                                            </th>
-                                        )}
+                                        ))}
                                     </tr>
                                 </thead>
 
@@ -863,44 +878,17 @@ export default function Pesan() {
                                                 />
                                             </td>
 
-                                            {showNama && (
-                                                <td className="border p-3">
+                                            {columns.map(col => (
+                                                <td key={col} className="border p-3">
                                                     <input
-                                                        value={personalData[i]?.nama ?? ""}
+                                                        value={personalData[i]?.fields?.[col] ?? ""}
                                                         onChange={(e) =>
-                                                            updatePersonalData(i, "nama", e.target.value)
+                                                            updatePersonalData(i, col, e.target.value)
                                                         }
                                                         className="w-full"
-                                                        placeholder="Nama"
                                                     />
                                                 </td>
-                                            )}
-
-                                            {showNomor && (
-                                                <td className="border p-3">
-                                                    <input
-                                                        value={personalData[i]?.nomor ?? ""}
-                                                        onChange={(e) =>
-                                                            updatePersonalData(i, "nomor", e.target.value)
-                                                        }
-                                                        className="w-full"
-                                                        placeholder="Nomor"
-                                                    />
-                                                </td>
-                                            )}
-
-                                            {showJabatan && (
-                                                <td className="border p-3">
-                                                    <input
-                                                        value={personalData[i]?.jabatan ?? ""}
-                                                        onChange={(e) =>
-                                                            updatePersonalData(i, "jabatan", e.target.value)
-                                                        }
-                                                        className="w-full"
-                                                        placeholder="Jabatan"
-                                                    />
-                                                </td>
-                                            )}
+                                            ))}
 
                                         </tr>
                                     ))}
@@ -916,21 +904,11 @@ export default function Pesan() {
                                     <tr>
                                         <th className="p-3">No</th>
 
-                                        {showNama && (
-                                            <th className="p-3">Nama</th>
-                                        )}
-
-                                        {showNomor && (
-                                            <th className="p-3">
-                                                Nomor
+                                        {columns.map(col => (
+                                            <th key={col} className="p-3">
+                                                {col}
                                             </th>
-                                        )}
-
-                                        {showJabatan && (
-                                            <th className="p-3">
-                                                Jabatan
-                                            </th>
-                                        )}
+                                        ))}
                                     </tr>
                                 </thead>
 
@@ -941,41 +919,24 @@ export default function Pesan() {
                                                 {i + 1}
                                             </td>
 
-                                            {showNama && (
-                                                <td className="border p-3">
+                                            {columns.map(col => (
+                                                <td
+                                                    key={col}
+                                                    className="border p-3"
+                                                >
                                                     <input
-                                                        value={personalData[i]?.nama ?? ""}
+                                                        value={personalData[i]?.fields?.[col] ?? ""}
                                                         onChange={(e) =>
-                                                            updatePersonalData(i, "nama", e.target.value)
+                                                            updatePersonalData(
+                                                                i,
+                                                                col,
+                                                                e.target.value
+                                                            )
                                                         }
                                                         className="w-full"
                                                     />
                                                 </td>
-                                            )}
-
-                                            {showNomor && (
-                                                <td className="border p-3">
-                                                    <input
-                                                        value={personalData[i]?.nomor ?? ""}
-                                                        onChange={(e) =>
-                                                            updatePersonalData(i, "nomor", e.target.value)
-                                                        }
-                                                        className="w-full"
-                                                    />
-                                                </td>
-                                            )}
-
-                                            {showJabatan && (
-                                                <td className="border p-3">
-                                                    <input
-                                                        value={personalData[i]?.jabatan ?? ""}
-                                                        onChange={(e) =>
-                                                            updatePersonalData(i, "jabatan", e.target.value)
-                                                        }
-                                                        className="w-full"
-                                                    />
-                                                </td>
-                                            )}
+                                            ))}
                                         </tr>
                                     ))}
                                 </tbody>

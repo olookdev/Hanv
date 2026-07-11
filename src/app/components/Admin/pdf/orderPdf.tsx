@@ -40,9 +40,7 @@ type OrderDetail = {
 
     personalData: {
         id: string;
-        nama: string | null;
-        nomor: string | null;
-        jabatan: string | null;
+        fields: Record<string, string>;
         ukuran: string | null;
         lengan: string | null;
     }[];
@@ -178,6 +176,14 @@ export default function OrderPDF({
     const totalQty = order.qtyMerch
         ? order.qtyMerch
         : order.items.reduce((a, b) => a + b.qty, 0);
+
+    const personalColumns = [
+        ...new Set(
+            order.personalData.flatMap((item) =>
+                Object.keys(item.fields ?? {})
+            )
+        ),
+    ];
 
     return (
         <Document>
@@ -480,18 +486,6 @@ export default function OrderPDF({
                                         No
                                     </Text>
 
-                                    <Text style={{ ...styles.th, flex: 2 }}>
-                                        Nama
-                                    </Text>
-
-                                    <Text style={{ ...styles.th, flex: 1.2 }}>
-                                        Nomor
-                                    </Text>
-
-                                    <Text style={{ ...styles.th, flex: 2 }}>
-                                        Jabatan
-                                    </Text>
-
                                     <Text style={{ ...styles.th, flex: 1 }}>
                                         Ukuran
                                     </Text>
@@ -499,6 +493,15 @@ export default function OrderPDF({
                                     <Text style={{ ...styles.th, flex: 1.2 }}>
                                         Lengan
                                     </Text>
+
+                                    {personalColumns.map((col) => (
+                                        <Text
+                                            key={col}
+                                            style={{ ...styles.th, flex: 2 }}
+                                        >
+                                            {col}
+                                        </Text>
+                                    ))}
 
                                 </View>
 
@@ -521,33 +524,6 @@ export default function OrderPDF({
                                         <Text
                                             style={{
                                                 ...styles.td,
-                                                flex: 2,
-                                            }}
-                                        >
-                                            {person.nama ?? "-"}
-                                        </Text>
-
-                                        <Text
-                                            style={{
-                                                ...styles.td,
-                                                flex: 1.2,
-                                            }}
-                                        >
-                                            {person.nomor ?? "-"}
-                                        </Text>
-
-                                        <Text
-                                            style={{
-                                                ...styles.td,
-                                                flex: 2,
-                                            }}
-                                        >
-                                            {person.jabatan ?? "-"}
-                                        </Text>
-
-                                        <Text
-                                            style={{
-                                                ...styles.td,
                                                 flex: 1,
                                             }}
                                         >
@@ -562,6 +538,15 @@ export default function OrderPDF({
                                         >
                                             {person.lengan ?? "-"}
                                         </Text>
+
+                                        {personalColumns.map((col) => (
+                                            <Text
+                                                key={col}
+                                                style={{ ...styles.td, flex: 2 }}
+                                            >
+                                                {person.fields?.[col] || "-"}
+                                            </Text>
+                                        ))}
 
                                     </View>
 
