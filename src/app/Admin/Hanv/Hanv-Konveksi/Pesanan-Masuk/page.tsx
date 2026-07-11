@@ -35,7 +35,7 @@ export default function PesananMasuk() {
     const [loadingId, setLoadingId] = useState<string | null>(null);
     const [currentPage, setCurrentPage] = useState(1);
 
-    const ITEMS_PER_PAGE = 8;
+    const ITEMS_PER_PAGE = 10;
 
     useEffect(() => {
         fetchOrders();
@@ -159,9 +159,8 @@ export default function PesananMasuk() {
 
             <section className="flex-1 lg:pl-65 pt-15 min-h-screen transition-all duration-300">
                 <div className="px-2 py-4 sm:p-6 md:p-8">
-                    <div className="mb-6">
+                    <div className="mb-4">
                         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Pesanan Masuk</h1>
-                        <p className="text-sm text-gray-500 mt-1">Kelola dan proses semua orderan konveksi yang masuk dari pelanggan.</p>
                     </div>
 
                     <div className="flex gap-x-4 justify-between">
@@ -184,7 +183,7 @@ export default function PesananMasuk() {
                         </button>
                     </div>
 
-                    <div className="w-full pt-10">
+                    <div className="w-full pt-5">
                         <div className="overflow-x-auto shadow-lg min-h-132.5 flex flex-col justify-between bg-white rounded-lg">
                             {loading ? (
                                 <div className="flex flex-col items-center justify-center flex-1 h-64 gap-2">
@@ -269,7 +268,9 @@ export default function PesananMasuk() {
                                         onClick={() => setCurrentPage(page)}
                                         className={`h-10 w-10 rounded border shadow-sm font-semibold transition cursor-pointer
                                     ${currentPage === page ? "bg-[#F06A00] text-white" : "bg-white"}`}
-                                    />
+                                    >
+                                        {page}
+                                    </button>
                                 ))}
 
                                 <button

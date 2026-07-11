@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import NavbarAdmin from "@/app/components/Admin/navbarAdmin";
 import SidebarAdmin from "@/app/components/Admin/sidebarAdmin";
 import {
@@ -8,9 +8,11 @@ import {
     X,
     Eye,
     ChevronLeft,
-    ChevronRight, Search, ChevronDown, SlidersHorizontal
+    ChevronRight, Search, ChevronDown, SlidersHorizontal,
+    LoaderCircle
 } from "lucide-react";
 import { button } from "framer-motion/client";
+import DetailPesanan from "@/app/components/Admin/detailPesanan";
 
 type Order = {
     id: string;
@@ -29,6 +31,10 @@ export default function PesananSelesai() {
     const [data, setData] = useState<Order[]>([]);
     const [loading, setLoading] = useState(true);
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [selectedOrder, setSelectedOrder] = useState<any>(null);
+    const [openDetail, setOpenDetail] = useState(false);
+    const [loadingId, setLoadingId] = useState<string | null>(null);
+    const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
         fetchOrders();
@@ -36,11 +42,14 @@ export default function PesananSelesai() {
 
     async function fetchOrders() {
         try {
+            setLoading(true);
             const res = await fetch("/api/order/selesai");
 
             const json = await res.json();
 
-            setData(json.data);
+            setData(json.data || []);
+        } catch (err) {
+            console.error("Gagal mengambil data:", err);
         } finally {
             setLoading(false);
         }
@@ -54,32 +63,37 @@ export default function PesananSelesai() {
             0
         );
     };
-    const ITEMS_PER_PAGE = 8;
+    const ITEMS_PER_PAGE = 10;
 
-    const [currentPage, setCurrentPage] = useState(1);
+    const { paginatedData, totalPages, visiblePages } = useMemo(() => {
+        const totalDocs = data.length;
+        const pages = Math.ceil(totalDocs / ITEMS_PER_PAGE) || 1;
 
-    const totalPages = Math.ceil(
-        data.length / ITEMS_PER_PAGE
-    );
+        const slicedData = data.slice(
+            (currentPage - 1) * ITEMS_PER_PAGE,
+            currentPage * ITEMS_PER_PAGE
+        );
 
-    const paginatedData = data.slice(
-        (currentPage - 1) * ITEMS_PER_PAGE,
-        currentPage * ITEMS_PER_PAGE
-    );
+        const maxPagesToShow = 6;
+        let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+        let endPage = startPage + maxPagesToShow - 1;
 
-    const maxPagesToShow = 6;
-    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
-    let endPage = startPage + maxPagesToShow - 1;
+        if (endPage > pages) {
+            endPage = pages;
+            startPage = Math.max(1, endPage - maxPagesToShow + 1);
+        }
 
-    if (endPage > totalPages) {
-        endPage = totalPages;
-        startPage = Math.max(1, endPage - maxPagesToShow + 1);
-    }
+        const pagesArray = Array.from(
+            { length: endPage - startPage + 1 },
+            (_, index) => startPage + index
+        );
 
-    const visiblePages = Array.from(
-        { length: endPage - startPage + 1 },
-        (_, index) => startPage + index
-    );
+        return {
+            paginatedData: slicedData,
+            totalPages: pages,
+            visiblePages: pagesArray
+        };
+    }, [data, currentPage]);
 
 
     async function handleDelete(id: string) {
@@ -109,6 +123,28 @@ export default function PesananSelesai() {
             setDeletingId(null);
         }
     }
+
+    const handleDetail = async (id: string) => {
+        try {
+            setLoadingId(id);
+            const res = await fetch(`/api/order/${id}`);
+            const json = await res.json();
+
+            if (!json.success) {
+                alert("Gagal mengambil detail pesanan.");
+                return;
+            }
+
+            setSelectedOrder(json.data);
+            setOpenDetail(true);
+        } catch (error) {
+            console.error(error);
+            alert("Terjadi kesalahan.");
+        } finally {
+            setLoadingId(null);
+        }
+    };
+
     return (
         <main className="bg-[#fafafa] min-h-screen">
             <NavbarAdmin />
@@ -119,7 +155,7 @@ export default function PesananSelesai() {
                 <div className="px-2 py-4 sm:p-6 md:p-8">
 
                     {/* Header Halaman */}
-                    <div className="mb-6">
+                    <div className="mb-4">
                         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Riwayat Pesanan</h1>
                     </div>
 
@@ -143,97 +179,118 @@ export default function PesananSelesai() {
                         </button>
                     </div>
 
-                    <div className="w-full pt-10">
+                    <div className="w-full pt-5">
                         {/* FIX TINGGI MINIMAL: Ditambahkan kelas h-[530px] (bisa Anda sesuaikan) */}
                         <div className="overflow-x-auto shadow-lg min-h-132.5 flex flex-col justify-between bg-white rounded-lg">
-                            <table className="w-full min-w-225">
-                                <thead>
-                                    <tr className="bg-[#F06A00] text-white">
-                                        <th className="rounded-tl-lg border-b border-[#1a1a1a] px-3 py-4 text-center">No</th>
-                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Tanggal</th>
-                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Nama</th>
-                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Instansi</th>
-                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Kontak</th>
-                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Produk</th>
-                                        <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">QTY</th>
-                                        <th className="rounded-tr-lg border-b border-[#1a1a1a] px-3 py-4 text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    {paginatedData.map((item, index) => (
-                                        <tr key={item.id} className="h-14.25">
-                                            <td className="border-b border-gray-400 p-4 text-center">
-                                                {(currentPage - 1) * ITEMS_PER_PAGE + index + 1}
-                                            </td>
-                                            <td className="border-b border-gray-400 p-4 text-center">  {new Date(item.createdAt).toLocaleDateString("id-ID")}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.namaPemesan}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.namaInstansi ?? "-"}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.nomorTelepon}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center">{item.produk}</td>
-                                            <td className="border-b border-gray-400 p-4 text-center font-semibold">{getTotalQty(item)}</td>
-                                            <td className="border-b border-gray-400 p-4">
-                                                <div className="flex justify-center gap-3">
-                                                    <button className="hover:scale-110 transition">
-                                                        <Eye size={18} className="text-gray-800" />
-                                                    </button>
-
-                                                    <button
-                                                        onClick={() => handleDelete(item.id)}
-                                                        disabled={deletingId === item.id}
-                                                        className="hover:scale-110 transition disabled:opacity-50 cursor-pointer"
-                                                    >
-                                                        <X size={18} className="text-red-500" />
-                                                    </button>
-                                                </div>
-                                            </td>
+                            {loading ? (
+                                <div className="flex flex-col items-center justify-center flex-1 h-64 gap-2">
+                                    <LoaderCircle className="animate-spin text-[#F06A00]" size={32} />
+                                    <p className="text-sm text-gray-500">Memuat data pesanan...</p>
+                                </div>
+                            ) : (
+                                <table className="w-full min-w-225">
+                                    <thead>
+                                        <tr className="bg-[#F06A00] text-white">
+                                            <th className="rounded-tl-lg border-b border-[#1a1a1a] px-3 py-4 text-center">No</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Tanggal</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Nama</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Instansi</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Kontak</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Produk</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">QTY</th>
+                                            <th className="rounded-tr-lg border-b border-[#1a1a1a] px-3 py-4 text-center">Aksi</th>
                                         </tr>
-                                    ))}
+                                    </thead>
 
-                                    {/* DI SINI DIUBAH: Baris pengisi kosong juga dibuat sebaris utuh */}
-                                    {paginatedData.length < ITEMS_PER_PAGE &&
-                                        Array.from({ length: ITEMS_PER_PAGE - paginatedData.length }).map((_, i) => (
-                                            <tr key={`empty-${i}`} className="h-14.25"><td colSpan={8} className="border-b border-transparent">&nbsp;</td></tr>
-                                        ))
-                                    }
-                                </tbody>
-                            </table>
+                                    <tbody>
+                                        {paginatedData.map((item, index) => (
+                                            <tr key={item.id} className="h-14.25">
+                                                <td className="border-b border-gray-400 p-4 text-center">
+                                                    {(currentPage - 1) * ITEMS_PER_PAGE + index + 1}
+                                                </td>
+                                                <td className="border-b border-gray-400 p-4 text-center">  {new Date(item.createdAt).toLocaleDateString("id-ID")}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center">{item.namaPemesan}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center">{item.namaInstansi ?? "-"}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center">{item.nomorTelepon}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center">{item.produk}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center font-semibold">{getTotalQty(item)}</td>
+                                                <td className="border-b border-gray-400 p-4">
+                                                    <div className="flex justify-center gap-3">
+                                                        <button onClick={() => handleDetail(item.id)} disabled={loadingId === item.id}>
+                                                            {loadingId === item.id ? (
+                                                                <LoaderCircle size={18} className="animate-spin text-blue-600" />
+                                                            ) : (
+                                                                <Eye size={18} className="text-blue-600 cursor-pointer" />
+                                                            )}
+                                                        </button>
+
+                                                        <button
+                                                            onClick={() => handleDelete(item.id)}
+                                                            disabled={deletingId === item.id}
+                                                            className="hover:scale-110 transition disabled:opacity-50 cursor-pointer"
+                                                        >
+                                                            <X size={18} className="text-red-500" />
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+
+                                        {paginatedData.length < ITEMS_PER_PAGE &&
+                                            Array.from({ length: ITEMS_PER_PAGE - paginatedData.length }).map((_, i) => (
+                                                <tr key={`empty-${i}`} className="h-14.25">
+                                                    <td colSpan={8} className="border-b border-transparent">&nbsp;</td>
+                                                </tr>
+                                            ))
+                                        }
+                                    </tbody>
+                                </table>
+                            )}
                         </div>
 
                         {/* PAGINATION PANEL */}
-                        <div className="mt-4 flex justify-center items-center gap-2">
-                            <button
-                                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                                disabled={currentPage === 1}
-                                className="h-10 w-10 rounded border shadow-sm bg-white flex items-center justify-center disabled:opacity-50 cursor-pointer"
-                            >
-                                <ChevronLeft size={18} />
-                            </button>
-
-                            {/* loop menggunakan visiblePages hasil kalkulasi maksimal 6 item */}
-                            {visiblePages.map((page) => (
+                        {!loading && data.length > 0 && (
+                            <div className="mt-4 flex justify-center items-center gap-2">
                                 <button
-                                    key={page}
-                                    onClick={() => setCurrentPage(page)}
-                                    className={`h-10 w-10 rounded border shadow-sm font-semibold transition cursor-pointer
-                                ${currentPage === page ? "bg-[#F06A00] text-white" : "bg-white"}`}
+                                    onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                                    disabled={currentPage === 1}
+                                    className="h-10 w-10 rounded border shadow-sm bg-white flex items-center justify-center disabled:opacity-50 cursor-pointer"
                                 >
-                                    {page}
+                                    <ChevronLeft size={18} />
                                 </button>
-                            ))}
 
-                            <button
-                                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-                                disabled={currentPage === totalPages}
-                                className="h-10 w-10 rounded border shadow-sm bg-white flex items-center justify-center disabled:opacity-50 cursor-pointer"
-                            >
-                                <ChevronRight size={18} />
-                            </button>
-                        </div>
+                                {visiblePages.map((page) => (
+                                    <button
+                                        key={page}
+                                        onClick={() => setCurrentPage(page)}
+                                        className={`h-10 w-10 rounded border shadow-sm font-semibold transition cursor-pointer
+                                                            ${currentPage === page ? "bg-[#F06A00] text-white" : "bg-white"}`}
+                                    >
+                                        {page}
+                                    </button>
+                                ))}
+
+                                <button
+                                    onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                                    disabled={currentPage === totalPages}
+                                    className="h-10 w-10 rounded border shadow-sm bg-white flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                 </div>
             </section>
+            <DetailPesanan
+                open={openDetail}
+                order={selectedOrder}
+                onClose={() => {
+                    setOpenDetail(false);
+                    setSelectedOrder(null);
+                }}
+            />
         </main>
     );
 }
