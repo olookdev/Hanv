@@ -35,7 +35,8 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts",
-    "proxy.ts"
+    "proxy.ts",
+    "src/app/components/Admin/pdf/spkPDF.js"
   ],
   "exclude": [
     "node_modules"

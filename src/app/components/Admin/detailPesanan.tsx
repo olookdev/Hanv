@@ -5,7 +5,8 @@ import { pdf } from "@react-pdf/renderer";
 import OrderPDF from "@/app/components/Admin/pdf/orderPdf";
 import { Download, FileText } from "lucide-react";
 import { useRef, useState } from "react";
-import BuatSpk from "./buatSpk";
+import { useRouter } from "next/navigation";
+
 
 type OrderDetail = {
     id: string;
@@ -59,6 +60,8 @@ export default function DetailPesanan({
     order,
     onClose,
 }: Props) {
+    const pdfRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
 
     if (!open || !order) return null;
 
@@ -85,9 +88,12 @@ export default function DetailPesanan({
         URL.revokeObjectURL(url);
 
     };
-    const [openSPK, setOpenSPK] = useState(false);
 
-    const pdfRef = useRef<HTMLDivElement>(null);
+    const handleNavigateToSPK = () => {
+        router.push(`/Admin/Hanv/Hanv-Konveksi/pesanan/${order.id}/buatSPK`);
+    };
+
+
 
     return (
         <div className="fixed inset-0 z-999 bg-black/40 backdrop-blur-sm flex justify-center items-center p-5">
@@ -643,7 +649,7 @@ export default function DetailPesanan({
                     </button>
 
                     <button
-                        onClick={() => setOpenSPK(true)}
+                        onClick={handleNavigateToSPK}
                         className="flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
                     >
                         <FileText size={18} />
@@ -660,11 +666,7 @@ export default function DetailPesanan({
                 </div>
 
             </div>
-            <BuatSpk
-                open={openSPK}
-                order={order}
-                onClose={() => setOpenSPK(false)}
-            />
+
         </div>
 
     );
