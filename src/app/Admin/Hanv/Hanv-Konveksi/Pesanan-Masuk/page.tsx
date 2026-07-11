@@ -21,6 +21,9 @@ type Order = {
     nomorTelepon: string;
     produk: string;
     qtyMerch: number | null;
+    fuzzyScore: number | null;
+
+    fuzzyStatus: string | null;
     items: {
         qty: number;
     }[];
@@ -201,6 +204,7 @@ export default function PesananMasuk() {
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Kontak</th>
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Produk</th>
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">QTY</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Kelayakan</th>
                                             <th className="rounded-tr-lg border-b border-[#1a1a1a] px-3 py-4 text-center">Aksi</th>
                                         </tr>
                                     </thead>
@@ -219,6 +223,27 @@ export default function PesananMasuk() {
                                                 <td className="border-b border-gray-400 p-4 text-center">{item.nomorTelepon}</td>
                                                 <td className="border-b border-gray-400 p-4 text-center">{item.produk}</td>
                                                 <td className="border-b border-gray-400 p-4 text-center font-semibold">{getTotalQty(item)}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center">
+
+                                                    {item.fuzzyStatus === "LAYAK_DIPROSES" && (
+                                                        <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                                                            Layak
+                                                        </span>
+                                                    )}
+
+                                                    {item.fuzzyStatus === "PERLU_REVISI" && (
+                                                        <span className="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs font-semibold">
+                                                            Revisi
+                                                        </span>
+                                                    )}
+
+                                                    {item.fuzzyStatus === "TIDAK_LAYAK" && (
+                                                        <span className="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">
+                                                            Tidak Layak
+                                                        </span>
+                                                    )}
+
+                                                </td>
                                                 <td className="border-b border-gray-400 p-4">
                                                     <div className="flex justify-center gap-3">
                                                         <button onClick={() => handleDetail(item.id)} disabled={loadingId === item.id}>
@@ -242,7 +267,7 @@ export default function PesananMasuk() {
                                         {paginatedData.length < ITEMS_PER_PAGE &&
                                             Array.from({ length: ITEMS_PER_PAGE - paginatedData.length }).map((_, i) => (
                                                 <tr key={`empty-${i}`} className="h-14.25">
-                                                    <td colSpan={8} className="border-b border-transparent">&nbsp;</td>
+                                                    <td colSpan={9} className="border-b border-transparent">&nbsp;</td>
                                                 </tr>
                                             ))
                                         }

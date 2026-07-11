@@ -32,6 +32,16 @@ type OrderDetail = {
     linkDesain: string | null;
     keterangan: string | null;
 
+    fuzzyScore?: number | null;
+
+    fuzzyStatus?: string | null;
+
+    fuzzyReason?: string[];
+
+    formCompleteness?: number | null;
+
+    personalCompleteness?: number | null;
+
     items: {
         id: string;
         ukuran: string;
@@ -106,6 +116,7 @@ export default function DetailPesanan({
 
             <div ref={pdfRef} className="w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-white rounded-2xl shadow-2xl">
 
+
                 {/* ================= HEADER ================= */}
 
                 <div className="sticky top-0 bg-white border-b px-8 py-5 flex justify-between items-center rounded-t-2xl z-20">
@@ -133,6 +144,121 @@ export default function DetailPesanan({
                 {/* ================= CONTENT ================= */}
 
                 <div className="p-8 space-y-8">
+
+                    <div className="rounded-lg border border-orange-300 bg-orange-50 p-5 mb-6">
+
+                        <h2 className="font-bold text-lg text-[#F06A00] mb-4">
+                            Hasil Penilaian Fuzzy Tsukamoto
+                        </h2>
+
+                        <div className="grid grid-cols-2 gap-4">
+
+                            <div>
+
+                                <p className="text-sm text-gray-500">
+                                    Nilai Kelayakan
+                                </p>
+
+                                <p className="text-3xl font-bold">
+                                    {order?.fuzzyScore?.toFixed(2) ?? "-"}
+                                </p>
+
+                            </div>
+
+                            <div>
+
+                                <p className="text-sm text-gray-500">
+                                    Status
+                                </p>
+
+                                <p className="font-bold">
+
+                                    {order?.fuzzyStatus === "LAYAK_DIPROSES" && (
+                                        <span className="text-green-600">
+                                            Layak Diproses
+                                        </span>
+                                    )}
+
+                                    {order?.fuzzyStatus === "PERLU_REVISI" && (
+                                        <span className="text-yellow-600">
+                                            Perlu Revisi
+                                        </span>
+                                    )}
+
+                                    {order?.fuzzyStatus === "TIDAK_LAYAK" && (
+                                        <span className="text-red-600">
+                                            Tidak Layak Diproses
+                                        </span>
+                                    )}
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div className="rounded-lg border p-5 mt-5">
+
+                        <h2 className="font-bold mb-4">
+
+                            Detail Penilaian
+
+                        </h2>
+
+                        <div className="space-y-2">
+
+                            <div className="flex justify-between">
+
+                                <span>Kelengkapan Form</span>
+
+                                <span>
+
+                                    {order?.formCompleteness?.toFixed(2)}%
+
+                                </span>
+
+                            </div>
+
+                            <div className="flex justify-between">
+
+                                <span>Kelengkapan Personal</span>
+
+                                <span>
+
+                                    {order?.personalCompleteness?.toFixed(2)}%
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div className="rounded-lg border p-5 mt-5">
+
+                        <h2 className="font-bold mb-4">
+
+                            Alasan Penilaian
+
+                        </h2>
+
+                        <ul className="list-disc pl-5 space-y-2">
+
+                            {order?.fuzzyReason?.map((reason, index) => (
+
+                                <li key={index}>
+
+                                    {reason}
+
+                                </li>
+
+                            ))}
+
+                        </ul>
+
+                    </div>
 
                     {/* ================================================= */}
                     {/* INFORMASI PEMESAN */}

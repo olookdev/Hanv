@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     },
 
     sectionHeader: {
-        backgroundColor: "#F06A00",
+        backgroundColor: "#006699",
         color: "#fff",
         padding: 7,
         fontSize: 12,
