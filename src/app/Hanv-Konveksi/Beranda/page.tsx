@@ -18,7 +18,9 @@ import {
     UserCheck,
     Clock3, BadgeCheck,
     ArrowRight,
-    MessageCircle
+    MessageCircle,
+    Sparkles,
+    HelpCircle
 
 } from "lucide-react";
 import Link from "next/link";
@@ -304,69 +306,75 @@ export default function Beranda() {
 
                 </div>
             </div>
-            <div className="py-2 md:py-10">
-                <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.7 }}
-                    className="text-2xl md:text-6xl font-bold mb-5 justify-center flex"
-                >
-                    Layanan Kami
-                </motion.h1>
+            <section className="py-14 md:py-24 px-4">
+                <div className="max-w-6xl mx-auto">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.7 }}
+                        className="text-center mb-10 md:mb-16"
+                    >
+                        <h2 className="text-2xl md:text-5xl font-bold text-[#1e1e1e] tracking-tight">
+                            Layanan Kami
+                        </h2>
+                        <p className="text-xs md:text-base text-[#6b6b6b] mt-3 max-w-xl mx-auto">
+                            Fasilitas dan keuntungan yang Anda dapatkan setiap kali memesan di HANV Konveksi.
+                        </p>
+                    </motion.div>
 
-                <div className="h-full flex justify-center">
                     <motion.div
                         variants={containerVariants}
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
-                        className="grid grid-cols-4 gap-2 md:gap-5 justify-items-center content-center"
+                        className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6"
                     >
                         {articles.map((article) => (
                             <motion.div
                                 key={article.id}
                                 variants={cardVariants}
-                                whileHover={{
-                                    y: -8,
-                                    scale: 1.03,
-                                }}
+                                whileHover={{ y: -6 }}
+                                className="group relative flex flex-col items-center justify-center text-center gap-3 bg-white border border-[#eee] rounded-2xl p-5 md:p-8 shadow-sm hover:shadow-xl hover:border-[#2B6EBC]/30 transition-all duration-300"
                             >
-                                <CardLayanan
-                                    description={article.description}
-                                    Icon={article.Icon}
-                                />
+                                <div className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-[#2B6EBC]/10 group-hover:bg-[#2B6EBC] transition-colors duration-300">
+                                    <article.Icon
+                                        className="w-6 h-6 md:w-8 md:h-8 text-[#2B6EBC] group-hover:text-white transition-colors duration-300"
+                                        strokeWidth={2}
+                                    />
+                                </div>
+                                <p className="text-[11px] md:text-sm font-semibold text-[#1e1e1e]">
+                                    {article.description}
+                                </p>
                             </motion.div>
                         ))}
                     </motion.div>
                 </div>
-            </div>
+            </section>
 
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.2 }}
-                className="bg-[#E96209] py-5 mt-6 md:py-12"
-            >
-                <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.5, duration: 0.8 }}
-                    className="text-2xl md:text-6xl font-bold text-white text-center mb-2 md:mb-12"
-                >
-                    Workflow
-                </motion.h1>
+            <section className="relative bg-[#1e1e1e] py-14 md:py-24 overflow-hidden">
+                {/* dekorasi */}
+                <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#E96209]/10 blur-3xl" />
+                <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#E96209]/10 blur-3xl" />
 
-                <div className="max-w-5xl mx-auto px-2 md:px-6">
-                    <div className="grid grid-cols-5 gap-2 md:gap-8 relative">
+                <div className="relative max-w-6xl mx-auto px-4">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7 }}
+                        className="text-center mb-10 md:mb-16"
+                    >
 
-                        {/* Garis */}
-                        <div className="absolute top-4 md:top-8 left-0 w-full h-0.5 bg-white" />
+                        <h2 className="text-2xl md:text-5xl font-bold text-white tracking-tight">
+                            Alur Produksi
+                        </h2>
+                    </motion.div>
 
+                    <div className="grid grid-cols-5 gap-2 md:gap-6">
                         {workflow.map((item, index) => {
                             const Icon = item.icon;
+                            const isLast = index === workflow.length - 1;
 
                             return (
                                 <motion.div
@@ -375,19 +383,26 @@ export default function Beranda() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{
-                                        delay: index * 0.15,
+                                        delay: index * 0.12,
                                         duration: 0.6,
                                     }}
-                                    className="relative z-10 flex flex-col items-center text-center"
+                                    className="relative flex flex-col items-center text-center"
                                 >
-                                    <div className="bg-[#E96209] px-1 md:px-2">
+                                    {!isLast && (
+                                        <div className="hidden md:block absolute top-8 left-[calc(50%+2rem)] w-[calc(100%-4rem)] h-px bg-linear-to-r from-[#E96209]/60 to-[#E96209]/10" />
+                                    )}
+
+                                    <div className="relative z-10 flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-[#2b2b2b] border border-[#E96209]/40 shadow-lg mb-2 md:mb-4">
                                         <Icon
-                                            className="text-white w-7 h-7 md:w-13 md:h-13"
+                                            className="text-[#E96209] w-4 h-4 md:w-7 md:h-7"
                                             strokeWidth={2.2}
                                         />
+                                        <span className="absolute -top-1.5 -right-1.5 md:-top-2 md:-right-2 flex items-center justify-center w-4 h-4 md:w-6 md:h-6 rounded-full bg-[#E96209] text-white text-[8px] md:text-xs font-bold">
+                                            {index + 1}
+                                        </span>
                                     </div>
 
-                                    <p className="mt-2 md:mt-4 text-white font-semibold text-[10px] md:text-lg whitespace-pre-line">
+                                    <p className="text-white/90 font-medium text-[9px] md:text-sm leading-tight">
                                         {item.title}
                                     </p>
                                 </motion.div>
@@ -395,18 +410,24 @@ export default function Beranda() {
                         })}
                     </div>
                 </div>
-            </motion.div>
+            </section>
 
             <div className="py-2 md:py-10">
-                <motion.h1
+                <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 1.0 }}
-                    className="text-2xl p-2 text-[#3f3f3f] md:text-6xl font-bold mb-5 justify-center flex"
+                    transition={{ duration: 0.7 }}
+                    className="text-center mb-10 md:mb-16"
                 >
-                    Katalog
-                </motion.h1>
+
+                    <h2 className="text-2xl md:text-5xl font-bold text-[#1e1e1e] tracking-tight">
+                        Katalog
+                    </h2>
+                    <p className="text-xs md:text-base text-[#6b6b6b] mt-3 max-w-xl mx-auto">
+                        Beragam jenis produk yang bisa Anda pesan sesuai kebutuhan.
+                    </p>
+                </motion.div>
 
                 <div className="h-full flex justify-center">
 
@@ -442,133 +463,164 @@ export default function Beranda() {
 
             </div>
 
-            <div className="h-full flex justify-center bg-[#E96209] py-5 mt-5 md:py-15 px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 justify-items-center content-center">
+            <section className="bg-[#E96209] py-14 md:py-20 px-4">
+                <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
 
                     <motion.div
                         {...kanan}
-                        transition={{ duration: 1.5 }}
-                        className="flex flex-col items-center relative overflow-hidden w-full h-full rounded-3xl bg-[#3f3f3f] shadow-2xl"
+                        transition={{ duration: 1.2 }}
+                        className="relative overflow-hidden w-full rounded-3xl bg-[#1e1e1e] shadow-2xl"
                     >
                         {/* Dekorasi Background */}
-                        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#E96209]/30" />
-                        <div className="absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-[#E96209]/20" />
+                        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#E96209]/25" />
+                        <div className="absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-[#E96209]/15" />
 
-                        <div className="relative z-10 flex flex-col justify-center p-8 text-white w-full">
-                            {/* Badge */}
-                            <div className="w-fit px-4 py-1 rounded-full bg-[#E96209] text-sm font-semibold mb-4">
+                        <div className="relative z-10 flex flex-col justify-center p-6 md:p-10 text-white w-full">
+                            <div className="w-fit px-4 py-1 rounded-full bg-[#E96209] text-xs md:text-sm font-semibold mb-4">
                                 Order Now
                             </div>
 
-                            {/* Judul */}
                             <h2 className="text-2xl md:text-4xl font-bold leading-tight mb-4">
                                 Pesan Produk
                                 <br />
                                 Konveksi Anda
                             </h2>
 
-                            <p className="text-white/80 mb-8">
+                            <p className="text-white/70 mb-8 text-sm md:text-base">
                                 Mulai dari kaos, hoodie, jersey, kemeja hingga kebutuhan custom lainnya.
                             </p>
 
-                            {/* Keunggulan */}
-                            <div className="space-y-4">
+                            <div className="space-y-4 mb-4 lg:mb-0">
                                 <div className="flex items-center gap-3">
-                                    <BadgeCheck className="text-[#E96209]" />
-                                    <span>Kualitas bahan terbaik</span>
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/10">
+                                        <BadgeCheck className="text-[#E96209] w-4 h-4" />
+                                    </div>
+                                    <span className="text-sm md:text-base">Kualitas bahan terbaik</span>
                                 </div>
 
                                 <div className="flex items-center gap-3">
-                                    <Clock3 className="text-[#E96209]" />
-                                    <span>Pengerjaan cepat & tepat waktu</span>
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/10">
+                                        <Clock3 className="text-[#E96209] w-4 h-4" />
+                                    </div>
+                                    <span className="text-sm md:text-base">Pengerjaan cepat & tepat waktu</span>
                                 </div>
 
                                 <div className="flex items-center gap-3">
-                                    <Shirt className="text-[#E96209]" />
-                                    <span>Custom sesuai kebutuhan</span>
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/10">
+                                        <Shirt className="text-[#E96209] w-4 h-4" />
+                                    </div>
+                                    <span className="text-sm md:text-base">Custom sesuai kebutuhan</span>
                                 </div>
                             </div>
 
+                            <motion.a {...atas} transition={{ duration: 1, delay: 0.5 }}
+                                href="/Hanv-Konveksi/Pesan"
+                                className="w-full lg:hidden bg-[#E96209] text-white hover:brightness-110 cursor-pointer px-4 py-3 font-semibold text-sm rounded-xl mt-6 flex items-center justify-center gap-1.5 text-center transition-all"
+                            >
+                                Pesan Sekarang
+                                <ArrowRight className="w-3.5 h-3.5" />
+                            </motion.a>
                         </div>
-                        <motion.a {...atas} transition={{ duration: 1, delay: 1 }}
-                            href="/Hanv-Konveksi/Pesan"
-                            className=" w-50 mb-5 lg:hidden bg-[#E96209] text-[#fafafa] hover:scale-105 cursor-pointer px-4 py-2 font-semibold text-sm rounded-lg mt-2 md:mt-5 flex items-center justify-center text-center"
-                        >
-                            Pesan Sekarang
-                        </motion.a>
                     </motion.div>
 
-                    <div className="text-[#fafafa] md:max-w-lg hidden lg:flex flex-col ">
-                        <motion.h1 {...kanan} transition={{ duration: 1.5 }} className="text-2xl  md:text-6xl font-bold mb-5">Ingin Memesan?</motion.h1>
-                        <motion.p {...atas} transition={{ duration: 1, delay: 0.7 }} className="text-sm md:text-lg">Klik tombol dibawah untuk menuju ke halaman folmulir pemesanan. Kami akan merespon segera</motion.p>
-                        <motion.a {...atas} transition={{ duration: 1, delay: 1 }}
+                    <div className="text-[#1e1e1e] max-w-lg hidden lg:flex flex-col">
+                        <motion.h1 {...kanan} transition={{ duration: 1.2 }} className="text-3xl md:text-5xl font-bold mb-5 leading-tight">
+                            Ingin Memesan?
+                        </motion.h1>
+                        <motion.p {...atas} transition={{ duration: 1, delay: 0.4 }} className="text-sm md:text-lg text-[#1e1e1e]/80 mb-6">
+                            Klik tombol dibawah untuk menuju ke halaman formulir pemesanan. Kami akan merespon segera.
+                        </motion.p>
+                        <motion.a {...atas} transition={{ duration: 1, delay: 0.6 }}
                             href="/Hanv-Konveksi/Pesan"
-                            className="inline-block w-50 bg-[#3f3f3f] text-[#fafafa] hover:scale-105 border-2 border-[#3f3f3f] cursor-pointer px-4 py-2 font-semibold text-[11px] md:text-[16px] rounded-lg mt-2 md:mt-5 text-center"
+                            className="inline-flex items-center gap-2 w-fit bg-[#1e1e1e] text-white hover:bg-[#333333] cursor-pointer px-6 py-3 font-semibold text-sm md:text-base rounded-xl shadow-lg transition-all"
                         >
                             Pesan Sekarang
+                            <ArrowRight className="w-4 h-4" />
                         </motion.a>
                     </div>
                 </div>
-            </div>
+            </section>
 
 
-            <div className="lg:flex justify-center content-center py-10 px-2 md:px-10 gap-5">
-                <div className="text-[#3f3f3f] md:max-w-2xl flex flex-col ">
-                    <motion.h1 {...kanan} transition={{ duration: 1.5 }} className="text-2xl md:text-6xl font-bold mb-5">FAQ <br />Masih Bingung?</motion.h1>
-                    <motion.div {...atas} transition={{ duration: 1, delay: 1 }} >
-                        <h2 className="text-lg  md:text-2xl font-bold">Temukan jawaban cepat!</h2>
-                        <p className="text-sm md:text-lg">Kami tahu setiap pelanggan memiliki kebutuhan yang berbeda. Berikut adalah rangkuman tanya-jawab yang paling sering dicari untuk membantu Anda.</p>
-                    </motion.div>
-                </div>
-                <motion.div {...atas} transition={{ duration: 1, delay: 1.5 }} className="space-y-4 w-full max-w-2xl pt-5 lg:pt-0">
-                    {faqData.map((item, index) => {
-                        const isOpen = activeIndex === index;
+            <section className="py-14 md:py-24 px-4">
+                <div className="max-w-6xl mx-auto lg:flex gap-10">
+                    <div className="text-[#1e1e1e] lg:max-w-sm flex flex-col mb-8 lg:mb-0">
+                        <motion.span
+                            {...kanan}
+                            transition={{ duration: 1 }}
+                            className="inline-flex items-center gap-1.5 w-fit text-[10px] md:text-xs font-bold tracking-widest uppercase text-[#E96209] bg-[#E96209]/10 px-3 py-1.5 rounded-full mb-4"
+                        >
+                            <HelpCircle className="w-3.5 h-3.5" />
+                            FAQ
+                        </motion.span>
+                        <motion.h1 {...kanan} transition={{ duration: 1.2 }} className="text-2xl md:text-5xl font-bold mb-4 leading-tight">
+                            Masih Bingung?
+                        </motion.h1>
+                        <motion.div {...atas} transition={{ duration: 1, delay: 0.4 }}>
+                            <p className="text-xs md:text-base text-[#6b6b6b] leading-relaxed">
+                                Kami tahu setiap pelanggan memiliki kebutuhan yang berbeda. Berikut rangkuman tanya-jawab yang paling sering dicari untuk membantu Anda.
+                            </p>
+                        </motion.div>
+                    </div>
 
-                        return (
-                            <div
-                                key={index}
-                                className="border border-[#1a1a1a] rounded-xl bg-[#fafafa] overflow-hidden shadow-sm transition-all duration-300"
-                            >
-                                {/* Tombol Pertanyaan */}
-                                <button
-                                    onClick={() => toggleFAQ(index)}
-                                    className="w-full flex cursor-pointer justify-between items-center p-5 text-left text-[#1a1a1a] font-semibold text-[12px] md:text-lg hover:bg-gray-500/50 transition-colors"
-                                >
-                                    <span>{item.question}</span>
+                    <motion.div {...atas} transition={{ duration: 1, delay: 0.6 }} className="space-y-3 w-full">
+                        {faqData.map((item, index) => {
+                            const isOpen = activeIndex === index;
 
-                                    {/* Icon Panah dengan Animasi Rotasi */}
-                                    <svg
-                                        className={`w-5 h-5 text-[#1a1a1a] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
-                                            }`}
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth="2"
-                                            d="M19 9l-7 7-7-7"
-                                        ></path>
-                                    </svg>
-                                </button>
-
+                            return (
                                 <div
-                                    className={`transition-all duration-300 ease-in-out ${isOpen
-                                        ? "max-h-40 opacity-100 p-5 border-t border-gray-100"
-                                        : "max-h-0 opacity-0 pointer-events-none"
+                                    key={index}
+                                    className={`border rounded-2xl bg-white overflow-hidden transition-all duration-300 ${isOpen ? "border-[#2B6EBC]/40 shadow-md" : "border-[#eee] shadow-sm"
                                         }`}
                                 >
-                                    <p className="text-[#1a1a1a] leading-relaxed text-[12px] md:text-base">
-                                        {item.answer}
-                                    </p>
+                                    <button
+                                        onClick={() => toggleFAQ(index)}
+                                        className="w-full flex cursor-pointer items-center gap-4 p-4 md:p-5 text-left hover:bg-[#fafafa] transition-colors"
+                                    >
+                                        <span
+                                            className={`flex items-center justify-center shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full text-[11px] md:text-sm font-bold transition-colors duration-300 ${isOpen ? "bg-[#2B6EBC] text-white" : "bg-[#2B6EBC]/10 text-[#2B6EBC]"
+                                                }`}
+                                        >
+                                            {index + 1}
+                                        </span>
+
+                                        <span className="flex-1 text-[#1e1e1e] font-semibold text-[12px] md:text-base">
+                                            {item.question}
+                                        </span>
+
+                                        <svg
+                                            className={`w-4 h-4 md:w-5 md:h-5 shrink-0 text-[#2B6EBC] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                                                }`}
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth="2"
+                                                d="M19 9l-7 7-7-7"
+                                            ></path>
+                                        </svg>
+                                    </button>
+
+                                    <div
+                                        className={`transition-all duration-300 ease-in-out ${isOpen
+                                            ? "max-h-40 opacity-100 px-4 md:px-5 pb-4 md:pb-5 pl-15 md:pl-17"
+                                            : "max-h-0 opacity-0 pointer-events-none"
+                                            }`}
+                                    >
+                                        <p className="text-[#6b6b6b] leading-relaxed text-[12px] md:text-base">
+                                            {item.answer}
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
-                        );
-                    })}
-                </motion.div>
-            </div>
+                            );
+                        })}
+                    </motion.div>
+                </div>
+            </section>
             <FooterKonveksi />
         </main >
 

@@ -12,6 +12,8 @@ type Size = {
     size: string;
     lebar: number;
     panjang: number;
+    lengan?: number | null;
+    bahu?: number | null;
 };
 
 export default function Card({
@@ -21,6 +23,8 @@ export default function Card({
     image,
     sizes,
 }: Props) {
+    const hasLengan = sizes.some((item) => item.lengan);
+    const hasBahu = sizes.some((item) => item.bahu);
     return (
         <div
             className="
@@ -104,6 +108,7 @@ export default function Card({
                             </h3>
 
                             <div className="overflow-x-auto">
+
                                 <table className="w-full border-collapse ">
                                     <thead>
                                         <tr className="bg-[#E96209] text-white">
@@ -123,6 +128,8 @@ export default function Card({
                                     </thead>
 
                                     <tbody>
+
+
                                         <tr>
                                             <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
                                                 Lebar
@@ -152,6 +159,38 @@ export default function Card({
                                                 </td>
                                             ))}
                                         </tr>
+                                        {hasLengan && (
+                                            <tr>
+                                                <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
+                                                    Lengan
+                                                </td>
+
+                                                {sizes.map((item) => (
+                                                    <td
+                                                        key={`lg-${item.size}`}
+                                                        className="border p-2 text-center text-[11px] md:text-sm"
+                                                    >
+                                                        {item.lengan ?? "-"}
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        )}
+                                        {hasBahu && (
+                                            <tr>
+                                                <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
+                                                    Bahu
+                                                </td>
+
+                                                {sizes.map((item) => (
+                                                    <td
+                                                        key={`lg-${item.size}`}
+                                                        className="border p-2 text-center text-[11px] md:text-sm"
+                                                    >
+                                                        {item.bahu ?? "-"}
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>

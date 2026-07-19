@@ -29,7 +29,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/tshirt/POLO.png",
                 sizes: [
-                    { size: "S", lebar: 52, panjang: 70 },
+                    { size: "S", lebar: 51, panjang: 70 },
                     { size: "M", lebar: 53, panjang: 72 },
                     { size: "L", lebar: 55, panjang: 74 },
                     { size: "XL", lebar: 57, panjang: 76 },
@@ -80,7 +80,14 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Workjacket.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 54, panjang: 66, lengan: 60 },
+                    { size: "M", lebar: 56, panjang: 68, lengan: 61 },
+                    { size: "L", lebar: 58, panjang: 70, lengan: 62 },
+                    { size: "XL", lebar: 60, panjang: 72, lengan: 63 },
+                    { size: "2XL", lebar: 62, panjang: 74, lengan: 64 },
+                    { size: "3XL", lebar: 64, panjang: 76, lengan: 65 },
+                    { size: "4XL", lebar: 69, panjang: 78, lengan: 67 },
+                    { size: "5XL", lebar: 73, panjang: 81, lengan: 68 },
 
                 ],
             }, {
@@ -116,7 +123,15 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Coach jacket.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "XS", lebar: 53, panjang: 70.5, lengan: 62 },
+                    { size: "S", lebar: 56, panjang: 72, lengan: 63 },
+                    { size: "M", lebar: 59, panjang: 73.5, lengan: 64 },
+                    { size: "L", lebar: 62, panjang: 75, lengan: 65 },
+                    { size: "XL", lebar: 65, panjang: 76.5, lengan: 66 },
+                    { size: "2XL", lebar: 68, panjang: 78, lengan: 67 },
+                    { size: "3XL", lebar: 71, panjang: 79.5, lengan: 68 },
+                    { size: "4XL", lebar: 74, panjang: 81, lengan: 69 },
+                    { size: "5XL", lebar: 77, panjang: 82.5, lengan: 70 },
 
                 ],
             }, {
@@ -134,7 +149,14 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Trucker.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 54, panjang: 66, lengan: 60 },
+                    { size: "M", lebar: 56, panjang: 68, lengan: 61 },
+                    { size: "L", lebar: 58, panjang: 70, lengan: 62 },
+                    { size: "XL", lebar: 60, panjang: 72, lengan: 63 },
+                    { size: "2XL", lebar: 62, panjang: 74, lengan: 64 },
+                    { size: "3XL", lebar: 64, panjang: 76, lengan: 65 },
+                    { size: "4XL", lebar: 69, panjang: 78, lengan: 67 },
+                    { size: "5XL", lebar: 73, panjang: 81, lengan: 68 },
 
                 ],
             }, {
@@ -161,7 +183,14 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Varsity.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 54, panjang: 66, lengan: 60 },
+                    { size: "M", lebar: 56, panjang: 68, lengan: 61 },
+                    { size: "L", lebar: 58, panjang: 70, lengan: 62 },
+                    { size: "XL", lebar: 60, panjang: 72, lengan: 63 },
+                    { size: "2XL", lebar: 62, panjang: 74, lengan: 64 },
+                    { size: "3XL", lebar: 64, panjang: 76, lengan: 65 },
+                    { size: "4XL", lebar: 66, panjang: 78, lengan: 66 },
+                    { size: "5XL", lebar: 68, panjang: 80, lengan: 67 },
 
                 ],
             },
@@ -240,7 +269,14 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/Vest/Vest.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 51, panjang: 63, bahu: 42 },
+                    { size: "M", lebar: 53, panjang: 65, bahu: 43 },
+                    { size: "L", lebar: 55, panjang: 67, bahu: 44 },
+                    { size: "XL", lebar: 57, panjang: 69, bahu: 46 },
+                    { size: "2XL", lebar: 59, panjang: 71, bahu: 47 },
+                    { size: "3XL", lebar: 61, panjang: 73, bahu: 48 },
+                    { size: "4XL", lebar: 63, panjang: 75, bahu: 49 },
+                    { size: "5XL", lebar: 65, panjang: 77, bahu: 50 },
 
                 ],
             },
