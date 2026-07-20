@@ -6,6 +6,7 @@ import Footer from "@/app/components/Konveksi/footerKonveksi";
 import CardJenisProduk from "@/app/components/Konveksi/cardJenisProduk";
 import { useMemo, useState, useEffect } from "react";
 import Image from "next/image";
+import { CheckCircle2, Plus, Send, X } from "lucide-react";
 // import 
 const defaultSizes = {
     XS: 0,
@@ -55,9 +56,15 @@ export default function Pesan() {
         sizes: Record<string, number>,
         custom: { qty: number }[]
     ) => {
-        const normal = Object.values(sizes).reduce((a, b) => a + b, 0);
+        const normal = Object.values(sizes).reduce(
+            (a, b) => Number(a) + Number(b),
+            0
+        );
 
-        const customTotal = custom.reduce((a, b) => a + b.qty, 0);
+        const customTotal = custom.reduce(
+            (a, b) => Number(a) + Number(b.qty),
+            0
+        );
 
         return normal + customTotal;
     };
@@ -85,9 +92,11 @@ export default function Pesan() {
         key: string,
         value: string
     ) => {
+        const number = value.replace(/\D/g, "");
+
         setter({
             ...data,
-            [key]: Number(value) || 0,
+            [key]: number === "" ? 0 : Number(number),
         });
     };
 
@@ -102,7 +111,9 @@ export default function Pesan() {
             lengan: string
         ) => {
             Object.entries(sizes).forEach(([size, qty]) => {
-                for (let i = 0; i < qty; i++) {
+                const jumlah = Number(qty);
+
+                for (let i = 0; i < jumlah; i++) {
                     rows.push({
                         ukuran: size,
                         lengan,
@@ -350,10 +361,12 @@ export default function Pesan() {
             lengan: string
         ) => {
             Object.entries(sizes).forEach(([ukuran, qty]) => {
-                if (Number(qty) > 0) {
+                const jumlah = Number(qty);
+
+                if (jumlah > 0) {
                     result.push({
                         ukuran,
-                        qty: Number(qty),
+                        qty: jumlah,
                         lengan,
                     });
                 }
@@ -486,284 +499,325 @@ export default function Pesan() {
     return (
         <>
             <NavbarKonveksi />
-            <main className="bg-[#fafafa]  min-h-screen pt-18 lg:px-70 flex flex-col items-center">
-                <h1 className="text-[#3f3f3f] text-2xl md:text-4xl lg:text-6xl font-bold mt-5 mb-10 flex justify-center text-center">Formulir pemesanan Hanv Konveksi</h1>
+            <main className="bg-[#fafafa] min-h-screen pt-24 pb-10 px-4 md:px-10 lg:px-32 flex flex-col items-center">
+
+                {/* HEADER */}
+                <div className="text-center mb-10 max-w-2xl">
+                    <span className="inline-block text-[10px] md:text-xs font-bold tracking-widest uppercase text-[#E96209] bg-[#E96209]/10 px-3 py-1.5 rounded-full mb-4">
+                        Formulir Pemesanan
+                    </span>
+                    <h1 className="text-[#1e1e1e] text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight">
+                        Pesan Produk Konveksi Anda
+                    </h1>
+                    <p className="text-xs md:text-base text-[#6b6b6b] mt-3">
+                        Lengkapi formulir di bawah ini dengan detail, tim kami akan menghubungi Anda segera setelah pesanan diterima.
+                    </p>
+                </div>
 
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
                         setShowConfirm(true);
                     }}
-                    className="w-full p-4 md:p-8 mb-15"
+                    className="w-full max-w-5xl space-y-6"
                 >
-                    {/* HEADER FORM */}
-                    <div className="">
-                        <div>
-                            <h1 className="text-xl font-bold text-gray-700 mb-6">
-                                Pilih Jenis Produk
-                            </h1>
+                    {/* ===== STEP 1: JENIS PRODUK ===== */}
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
+                                1
+                            </div>
+                            <div>
+                                <h2 className="text-lg md:text-xl font-bold text-[#1e1e1e]">
+                                    Pilih Jenis Produk
+                                </h2>
+                                <p className="text-xs md:text-sm text-[#6b6b6b]">
+                                    Tentukan kategori dan produk yang ingin Anda pesan
+                                </p>
+                            </div>
+                        </div>
 
-                            {/* KATEGORI */}
-                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-                                {jenisProduk.map((kategori) => (
-                                    <button
-                                        key={kategori.title}
-                                        type="button"
-                                        onClick={() =>
-                                            setKategoriAktif(kategori.title)
-                                        }
-                                        className={`overflow-hidden  rounded-lg cursor-pointer border-2 transition 
-                                            ${kategoriAktif === kategori.title
-                                                ? "border-[#2B6EBC] shadow-lg"
-                                                : "border-[#1a1a1a] hover:scale-105"
+                        {/* KATEGORI */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4">
+                            {jenisProduk.map((kategori) => (
+                                <button
+                                    key={kategori.title}
+                                    type="button"
+                                    onClick={() => setKategoriAktif(kategori.title)}
+                                    className={`overflow-hidden rounded-xl cursor-pointer border-2 transition-all duration-200
+                                    ${kategoriAktif === kategori.title
+                                            ? "border-[#E96209] shadow-lg scale-[1.02]"
+                                            : "border-[#eee] hover:border-[#E96209]/40 hover:scale-[1.02]"
+                                        }`}
+                                >
+                                    <div className="relative h-20 md:h-28">
+                                        <Image
+                                            src={kategori.image}
+                                            alt={kategori.title}
+                                            fill
+                                            className="object-cover"
+                                        />
+                                    </div>
+
+                                    <div
+                                        className={`p-2 text-center text-[11px] md:text-sm font-semibold transition-colors
+                                        ${kategoriAktif === kategori.title
+                                                ? "bg-[#E96209] text-white"
+                                                : "bg-white text-[#3f3f3f]"
                                             }`}
                                     >
-                                        <div className="relative h-24 md:h-28">
-                                            <Image
-                                                src={kategori.image}
-                                                alt={kategori.title}
-                                                fill
-                                                className="object-cover"
-                                            />
-                                        </div>
-
-                                        <div
-                                            className={`p-2 text-center  text-xs md:text-sm font-semibold
-                                                ${kategoriAktif === kategori.title
-                                                    ? "bg-[#2B6EBC] text-white"
-                                                    : "bg-white text-gray-700"
-                                                }`}
-                                        >
-                                            {kategori.title}
-                                        </div>
-                                    </button>
-                                ))}
-                            </div>
-
-                            {/* PRODUK */}
-                            <div className="mt-6">
-                                <h2 className="font-semibold mb-3">
-                                    Pilih Produk
-                                </h2>
-
-                                <div className="flex flex-wrap gap-3">
-                                    {selectedKategori?.items.map((item) => (
-                                        <label
-                                            key={item}
-                                            className="cursor-pointer"
-                                        >
-                                            <input
-                                                type="radio"
-                                                name="produk"
-                                                value={item}
-                                                checked={produkDipilih === item}
-                                                onChange={() =>
-                                                    setProdukDipilih(item)
-                                                }
-                                                className="hidden peer"
-                                            />
-
-                                            <div className="border rounded-lg p-2 text-center w-40 text-sm
-                                            transition
-                                            hover:scale-105
-                                            peer-checked:bg-[#2B6EBC]
-                                            peer-checked:text-white
-                                            peer-checked:border-[#2B6EBC]"
-                                            >
-                                                {item}
-                                            </div>
-                                        </label>
-                                    ))}
-                                </div>
-                            </div>
+                                        {kategori.title}
+                                    </div>
+                                </button>
+                            ))}
                         </div>
-                    </div>
 
-                    <div className="grid pt-5 gap-6 md:grid-cols-2">
-                        <Input
-                            label="Nama Pemesan"
-                            value={formData.namaPemesan}
-                            onChange={(v) => handleInputChange("namaPemesan", v)}
-                        />
-                        <Input
-                            label="Nama Instansi"
-                            value={formData.namaInstansi}
-                            onChange={(v) => handleInputChange("namaInstansi", v)}
-                        />
-
-                        <Input
-                            label="Nomor Telepon Pemesan"
-                            value={formData.nomorTelepon}
-                            onChange={(v) => handleInputChange("nomorTelepon", v)}
-                        />
-                        <Select
-                            label="Sablon / Bordir"
-                            options={["Sablon", "Bordir", "Tidak"]}
-                            value={formData.sablonBordir}
-                            onChange={(v) => handleInputChange("sablonBordir", v)}
-                        />
-
-                        <Input
-                            label="Kode Warna"
-                            value={formData.kodeWarna}
-                            onChange={(v) => handleInputChange("kodeWarna", v)}
-                        />
-                        <Input
-                            label="Jenis Font"
-                            value={formData.jenisFont}
-                            onChange={(v) => handleInputChange("jenisFont", v)}
-                        />
-
-                        <Input
-                            label="Jenis Kancing (Jika Ada)"
-                            value={formData.kancing}
-                            onChange={(v) => handleInputChange("kancing", v)}
-                        />
-                        <Input
-                            label="Jenis Resleting (Jika Ada)"
-                            value={formData.resleting}
-                            onChange={(v) => handleInputChange("resleting", v)}
-                        />
-
-                        <Input
-                            label="Jenis Furing (Jika Ada)"
-                            value={formData.furing}
-                            onChange={(v) => handleInputChange("furing", v)}
-                        />
-                        <Input
-                            label="Jenis Kantong (Jika Ada)"
-                            value={formData.kantong}
-                            onChange={(v) => handleInputChange("kantong", v)}
-                        />
-                    </div>
-
-                    <div className="mt-6">
-                        <Input
-                            label="Link Desain (Gdrive)"
-                            value={formData.linkDesain}
-                            onChange={(v) => handleInputChange("linkDesain", v)}
-                        />
-                    </div>
-
-                    <div className="mt-6">
-                        <label className="mb-2 block font-semibold">
-                            Keterangan
-                        </label>
-
-                        <textarea
-                            rows={5}
-                            value={formData.keterangan}
-                            onChange={(e) =>
-                                handleInputChange("keterangan", e.target.value)
-                            }
-                            className="w-full rounded-xl border p-4"
-                        />
-                    </div>
-
-                    {isMerchs && (
-                        <div className="rounded-2xl border p-6 mt-10">
-
-                            <h3 className="text-xl font-bold mb-4">
-                                Jumlah Pesanan
+                        {/* PRODUK */}
+                        <div className="mt-8">
+                            <h3 className="font-semibold text-sm md:text-base text-[#1e1e1e] mb-3">
+                                Pilih Produk
                             </h3>
 
-                            <input
-                                type="number"
-                                min={1}
-                                value={qtyMerch}
-                                onChange={(e) =>
-                                    setQtyMerch(
-                                        Number(e.target.value) || 0
-                                    )
-                                }
-                                className="w-full md:w-64 rounded-xl border p-3"
-                                placeholder="Masukkan jumlah"
+                            <div className="flex flex-wrap gap-2.5 md:gap-3">
+                                {selectedKategori?.items.map((item) => (
+                                    <label key={item} className="cursor-pointer">
+                                        <input
+                                            type="radio"
+                                            name="produk"
+                                            value={item}
+                                            checked={produkDipilih === item}
+                                            onChange={() => setProdukDipilih(item)}
+                                            className="hidden peer"
+                                        />
+
+                                        <div
+                                            className="border-2 border-[#eee] rounded-xl px-4 py-2.5 text-center min-w-36 text-xs md:text-sm font-medium
+                                        transition-all duration-200
+                                        hover:border-[#E96209]/40
+                                        peer-checked:bg-[#E96209]
+                                        peer-checked:text-white
+                                        peer-checked:border-[#E96209]
+                                        peer-checked:shadow-md"
+                                        >
+                                            {item}
+                                        </div>
+                                    </label>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== STEP 2: DETAIL PEMESANAN ===== */}
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
+                                2
+                            </div>
+                            <div>
+                                <h2 className="text-lg md:text-xl font-bold text-[#1e1e1e]">
+                                    Detail Pemesanan
+                                </h2>
+                                <p className="text-xs md:text-sm text-[#6b6b6b]">
+                                    Isi data pemesan dan spesifikasi desain produk
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="grid gap-5 md:grid-cols-2">
+                            <Input
+                                label="Nama Pemesan"
+                                value={formData.namaPemesan}
+                                onChange={(v) => handleInputChange("namaPemesan", v)}
+                            />
+                            <Input
+                                label="Nama Instansi"
+                                value={formData.namaInstansi}
+                                onChange={(v) => handleInputChange("namaInstansi", v)}
                             />
 
+                            <Input
+                                label="Nomor Telepon Pemesan"
+                                value={formData.nomorTelepon}
+                                onChange={(v) => handleInputChange("nomorTelepon", v)}
+                            />
+                            <Select
+                                label="Sablon / Bordir"
+                                options={["Sablon", "Bordir", "Tidak"]}
+                                value={formData.sablonBordir}
+                                onChange={(v) => handleInputChange("sablonBordir", v)}
+                            />
+
+                            <Input
+                                label="Kode Warna"
+                                value={formData.kodeWarna}
+                                onChange={(v) => handleInputChange("kodeWarna", v)}
+                            />
+                            <Input
+                                label="Jenis Font"
+                                value={formData.jenisFont}
+                                onChange={(v) => handleInputChange("jenisFont", v)}
+                            />
+
+                            <Input
+                                label="Jenis Kancing (Jika Ada)"
+                                value={formData.kancing}
+                                onChange={(v) => handleInputChange("kancing", v)}
+                            />
+                            <Input
+                                label="Jenis Resleting (Jika Ada)"
+                                value={formData.resleting}
+                                onChange={(v) => handleInputChange("resleting", v)}
+                            />
+
+                            <Input
+                                label="Jenis Furing (Jika Ada)"
+                                value={formData.furing}
+                                onChange={(v) => handleInputChange("furing", v)}
+                            />
+                            <Input
+                                label="Jenis Kantong (Jika Ada)"
+                                value={formData.kantong}
+                                onChange={(v) => handleInputChange("kantong", v)}
+                            />
                         </div>
-                    )}
 
+                        <div className="mt-5">
+                            <Input
+                                label="Link Desain (Gdrive)"
+                                value={formData.linkDesain}
+                                onChange={(v) => handleInputChange("linkDesain", v)}
+                            />
+                        </div>
 
+                        <div className="mt-5">
+                            <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">
+                                Keterangan
+                            </label>
 
-                    <div className="mt-10">
+                            <textarea
+                                rows={4}
+                                value={formData.keterangan}
+                                onChange={(e) => handleInputChange("keterangan", e.target.value)}
+                                placeholder="Tambahkan catatan khusus untuk pesanan Anda..."
+                                className="w-full rounded-xl border border-[#ddd] p-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
+                            />
+                        </div>
+                    </section>
 
-                        {!isMerchs && (
-                            <>
-                                <h2 className="mb-4 text-xl font-bold">
-                                    Pilih Jenis Lengan
+                    {/* ===== STEP 3: JUMLAH & UKURAN ===== */}
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
+                                3
+                            </div>
+                            <div>
+                                <h2 className="text-lg md:text-xl font-bold text-[#1e1e1e]">
+                                    {isMerchs ? "Jumlah Pesanan" : "Jenis Lengan & Ukuran"}
                                 </h2>
+                                <p className="text-xs md:text-sm text-[#6b6b6b]">
+                                    {isMerchs
+                                        ? "Masukkan jumlah merchandise yang ingin dipesan"
+                                        : "Pilih jenis lengan lalu tentukan jumlah per ukuran"}
+                                </p>
+                            </div>
+                        </div>
 
+                        {isMerchs ? (
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">
+                                    Jumlah
+                                </label>
+                                <input
+                                    type="number"
+                                    min={1}
+                                    value={qtyMerch}
+                                    onChange={(e) => setQtyMerch(Number(e.target.value) || 0)}
+                                    className="w-full md:w-64 rounded-xl border border-[#ddd] p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
+                                    placeholder="Masukkan jumlah"
+                                />
+                            </div>
+                        ) : (
+                            <>
                                 <div className="flex flex-wrap gap-3 mb-6">
-
                                     {["Pendek", "Panjang", "Bolong"].map((item) => (
                                         <button
                                             key={item}
                                             type="button"
                                             onClick={() => toggleLengan(item)}
-                                            className={`px-5 py-3 rounded-xl border transition hover:scale-105 cursor-pointer
-                                                ${jenisLengan.includes(item)
-                                                    ? "bg-blue-600 text-white border-blue-600"
-                                                    : "bg-white"
+                                            className={`px-5 py-2.5 rounded-xl border-2 text-sm font-medium transition-all duration-200 cursor-pointer
+                                            ${jenisLengan.includes(item)
+                                                    ? "bg-[#E96209] text-white border-[#E96209] shadow-md"
+                                                    : "bg-white border-[#eee] text-[#3f3f3f] hover:border-[#E96209]/40"
                                                 }`}
                                         >
                                             Lengan {item}
                                         </button>
                                     ))}
                                 </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    {jenisLengan.includes("Pendek") && (
+                                        <SizeCard
+                                            title="Lengan Pendek"
+                                            sizes={shortSleeve}
+                                            setSizes={setShortSleeve}
+                                            custom={customShort}
+                                            setCustom={setCustomShort}
+                                            total={totalPendek}
+                                        />
+                                    )}
+
+                                    {jenisLengan.includes("Panjang") && (
+                                        <SizeCard
+                                            title="Lengan Panjang"
+                                            sizes={longSleeve}
+                                            setSizes={setLongSleeve}
+                                            custom={customLong}
+                                            setCustom={setCustomLong}
+                                            total={totalPanjang}
+                                        />
+                                    )}
+
+                                    {jenisLengan.includes("Bolong") && (
+                                        <SizeCard
+                                            title="Lengan Bolong"
+                                            sizes={sleeveless}
+                                            setSizes={setSleeveless}
+                                            custom={customSleeveless}
+                                            setCustom={setCustomSleeveless}
+                                            total={totalBolong}
+                                        />
+                                    )}
+                                </div>
                             </>
                         )}
 
-                        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {!isMerchs && jenisLengan.includes("Pendek") && (
-                                <SizeCard
-                                    title="Lengan Pendek"
-                                    sizes={shortSleeve}
-                                    setSizes={setShortSleeve}
-                                    custom={customShort}
-                                    setCustom={setCustomShort}
-                                    total={totalPendek}
-                                />
-                            )}
-
-                            {!isMerchs && jenisLengan.includes("Panjang") && (
-                                <SizeCard
-                                    title="Lengan Panjang"
-                                    sizes={longSleeve}
-                                    setSizes={setLongSleeve}
-                                    custom={customLong}
-                                    setCustom={setCustomLong}
-                                    total={totalPanjang}
-                                />
-                            )}
-
-                            {!isMerchs && jenisLengan.includes("Bolong") && (
-                                <SizeCard
-                                    title="Lengan Bolong"
-                                    sizes={sleeveless}
-                                    setSizes={setSleeveless}
-                                    custom={customSleeveless}
-                                    setCustom={setCustomSleeveless}
-                                    total={totalBolong}
-                                />
-                            )}
+                        <div className="mt-6 flex items-center justify-between rounded-xl bg-[#1e1e1e] px-5 py-4">
+                            <span className="text-white/70 text-xs md:text-sm font-medium uppercase tracking-wide">
+                                Total Seluruh
+                            </span>
+                            <span className="text-[#E96209] text-xl md:text-2xl font-bold">
+                                {grandTotal}
+                            </span>
                         </div>
+                    </section>
 
-                        <div className="mt-4 rounded-lg bg-orange-500 px-4 py-3 text-lg font-bold text-white">
-                            TOTAL SELURUH : {grandTotal}
-                        </div>
-                    </div>
-
-                    {/* TAMBAHAN */}
-
-                    <div className="mt-10">
-
-                        <div className="flex items-center flex-wrap gap-4">
-
-                            <h3 className="text-lg font-bold">
-                                {isMerchs
-                                    ? "Data Tambahan Merchandise"
-                                    : "Tambahan Untuk Pakaian"}
-                            </h3>
+                    {/* ===== STEP 4: DATA TAMBAHAN (OPSIONAL) ===== */}
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                        <div className="flex items-center justify-between flex-wrap gap-4 mb-2">
+                            <div className="flex items-center gap-3">
+                                <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
+                                    4
+                                </div>
+                                <div>
+                                    <h2 className="text-lg md:text-xl font-bold text-[#1e1e1e]">
+                                        {isMerchs ? "Data Tambahan Merchandise" : "Tambahan Untuk Pakaian"}
+                                    </h2>
+                                    <p className="text-xs md:text-sm text-[#6b6b6b]">
+                                        Opsional — misalnya nama, NIM, atau data personalisasi lainnya
+                                    </p>
+                                </div>
+                            </div>
 
                             <button
                                 type="button"
@@ -775,200 +829,197 @@ export default function Pesan() {
                                         setEnablePersonalData(true);
                                     }
                                 }}
-                                className={`px-4 py-2 rounded-lg text-white hover:scale-105 cursor-pointer ${enablePersonalData
-                                    ? "bg-red-500"
-                                    : "bg-green-600"
-                                    }`}
+                                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:scale-105 cursor-pointer shrink-0
+                                ${enablePersonalData ? "bg-red-500 hover:bg-red-600" : "bg-[#E96209] hover:bg-[#c9530a]"}`}
                             >
-                                {enablePersonalData
-                                    ? "Nonaktifkan"
-                                    : "Aktifkan"}
+                                {enablePersonalData ? (
+                                    <>
+                                        <X className="w-4 h-4" /> Nonaktifkan
+                                    </>
+                                ) : (
+                                    <>
+                                        <CheckCircle2 className="w-4 h-4" /> Aktifkan
+                                    </>
+                                )}
                             </button>
                         </div>
 
                         {enablePersonalData && (
-                            <div className="flex flex-wrap gap-4 mt-4">
+                            <div className="mt-5 pt-5 border-t border-[#eee]">
+                                <div className="flex flex-wrap gap-3 mb-4">
+                                    {columns.map((col, index) => (
+                                        <label
+                                            key={col}
+                                            className="flex items-center gap-2 bg-[#fafafa] border border-[#eee] rounded-lg px-3 py-2 text-sm"
+                                        >
+                                            <input
+                                                type="checkbox"
+                                                checked
+                                                onChange={() =>
+                                                    setColumns((prev) => prev.filter((_, i) => i !== index))
+                                                }
+                                                className="accent-[#E96209]"
+                                            />
+                                            {col}
+                                        </label>
+                                    ))}
+                                </div>
 
-                                {columns.map((col, index) => (
-                                    <label
-                                        key={col}
-                                        className="flex items-center gap-2"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked
-                                            onChange={() =>
-                                                setColumns(prev =>
-                                                    prev.filter((_, i) => i !== index)
-                                                )
-                                            }
-                                        />
-                                        {col}
-                                    </label>
-                                ))}
-                                <div className="flex gap-2 mt-4">
+                                <div className="flex flex-wrap gap-2">
                                     <input
                                         value={newColumn}
                                         onChange={(e) => setNewColumn(e.target.value)}
-                                        placeholder="Nama kolom baru"
-                                        className="border rounded p-2"
+                                        placeholder="Nama kolom baru, contoh: NIM"
+                                        className="border border-[#ddd] rounded-lg p-2.5 text-sm flex-1 min-w-48 focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
                                     />
 
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            if (
-                                                newColumn.trim() &&
-                                                !columns.includes(newColumn.trim())
-                                            ) {
-                                                setColumns(prev => [...prev, newColumn.trim()]);
+                                            if (newColumn.trim() && !columns.includes(newColumn.trim())) {
+                                                setColumns((prev) => [...prev, newColumn.trim()]);
                                                 setNewColumn("");
                                             }
                                         }}
-                                        className="bg-blue-600 text-white px-4 rounded"
+                                        className="flex items-center gap-1.5 bg-[#1e1e1e] hover:bg-[#333333] text-white px-4 rounded-lg text-sm font-semibold transition-colors"
                                     >
-                                        Tambah
+                                        <Plus className="w-4 h-4" /> Tambah
                                     </button>
                                 </div>
                             </div>
-
                         )}
-                    </div>
 
-                    {/* TABLE */}
+                        {/* TABLE - Non Merchs */}
+                        {!isMerchs && enablePersonalData && (
+                            <div className="mt-6 overflow-x-auto rounded-xl border border-[#eee]">
+                                <table className="min-w-full text-sm border-collapse">
+                                    <thead className="bg-[#E96209] text-white">
+                                        <tr>
+                                            <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-[50px]">No</th>
+                                            <th className="p-3 font-semibold min-w-[120px]">Lengan</th>
+                                            <th className="p-3 font-semibold min-w-[110px]">Ukuran</th>
 
-                    {!isMerchs && enablePersonalData && (
-                        <div className="mt-8 overflow-x-auto rounded-xl border">
-                            <table className="min-w-full">
-                                <thead className="bg-orange-500 text-white">
-                                    <tr>
-                                        <th className="p-3">No</th>
-                                        <th className="p-3">Lengan</th>
-                                        <th className="p-3">Ukuran</th>
-
-                                        {columns.map(col => (
-                                            <th className="p-3" key={col}>
-                                                {col}
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    {generatedRows.map((row, i) => (
-                                        <tr key={i}>
-
-                                            <td className="border p-3 text-center">
-                                                {i + 1}
-                                            </td>
-
-                                            <td className="border p-3">
-                                                <input
-                                                    value={row.lengan}
-                                                    readOnly
-                                                    className="w-full bg-gray-100"
-                                                />
-                                            </td>
-
-                                            <td className="border p-3">
-                                                <input
-                                                    value={row.ukuran}
-                                                    readOnly
-                                                    className="w-full bg-gray-100"
-                                                />
-                                            </td>
-
-                                            {columns.map(col => (
-                                                <td key={col} className="border p-3">
-                                                    <input
-                                                        value={personalData[i]?.fields?.[col] ?? ""}
-                                                        onChange={(e) =>
-                                                            updatePersonalData(i, col, e.target.value)
-                                                        }
-                                                        className="w-full"
-                                                    />
-                                                </td>
-                                            ))}
-
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    )}
-
-                    {isMerchs && enablePersonalData && (
-                        <div className="mt-8 overflow-x-auto rounded-xl border">
-                            <table className="min-w-full">
-                                <thead className="bg-orange-500 text-white">
-                                    <tr>
-                                        <th className="p-3">No</th>
-
-                                        {columns.map(col => (
-                                            <th key={col} className="p-3">
-                                                {col}
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    {Array.from({ length: qtyMerch }).map((_, i) => (
-                                        <tr key={i}>
-                                            <td className="border p-3 text-center">
-                                                {i + 1}
-                                            </td>
-
-                                            {columns.map(col => (
-                                                <td
-                                                    key={col}
-                                                    className="border p-3"
-                                                >
-                                                    <input
-                                                        value={personalData[i]?.fields?.[col] ?? ""}
-                                                        onChange={(e) =>
-                                                            updatePersonalData(
-                                                                i,
-                                                                col,
-                                                                e.target.value
-                                                            )
-                                                        }
-                                                        className="w-full"
-                                                    />
-                                                </td>
+                                            {columns.map((col) => (
+                                                <th className="p-3 font-semibold min-w-[140px]" key={col}>
+                                                    {col}
+                                                </th>
                                             ))}
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    )}
+                                    </thead>
 
+                                    <tbody>
+                                        {generatedRows.map((row, i) => (
+                                            <tr key={i} className="even:bg-[#fafafa]">
+                                                <td className="border-t border-[#eee] p-3 text-center text-[#6b6b6b] sticky left-0 bg-inherit min-w-[50px]">
+                                                    {i + 1}
+                                                </td>
+
+                                                <td className="border-t border-[#eee] p-2 min-w-[120px]">
+                                                    <input
+                                                        value={row.lengan}
+                                                        readOnly
+                                                        className="w-full bg-transparent text-[#6b6b6b] p-2 text-sm"
+                                                    />
+                                                </td>
+
+                                                <td className="border-t border-[#eee] p-2 min-w-[110px]">
+                                                    <input
+                                                        value={row.ukuran}
+                                                        readOnly
+                                                        className="w-full bg-transparent text-[#6b6b6b] p-2 text-sm"
+                                                    />
+                                                </td>
+
+                                                {columns.map((col) => (
+                                                    <td key={col} className="border-t border-[#eee] p-2 min-w-[140px]">
+                                                        <input
+                                                            value={personalData[i]?.fields?.[col] ?? ""}
+                                                            onChange={(e) => updatePersonalData(i, col, e.target.value)}
+                                                            className="w-full rounded-lg border border-transparent p-2 text-sm outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/30 focus:bg-white"
+                                                            placeholder="-"
+                                                        />
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+
+                        {/* TABLE - Merchs */}
+                        {isMerchs && enablePersonalData && (
+                            <div className="mt-6 overflow-x-auto rounded-xl border border-[#eee]">
+                                <table className="min-w-full text-sm border-collapse">
+                                    <thead className="bg-[#E96209] text-white">
+                                        <tr>
+                                            <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-[50px]">No</th>
+
+                                            {columns.map((col) => (
+                                                <th key={col} className="p-3 font-semibold min-w-[140px]">
+                                                    {col}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {Array.from({ length: qtyMerch }).map((_, i) => (
+                                            <tr key={i} className="even:bg-[#fafafa]">
+                                                <td className="border-t border-[#eee] p-3 text-center text-[#6b6b6b] sticky left-0 bg-inherit min-w-[50px]">
+                                                    {i + 1}
+                                                </td>
+
+                                                {columns.map((col) => (
+                                                    <td key={col} className="border-t border-[#eee] p-2 min-w-[140px]">
+                                                        <input
+                                                            value={personalData[i]?.fields?.[col] ?? ""}
+                                                            onChange={(e) => updatePersonalData(i, col, e.target.value)}
+                                                            className="w-full rounded-lg border border-transparent p-2 text-sm outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/30 focus:bg-white"
+                                                            placeholder="-"
+                                                        />
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+                    </section>
+
+                    {/* SUBMIT */}
                     <button
                         type="submit"
-                        className="mx-auto mt-10 block hover:scale-105 cursor-pointer rounded-xl bg-blue-600 px-10 py-4 font-bold text-white"
+                        className="mx-auto flex items-center gap-2 hover:scale-105 cursor-pointer rounded-xl bg-[#E96209] hover:bg-[#c9530a] px-10 py-4 font-bold text-white shadow-lg transition-all duration-200"
                     >
+                        <Send className="w-4 h-4" />
                         KIRIM FORM PEMESANAN
                     </button>
                 </form>
-                {showConfirm && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                        <div className="w-[90%] max-w-md rounded-2xl bg-white p-6 shadow-xl">
 
-                            <h2 className="text-2xl font-bold text-gray-800">
-                                Konfirmasi
+                {/* MODAL KONFIRMASI */}
+                {showConfirm && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
+                        <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+
+                            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#E96209]/10 mb-4">
+                                <CheckCircle2 className="w-6 h-6 text-[#E96209]" />
+                            </div>
+
+                            <h2 className="text-xl md:text-2xl font-bold text-[#1e1e1e]">
+                                Konfirmasi Pesanan
                             </h2>
 
-                            <p className="mt-3 text-gray-600">
-                                Apakah Anda yakin ingin mengirim formulir pemesanan ini?
+                            <p className="mt-2 text-sm md:text-base text-[#6b6b6b]">
+                                Apakah Anda yakin ingin mengirim formulir pemesanan ini? Pastikan semua data sudah benar.
                             </p>
 
                             <div className="mt-6 flex justify-end gap-3">
-
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirm(false)}
-                                    className="rounded-lg border px-5 py-2 hover:bg-gray-100"
+                                    className="rounded-xl border border-[#ddd] px-5 py-2.5 text-sm font-semibold text-[#3f3f3f] hover:bg-[#fafafa] transition-colors"
                                     disabled={isSubmitting}
                                 >
                                     Batal
@@ -978,11 +1029,10 @@ export default function Pesan() {
                                     type="button"
                                     onClick={handleSubmit}
                                     disabled={isSubmitting}
-                                    className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+                                    className="rounded-xl bg-[#E96209] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#c9530a] disabled:opacity-50 transition-colors"
                                 >
                                     {isSubmitting ? "Mengirim..." : "Ya, Kirim"}
                                 </button>
-
                             </div>
                         </div>
                     </div>
@@ -1006,7 +1056,7 @@ function Input({
 }) {
     return (
         <div>
-            <label className="mb-2 block font-semibold">
+            <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">
                 {label}
             </label>
 
@@ -1014,7 +1064,7 @@ function Input({
                 type={type}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full rounded-xl border p-3"
+                className="w-full rounded-xl border border-[#ddd] p-3 text-sm text-[#1e1e1e] outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/40"
             />
         </div>
     );
@@ -1033,14 +1083,14 @@ function Select({
 }) {
     return (
         <div>
-            <label className="mb-2 block font-semibold">
+            <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">
                 {label}
             </label>
 
             <select
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full rounded-xl border p-3"
+                className="w-full rounded-xl border border-[#ddd] p-3 text-sm text-[#1e1e1e] outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/40"
             >
                 <option value="">Pilih</option>
 
@@ -1063,8 +1113,8 @@ function SizeCard({
     total,
 }: any) {
     return (
-        <div className="rounded-2xl border p-5">
-            <h3 className="mb-4 text-center text-lg font-bold">
+        <div className="rounded-2xl border border-[#eee] bg-[#fafafa] p-5 shadow-sm">
+            <h3 className="mb-4 text-center text-base font-bold text-[#1e1e1e]">
                 {title}
             </h3>
 
@@ -1074,24 +1124,24 @@ function SizeCard({
                         key={size}
                         className="flex items-center gap-2"
                     >
-                        <span className="w-12 font-semibold">
+                        <span className="w-12 text-sm font-semibold text-[#3f3f3f]">
                             {size}
                         </span>
 
                         <input
-                            type="number"
-                            min={0}
-                            value={sizes[size] || ""}
-                            onChange={(e) =>
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            value={sizes[size]}
+                            onChange={(e) => {
+                                const value = e.target.value.replace(/\D/g, "");
+
                                 setSizes({
                                     ...sizes,
-                                    [size]:
-                                        e.target.value === ""
-                                            ? ""
-                                            : Number(e.target.value),
-                                })
-                            }
-                            className="w-full rounded border p-2"
+                                    [size]: value === "" ? 0 : Number(value),
+                                });
+                            }}
+                            className="w-full rounded-lg border border-[#ddd] bg-white p-2 text-sm outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/40"
                         />
                     </div>
                 ))}
@@ -1105,15 +1155,15 @@ function SizeCard({
                         { name: "", qty: 0 },
                     ])
                 }
-                className="mt-4 rounded hover:scale-105 cursor-pointer bg-gray-700 px-4 py-2 text-white"
+                className="mt-4 flex items-center gap-1.5 rounded-lg bg-[#1e1e1e] px-4 py-2 text-xs md:text-sm font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-[#333333] cursor-pointer"
             >
-                + Custom
+                <span className="text-base leading-none">+</span> Custom
             </button>
 
             {custom.map((item: any, idx: number) => (
                 <div
                     key={idx}
-                    className="mt-2 items-center flex gap-2"
+                    className="mt-2 flex items-center gap-2"
                 >
                     <input
                         placeholder="Ukuran"
@@ -1124,20 +1174,24 @@ function SizeCard({
                                 e.target.value;
                             setCustom(updated);
                         }}
-                        className="flex-1 rounded border p-2"
+                        className="flex-1 rounded-lg border border-[#ddd] bg-white p-2 text-sm outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/40"
                     />
 
                     <input
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
                         placeholder="Qty"
                         value={item.qty}
                         onChange={(e) => {
+                            const value = e.target.value.replace(/\D/g, "");
+
                             const updated = [...custom];
-                            updated[idx].qty =
-                                Number(e.target.value) || 0;
+                            updated[idx].qty = value === "" ? 0 : Number(value);
+
                             setCustom(updated);
                         }}
-                        className="w-24 rounded border p-2"
+                        className="w-20 rounded-lg border border-[#ddd] bg-white p-2 text-sm outline-none transition focus:border-[#E96209] focus:ring-2 focus:ring-[#E96209]/40"
                     />
 
                     <button
@@ -1149,7 +1203,7 @@ function SizeCard({
                                 )
                             )
                         }
-                        className="flex items-center cursor-pointer justify-center h-8 w-8 rounded-full bg-red-500 text-white font-bold transition-all hover:bg-red-600 hover:scale-105"
+                        className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-red-500 text-sm font-bold text-white transition-all duration-200 hover:scale-105 hover:bg-red-600"
                         title="Hapus ukuran"
                     >
                         ✕
@@ -1157,7 +1211,7 @@ function SizeCard({
                 </div>
             ))}
 
-            <div className="mt-5 rounded bg-orange-500 p-3 text-center font-bold text-white">
+            <div className="mt-5 rounded-lg bg-[#E96209] p-3 text-center text-sm font-bold text-white">
                 TOTAL : {total}
             </div>
         </div>

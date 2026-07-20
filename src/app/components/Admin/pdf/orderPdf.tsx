@@ -460,15 +460,17 @@ export default function OrderPDF({
                     </View>
 
                 </View>
+
+
                 {/* ================= DATA PERSONAL ================= */}
 
-                <View style={styles.section} wrap break>
+                <View wrap break>
 
                     <Text style={styles.sectionHeader}>
-                        Data Personal
+                        Spesifikasi Produk
                     </Text>
 
-                    <View style={styles.sectionBody}>
+                    <View style={{ paddingHorizontal: 10, paddingTop: 10, paddingBottom: 10 }}>
 
                         {order.personalData.length === 0 ? (
 
@@ -476,11 +478,10 @@ export default function OrderPDF({
 
                         ) : (
 
-                            <View style={styles.table}>
+                            <View style={{ border: "1 solid #cccccc" }}>
 
-                                {/* Header */}
-
-                                <View style={styles.tableHeader}>
+                                {/* Header — fixed supaya otomatis muncul ulang tiap halaman baru */}
+                                <View style={styles.tableHeader} fixed>
 
                                     <Text style={{ ...styles.th, flex: 0.6 }}>
                                         No
@@ -505,37 +506,33 @@ export default function OrderPDF({
 
                                 </View>
 
+                                {/* Body — tiap baris wrap={false} agar tidak terpotong di tengah */}
                                 {order.personalData.map((person, index) => (
 
                                     <View
                                         key={person.id}
-                                        style={styles.tableRow}
+                                        wrap={false}
+                                        minPresenceAhead={20}
+                                        style={{
+                                            ...styles.tableRow,
+                                            backgroundColor:
+                                                index % 2 === 0 ? "#ffffff" : "#fafafa",
+                                            borderBottom:
+                                                index === order.personalData.length - 1
+                                                    ? "none"
+                                                    : "1 solid #dddddd",
+                                        }}
                                     >
 
-                                        <Text
-                                            style={{
-                                                ...styles.td,
-                                                flex: 0.6,
-                                            }}
-                                        >
+                                        <Text style={{ ...styles.td, flex: 0.6 }}>
                                             {index + 1}
                                         </Text>
 
-                                        <Text
-                                            style={{
-                                                ...styles.td,
-                                                flex: 1,
-                                            }}
-                                        >
+                                        <Text style={{ ...styles.td, flex: 1 }}>
                                             {person.ukuran ?? "-"}
                                         </Text>
 
-                                        <Text
-                                            style={{
-                                                ...styles.td,
-                                                flex: 1.2,
-                                            }}
-                                        >
+                                        <Text style={{ ...styles.td, flex: 1.2 }}>
                                             {person.lengan ?? "-"}
                                         </Text>
 

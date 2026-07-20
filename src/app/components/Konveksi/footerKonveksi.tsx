@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function FooterKonveksi() {
     return (
-        <footer className="bg-[#3F3F3F] h-full w-full">
+        <footer className="bg-[#1a1a1a] h-full w-full">
             <div className="lg:flex text-[#fafafa] justify-center gap-10 content-center py-10 px-4  ">
                 <div className="max-w-xl flex flex-col ">
                     <h1 className="text-xl md:text-4xl font-bold mb-5">HANV KONVEKSI</h1>

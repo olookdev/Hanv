@@ -258,7 +258,8 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               width: 70,
               backgroundColor: "#006699",
               padding: 4,
-              borderRadius: 5,
+              borderTopLeftRadius: 5,
+              borderBottomLeftRadius: 5,
             }}
           >
             <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>
@@ -271,7 +272,8 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               flex: 1,
               backgroundColor: "#ff6622",
               padding: 4,
-              borderRadius: 5,
+              borderTopRightRadius: 5,
+              borderBottomRightRadius: 5,
             }}
           >
             <Text style={{ fontSize: 11 }}>
@@ -533,7 +535,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
 
 
       {/* HALAMAN 4 : DATA PERSONAL */}
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" style={styles.page} wrap>
         <HeaderComponent namaInstansi={order.namaInstansi} />
 
         <Text
@@ -550,13 +552,10 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
         {order.personalData.length === 0 ? (
           <Text>Tidak ada data personal.</Text>
         ) : (
-          <View
-            style={{
-              border: "1 solid #000",
-            }}
-          >
-            {/* Header */}
+          <View>
+            {/* Header — fixed supaya otomatis muncul ulang di setiap halaman baru */}
             <View
+              fixed
               style={{
                 flexDirection: "row",
                 backgroundColor: "#006699",
@@ -623,14 +622,23 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               ))}
             </View>
 
-            {/* Body */}
+            {/* Body — tiap baris wrap={false} agar tidak terpotong di tengah saat ganti halaman */}
             {order.personalData.map((person, index) => (
               <View
                 key={person.id}
+                wrap={false}
+                minPresenceAhead={24}
                 style={{
                   flexDirection: "row",
                   borderTop: "1 solid #ddd",
+                  borderLeft: "1 solid #ddd",
+                  borderRight: "1 solid #ddd",
+                  borderBottom:
+                    index === order.personalData.length - 1
+                      ? "1 solid #ddd"
+                      : "none",
                   minHeight: 24,
+                  backgroundColor: index % 2 === 0 ? "#ffffff" : "#f9fafb",
                 }}
               >
                 <Text

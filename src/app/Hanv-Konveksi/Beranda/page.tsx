@@ -352,7 +352,7 @@ export default function Beranda() {
                 </div>
             </section>
 
-            <section className="relative bg-[#1e1e1e] py-14 md:py-24 overflow-hidden">
+            <section className="relative bg-[#1a1a1a] py-14 md:py-24 overflow-hidden">
                 {/* dekorasi */}
                 <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#E96209]/10 blur-3xl" />
                 <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#E96209]/10 blur-3xl" />

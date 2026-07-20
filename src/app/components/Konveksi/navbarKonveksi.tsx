@@ -119,7 +119,7 @@ export default function NavbarKonveksi() {
                             </Link>
                         </div>
 
-                        {/* 4. PROFIL / LOGIN */}
+
                         <div className="flex items-center justify-start md:justify-end gap-1 border-t pt-3 mt-4 md:mt-0 md:border-none md:pt-0 w-full">
                             <Link href="/Hanv-Clothing/Beranda" className={getLinkClass("/Hanv-Clothing/Beranda")}>
                                 HANV Clothing
