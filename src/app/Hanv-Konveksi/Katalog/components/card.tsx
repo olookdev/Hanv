@@ -30,10 +30,11 @@ export default function Card({
             className="
                 bg-white
                 border
-                border-[#1a1a1a]
-                rounded-lg
+                border-[#eee]
+                rounded-2xl
                 shadow-sm
-                hover:shadow-lg
+                hover:shadow-xl
+                hover:border-[#E96209]/30
                 transition-all
                 duration-300
                 overflow-hidden
@@ -41,18 +42,18 @@ export default function Card({
         >
             <div className="flex flex-col items-center justify-center lg:flex-row">
                 {/* IMAGE */}
-                <div className="lg:w-72 pt-4 lg:pt-0 w-60 shrink-0">
-                    <div className="relative  lg:ml-3 h-60 md:h-80 lg:h-full min-h-65 ">
+                <div className="lg:w-72 pt-4 lg:pt-4 lg:pl-4 w-60 shrink-0">
+                    <div className="relative lg:ml-0 h-60 md:h-80 lg:h-full min-h-65 rounded-xl overflow-hidden bg-[#fafafa]">
                         {image ? (
                             <Image
                                 src={image}
                                 alt={produk}
                                 fill
                                 sizes="100vw"
-                                className="object-cover rounded-lg"
+                                className="object-cover rounded-xl transition-transform duration-500 hover:scale-105"
                             />
                         ) : (
-                            <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-sm text-gray-500">
+                            <div className="absolute inset-0 flex items-center justify-center bg-[#f0f0f0] text-sm text-[#999]">
                                 Gambar tidak tersedia
                             </div>
                         )}
@@ -60,10 +61,10 @@ export default function Card({
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex-1 p-4 md:p-6">
+                <div className="flex-1 min-w-0 p-4 md:p-6">
                     {/* HEADER */}
                     <div className="mb-4">
-                        <h2 className="text-xl md:text-2xl font-bold text-gray-800">
+                        <h2 className="text-xl md:text-2xl font-bold text-[#1e1e1e]">
                             {produk}
                         </h2>
 
@@ -72,11 +73,11 @@ export default function Card({
                                 className="
                                     px-3 py-1
                                     rounded-full
-                                    bg-blue-100
-                                    text-blue-700
+                                    bg-[#1e1e1e]/5
+                                    text-[#1e1e1e]
                                     text-xs
                                     md:text-sm
-                                    font-medium
+                                    font-semibold
                                 "
                             >
                                 Bahan: {bahan}
@@ -87,11 +88,11 @@ export default function Card({
                                     className="
                                         px-3 py-1
                                         rounded-full
-                                        bg-orange-100
-                                        text-orange-700
+                                        bg-[#E96209]/10
+                                        text-[#E96209]
                                         text-xs
                                         md:text-sm
-                                        font-medium
+                                        font-semibold
                                     "
                                 >
                                     Lengan: {lengan}
@@ -103,23 +104,23 @@ export default function Card({
                     {/* TABEL UKURAN */}
                     {sizes.length > 0 && (
                         <div>
-                            <h3 className="font-semibold text-gray-700 mb-3">
+                            <h3 className="font-semibold text-sm md:text-base text-[#1e1e1e] mb-3">
                                 Tabel Ukuran
                             </h3>
 
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto rounded-xl border border-[#eee]">
 
-                                <table className="w-full border-collapse ">
+                                <table className="w-full border-collapse text-center">
                                     <thead>
                                         <tr className="bg-[#E96209] text-white">
-                                            <th className="border border-[#1a1a1a] p-2 text-[11px] md:text-sm">
+                                            <th className="p-2.5 text-[10px] md:text-sm font-semibold text-left pl-3 ">
                                                 Ukuran
                                             </th>
 
                                             {sizes.map((item) => (
                                                 <th
                                                     key={item.size}
-                                                    className="border border-[#1a1a1a] p-2 text-[11px] md:text-sm"
+                                                    className="p-2.5 text-[10px] md:text-sm font-semibold "
                                                 >
                                                     {item.size}
                                                 </th>
@@ -129,16 +130,15 @@ export default function Card({
 
                                     <tbody>
 
-
-                                        <tr>
-                                            <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
+                                        <tr className="even:bg-[#fafafa]">
+                                            <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                 Lebar
                                             </td>
 
                                             {sizes.map((item) => (
                                                 <td
                                                     key={`l-${item.size}`}
-                                                    className="border p-2 text-center text-[11px] md:text-sm"
+                                                    className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                 >
                                                     {item.lebar}
                                                 </td>
@@ -146,14 +146,14 @@ export default function Card({
                                         </tr>
 
                                         <tr>
-                                            <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
+                                            <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                 Panjang
                                             </td>
 
                                             {sizes.map((item) => (
                                                 <td
                                                     key={`p-${item.size}`}
-                                                    className="border p-2 text-center text-[11px] md:text-sm"
+                                                    className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                 >
                                                     {item.panjang}
                                                 </td>
@@ -161,14 +161,14 @@ export default function Card({
                                         </tr>
                                         {hasLengan && (
                                             <tr>
-                                                <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
+                                                <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                     Lengan
                                                 </td>
 
                                                 {sizes.map((item) => (
                                                     <td
                                                         key={`lg-${item.size}`}
-                                                        className="border p-2 text-center text-[11px] md:text-sm"
+                                                        className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                     >
                                                         {item.lengan ?? "-"}
                                                     </td>
@@ -177,14 +177,14 @@ export default function Card({
                                         )}
                                         {hasBahu && (
                                             <tr>
-                                                <td className="border p-2 bg-gray-100 font-semibold text-[11px] md:text-sm">
+                                                <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                     Bahu
                                                 </td>
 
                                                 {sizes.map((item) => (
                                                     <td
-                                                        key={`lg-${item.size}`}
-                                                        className="border p-2 text-center text-[11px] md:text-sm"
+                                                        key={`bh-${item.size}`}
+                                                        className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                     >
                                                         {item.bahu ?? "-"}
                                                     </td>

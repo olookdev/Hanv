@@ -501,13 +501,9 @@ export default function Pesan() {
             <NavbarKonveksi />
             <main className="bg-[#fafafa] min-h-screen pt-24 pb-10 px-4 md:px-10 lg:px-32 flex flex-col items-center">
 
-                {/* HEADER */}
                 <div className="text-center mb-10 max-w-2xl">
-                    <span className="inline-block text-[10px] md:text-xs font-bold tracking-widest uppercase text-[#E96209] bg-[#E96209]/10 px-3 py-1.5 rounded-full mb-4">
-                        Formulir Pemesanan
-                    </span>
                     <h1 className="text-[#1e1e1e] text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-                        Pesan Produk Konveksi Anda
+                        Formulir Pemesanan
                     </h1>
                     <p className="text-xs md:text-base text-[#6b6b6b] mt-3">
                         Lengkapi formulir di bawah ini dengan detail, tim kami akan menghubungi Anda segera setelah pesanan diterima.
@@ -896,8 +892,8 @@ export default function Pesan() {
                                     <thead className="bg-[#E96209] text-white">
                                         <tr>
                                             <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-[50px]">No</th>
-                                            <th className="p-3 font-semibold min-w-[120px]">Lengan</th>
-                                            <th className="p-3 font-semibold min-w-[110px]">Ukuran</th>
+                                            <th className="p-3 font-semibold min-w-30">Lengan</th>
+                                            <th className="p-3 font-semibold min-w-27.5">Ukuran</th>
 
                                             {columns.map((col) => (
                                                 <th className="p-3 font-semibold min-w-[140px]" key={col}>
