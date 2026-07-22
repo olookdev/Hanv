@@ -354,7 +354,7 @@ export default function BuatSPK() {
                             <div className="w-full h-[680px] border border-gray-300 rounded-lg overflow-hidden bg-gray-100 shadow-lg">
                                 <PDFViewer width="100%" height="100%" className="border-none">
                                     <SPKDocument
-                                        order={order}
+                                        order={order as any}
                                         displayImages={displayImages}
                                         borderImages={borderImages}
                                         sizeCardImage={sizeCardImage}
