@@ -613,7 +613,7 @@ export default function Pesan() {
                                         />
 
                                         <div
-                                            className="border-2 border-[#eee] rounded-xl px-4 py-2.5 text-center min-w-36 text-xs md:text-sm font-medium
+                                            className="border-2 border-[#eee] rounded-xl px-4 py-2.5 text-center min-w-30 text-xs md:text-sm font-medium
                                         transition-all duration-200
                                         hover:border-[#E96209]/40
                                         peer-checked:bg-[#E96209]

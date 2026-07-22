@@ -12,8 +12,8 @@ export default function TentangKami() {
     const portopolio = [
         {
             id: 1,
-            deskripsi: "Pusat Pelatihan Atlit",
-            image: "/portopolio/pusat_pelatihan_atlit.AVIF"
+            deskripsi: "HIMAIKOR UNTIRTA",
+            image: "/portopolio/himaikor.AVIF"
         },
         {
             id: 2,
@@ -86,11 +86,7 @@ export default function TentangKami() {
             image: "/portopolio/unpam.AVIF"
         },
 
-        {
-            id: 16,
-            deskripsi: "HIMAIKOR UNTIRTA",
-            image: "/portopolio/himaikor.AVIF"
-        },
+
     ];
 
     const rekanKami = [

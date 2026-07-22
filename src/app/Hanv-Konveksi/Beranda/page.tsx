@@ -162,19 +162,19 @@ export default function Beranda() {
     const faqData = [
         {
             question: "Area mana saja yang HANV layani?",
-            answer: "HANV Konveksi melayani pemesanan "
+            answer: "HANV Konveksi melayani disemua area."
         },
         {
             question: "Apakah ada minimal jumlah pemesanan (MOQ)?",
-            answer: "Ya, minimal pemesanan di HANV Konveksi adalah 12 pcs (1 lusin)"
+            answer: "Ya, minimal pemesanan di HANV Konveksi adalah 12 pcs (1 lusin)."
         },
         {
             question: "Apakah sayabisa pesan dengan desain sendiri?",
-            answer: "Untuk kaos kami menyediakan Cotton Combed 24s/30s, sedangkan untuk hoodie/sweater kami menggunakan bahan Cotton Fleece atau Terry Door berkualitas premium."
+            answer: "Ya, anda bisa memesan menggunakan desain sendiri."
         },
         {
             question: "Apakah bisa dibuatkan sampel terlebih dahulu?",
-            answer: "Tentu saja bisa. Kami menyediakan layanan pembuatan sampel setelah Anda membayar down payment (DP) atau biaya pembuatan sampel terpisah."
+            answer: "Tentu saja bisa. Kami menyediakan sampel."
         }
 
     ];
