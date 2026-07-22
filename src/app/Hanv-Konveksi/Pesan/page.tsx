@@ -21,6 +21,7 @@ const defaultSizes = {
 };
 
 export default function Pesan() {
+    const [errors, setErrors] = useState<{ [key: string]: boolean }>({});
 
     const [enablePersonalData, setEnablePersonalData] = useState(false);
 
@@ -168,32 +169,32 @@ export default function Pesan() {
     const jenisProduk = [
         {
             title: "T-SHIRT",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/tshirt/Kaos.png",
             items: ["Kaos", "Kaos Oversize", "Polo"],
         },
         {
             title: "PDH",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/PDH/PDH.png",
             items: ["PDH", "WorkShirt"],
         },
         {
             title: "SPORT",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/Sport/jersey.png",
             items: ["Jersey", "Jersey Basket", "Jersey Softball"],
         },
         {
             title: "VEST",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/Vest/Vest.png",
             items: ["Vest"],
         },
         {
             title: "JAS",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/Jas/Jas Lab.png",
             items: ["Almamater", "Jas Laboratorium"],
         },
         {
             title: "JACKET",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/jaket/Boomber.png",
             items: [
                 "Workjacket",
                 "Hoodie",
@@ -209,7 +210,7 @@ export default function Pesan() {
         },
         {
             title: "MERCHS",
-            image: "/Produk/T-Shirt/cover.jpeg",
+            image: "/katalog/tshirt/Kaos.png",
             items: [
                 "Tumbler",
                 "Totebag",
@@ -513,6 +514,23 @@ export default function Pesan() {
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
+
+                        const newErrors: { [key: string]: boolean } = {
+                            namaPemesan: !formData.namaPemesan.trim(),
+                            namaInstansi: !formData.namaInstansi.trim(),
+                            nomorTelepon: !formData.nomorTelepon.trim(),
+                            produkDipilih: !produkDipilih.trim(),
+                        };
+
+                        setErrors(newErrors);
+
+                        const hasError = Object.values(newErrors).some(Boolean);
+
+                        if (hasError) {
+                            alert("Nama Pemesan, Nama Instansi, dan Nomor Telepon wajib diisi!");
+                            return;
+                        }
+
                         setShowConfirm(true);
                     }}
                     className="w-full max-w-5xl space-y-6"
@@ -572,9 +590,14 @@ export default function Pesan() {
                         <div className="mt-8">
                             <h3 className="font-semibold text-sm md:text-base text-[#1e1e1e] mb-3">
                                 Pilih Produk
+                                {errors.produkDipilih && (
+                                    <span className="text-red-500"> *wajib dipilih</span>
+                                )}
                             </h3>
 
-                            <div className="flex flex-wrap gap-2.5 md:gap-3">
+                            <div
+                                className={`flex flex-wrap gap-2.5 md:gap-3 rounded-xl p-2 transition ${errors.produkDipilih ? "ring-2 ring-red-500" : ""}`}
+                            >
                                 {selectedKategori?.items.map((item) => (
                                     <label key={item} className="cursor-pointer">
                                         <input
@@ -582,7 +605,10 @@ export default function Pesan() {
                                             name="produk"
                                             value={item}
                                             checked={produkDipilih === item}
-                                            onChange={() => setProdukDipilih(item)}
+                                            onChange={() => {
+                                                setProdukDipilih(item);
+                                                setErrors((prev) => ({ ...prev, produkDipilih: false }));
+                                            }}
                                             className="hidden peer"
                                         />
 
@@ -624,17 +650,20 @@ export default function Pesan() {
                                 label="Nama Pemesan"
                                 value={formData.namaPemesan}
                                 onChange={(v) => handleInputChange("namaPemesan", v)}
+                                error={errors.namaPemesan}
                             />
                             <Input
                                 label="Nama Instansi"
                                 value={formData.namaInstansi}
                                 onChange={(v) => handleInputChange("namaInstansi", v)}
+                                error={errors.namaInstansi}
                             />
 
                             <Input
                                 label="Nomor Telepon Pemesan"
                                 value={formData.nomorTelepon}
                                 onChange={(v) => handleInputChange("nomorTelepon", v)}
+                                error={errors.nomorTelepon}
                             />
                             <Select
                                 label="Sablon / Bordir"
@@ -891,12 +920,12 @@ export default function Pesan() {
                                 <table className="min-w-full text-sm border-collapse">
                                     <thead className="bg-[#E96209] text-white">
                                         <tr>
-                                            <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-[50px]">No</th>
+                                            <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-12.5">No</th>
                                             <th className="p-3 font-semibold min-w-30">Lengan</th>
                                             <th className="p-3 font-semibold min-w-27.5">Ukuran</th>
 
                                             {columns.map((col) => (
-                                                <th className="p-3 font-semibold min-w-[140px]" key={col}>
+                                                <th className="p-3 font-semibold min-w-35" key={col}>
                                                     {col}
                                                 </th>
                                             ))}
@@ -906,11 +935,11 @@ export default function Pesan() {
                                     <tbody>
                                         {generatedRows.map((row, i) => (
                                             <tr key={i} className="even:bg-[#fafafa]">
-                                                <td className="border-t border-[#eee] p-3 text-center text-[#6b6b6b] sticky left-0 bg-inherit min-w-[50px]">
+                                                <td className="border-t border-[#eee] p-3 text-center text-[#6b6b6b] sticky left-0 bg-inherit min-w-12.5">
                                                     {i + 1}
                                                 </td>
 
-                                                <td className="border-t border-[#eee] p-2 min-w-[120px]">
+                                                <td className="border-t border-[#eee] p-2 min-w-30">
                                                     <input
                                                         value={row.lengan}
                                                         readOnly
@@ -918,7 +947,7 @@ export default function Pesan() {
                                                     />
                                                 </td>
 
-                                                <td className="border-t border-[#eee] p-2 min-w-[110px]">
+                                                <td className="border-t border-[#eee] p-2 min-w-27.5">
                                                     <input
                                                         value={row.ukuran}
                                                         readOnly
@@ -927,7 +956,7 @@ export default function Pesan() {
                                                 </td>
 
                                                 {columns.map((col) => (
-                                                    <td key={col} className="border-t border-[#eee] p-2 min-w-[140px]">
+                                                    <td key={col} className="border-t border-[#eee] p-2 min-w-35">
                                                         <input
                                                             value={personalData[i]?.fields?.[col] ?? ""}
                                                             onChange={(e) => updatePersonalData(i, col, e.target.value)}
@@ -949,10 +978,10 @@ export default function Pesan() {
                                 <table className="min-w-full text-sm border-collapse">
                                     <thead className="bg-[#E96209] text-white">
                                         <tr>
-                                            <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-[50px]">No</th>
+                                            <th className="p-3 font-semibold sticky left-0 bg-[#E96209] min-w-12.5">No</th>
 
                                             {columns.map((col) => (
-                                                <th key={col} className="p-3 font-semibold min-w-[140px]">
+                                                <th key={col} className="p-3 font-semibold min-w-35">
                                                     {col}
                                                 </th>
                                             ))}
@@ -962,12 +991,12 @@ export default function Pesan() {
                                     <tbody>
                                         {Array.from({ length: qtyMerch }).map((_, i) => (
                                             <tr key={i} className="even:bg-[#fafafa]">
-                                                <td className="border-t border-[#eee] p-3 text-center text-[#6b6b6b] sticky left-0 bg-inherit min-w-[50px]">
+                                                <td className="border-t border-[#eee] p-3 text-center text-[#6b6b6b] sticky left-0 bg-inherit min-w-12.5">
                                                     {i + 1}
                                                 </td>
 
                                                 {columns.map((col) => (
-                                                    <td key={col} className="border-t border-[#eee] p-2 min-w-[140px]">
+                                                    <td key={col} className="border-t border-[#eee] p-2 min-w-35">
                                                         <input
                                                             value={personalData[i]?.fields?.[col] ?? ""}
                                                             onChange={(e) => updatePersonalData(i, col, e.target.value)}
@@ -1044,16 +1073,19 @@ function Input({
     value,
     onChange,
     type = "text",
+    error = false,
 }: {
     label: string;
     value: string;
     onChange: (value: string) => void;
     type?: string;
+    error?: boolean;
 }) {
     return (
         <div>
             <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">
                 {label}
+                {error && <span className="text-red-500"> *wajib diisi</span>}
             </label>
 
             <input

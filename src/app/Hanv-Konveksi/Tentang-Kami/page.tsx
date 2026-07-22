@@ -13,118 +13,98 @@ export default function TentangKami() {
         {
             id: 1,
             deskripsi: "Pusat Pelatihan Atlit",
+            image: "/portopolio/pusat_pelatihan_atlit.AVIF"
         },
         {
             id: 2,
             deskripsi: "Pencak Silat SMPN 28 Tangerang",
+            image: "/portopolio/smpn28.AVIF"
         },
         {
             id: 3,
             deskripsi: "Padjadjaran Cimande",
+            image: "/portopolio/cimande.AVIF"
         },
         {
             id: 4,
             deskripsi: "Taekwondo SMA  1 KIBIN",
+            image: "/portopolio/sma1kibin.AVIF"
         },
         {
             id: 5,
             deskripsi: "UKM Musik UBSI",
+            image: "/portopolio/ukm_musik.AVIF"
         },
         {
             id: 6,
             deskripsi: "Pencak Silat SMPN 3 Tangerang",
+            image: "/portopolio/smpn3.AVIF"
         },
         {
             id: 7,
-            deskripsi: "Pusat Pelatihan Atlit",
+            deskripsi: "Pelatihan Atlit",
+            image: "/portopolio/pelatihan_atlit.AVIF"
         },
         {
             id: 8,
             deskripsi: "KABEBEPEQ SQUAD",
+            image: "/portopolio/riski.AVIF"
         },
         {
             id: 9,
             deskripsi: "HIMAIKOR UNTIRTA",
+            image: "/portopolio/himaikor.AVIF"
         },
         {
             id: 10,
             deskripsi: "Taekwondo SMP 1 Padelangan",
+            image: "/portopolio/taekwondo_smp1.AVIF"
         },
         {
             id: 11,
             deskripsi: "PT Kotak Lingkaran Rezeki Indonesia",
+            image: "/portopolio/PTkotak.AVIF"
         },
         {
             id: 12,
             deskripsi: "PT Master Pondasi Raya",
+            image: "/portopolio/PTmaster.AVIF"
         },
         {
             id: 13,
             deskripsi: "Modern Pentathlon Indonesia Tangsel",
+            image: "/portopolio/MPItangsel.AVIF"
         },
         {
             id: 14,
             deskripsi: "Modern Pentathlon Indonesia Banten",
+            image: "/portopolio/MPIbanten.AVIF"
         },
         {
             id: 15,
             deskripsi: "UKM E-Sport UNPAM",
+            image: "/portopolio/unpam.AVIF"
         },
         {
             id: 16,
             deskripsi: "Pusat Pelatihan Atlit Tangerang",
+            image: "/portopolio/atlit_tangerang.AVIF"
         },
     ];
 
     const rekanKami = [
-        {
-            id: 1,
-            deskripsi: "Pusat",
-        },
-        {
-            id: 2,
-            deskripsi: "Pencak ",
-        },
-        {
-            id: 3,
-            deskripsi: " Cimande",
-        },
-        {
-            id: 4,
-            deskripsi: " KIBIN",
-        },
-        {
-            id: 5,
-            deskripsi: " UBSI",
-        },
-        {
-            id: 6,
-            deskripsi: " Tangerang",
-        },
-        {
-            id: 7,
-            deskripsi: " Atlit",
-        },
-        {
-            id: 8,
-            deskripsi: " SQUAD",
-        },
-        {
-            id: 9,
-            deskripsi: "HIMAIKOR ",
-        },
-        {
-            id: 10,
-            deskripsi: "Taekwondo ",
-        },
-        {
-            id: 11,
-            deskripsi: "Indonesia",
-        },
-        {
-            id: 12,
-            deskripsi: "Raya",
-        },
+        { id: 1, logo: "/rekan/logo1.png" },
+        { id: 2, logo: "/rekan/logo1.png" },
+        { id: 3, logo: "/rekan/logo1.png" },
+        { id: 4, logo: "/rekan/logo1.png" },
+        { id: 5, logo: "/rekan/logo1.png" },
+        { id: 6, logo: "/rekan/logo1.png" },
+        { id: 7, logo: "/rekan/logo1.png" },
+        { id: 8, logo: "/rekan/logo1.png" },
+        { id: 9, logo: "/rekan/logo1.png" },
+        { id: 10, logo: "/rekan/logo1.png" },
+        { id: 11, logo: "/rekan/logo1.png" },
+        { id: 12, logo: "/rekan/logo1.png" },
     ];
     const kanan = {
         initial: { opacity: 0, x: -100 },
@@ -236,30 +216,70 @@ export default function TentangKami() {
                                 variants={cardVariants}
                                 className={isLastAndAlone ? "col-span-3 flex justify-center" : ""}
                             >
-                                <CardPortopolio description={item.deskripsi} />
+                                <CardPortopolio description={item.deskripsi} image={item.image} />
                             </motion.div>
                         );
                     })}
                 </motion.div>
-                <motion.div {...atas} transition={{ duration: 1.5 }} className="h-full bg-[#2B6EBC] rounded-xl my-5 py-5 flex flex-col items-center justify-center">
-                    <motion.h1 {...atas} transition={{ delay: 0.5, duration: 1.0 }} className="text-[#fafafa] text-2xl md:text-4xl lg:text-6xl font-bold flex justify-center">Rekan Kami</motion.h1>
-                    <div className="grid grid-cols-6 gap-y-4 gap-x-7 justify-center items-center mt-5 md:mt-10">
-                        {rekanKami.map((item, index) => {
-                            const isLastAndAlone = index === portopolio.length - 1 && portopolio.length % 3 === 1;
 
-                            return (
-                                <div
-                                    key={item.id}
-                                    className={isLastAndAlone ? "col-span-3 flex justify-center" : ""}
-                                >
-                                    <CardRekanKami description={item.deskripsi} />
-                                </div>
-                            );
-                        })}
-                    </div>
-                </motion.div>
+                <div className="text-center mt-20 md:mt-40 mb-3">
+
+                    <motion.h1
+                        {...atas}
+                        transition={{ delay: 0.3, duration: 1.0 }}
+                        className="text-[#3f3f3f] text-2xl md:text-4xl lg:text-6xl font-bold"
+                    >
+                        Rekan <span className="text-[#E96209]">Kami</span>
+                    </motion.h1>
+
+                    <p className="text-xs md:text-sm text-[#1a1a1a] mt-3 max-w-lg mx-auto">
+                        Beberapa mitra, komunitas, dan instansi yang telah mempercayakan kebutuhan apparel mereka kepada kami
+                    </p>
+                </div>
+
             </div>
 
+            <div className="relative w-full overflow-hidden bg-[#2B6EBC] py-14 md:py-20 px-5 md:px-20">
+
+                {/* Garis aksen tipis oranye di atas & bawah section */}
+                <div className="pointer-events-none absolute top-0 left-0 h-1 w-full bg-linear-to-r from-transparent via-[#E96209] to-transparent" />
+                <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-linear-to-r from-transparent via-[#E96209] to-transparent" />
+
+                <div className="relative z-10 max-w-8xl mx-auto">
+                    <div className="relative w-full overflow-hidden rounded-2xl">
+                        {/* Fade kiri & kanan disamakan dengan warna background biru */}
+                        <div className="pointer-events-none absolute rounded-2xl left-0 top-0 z-10 h-full w-12 md:w-28 bg-linear-to-r from-[#ffffff] to-transparent" />
+                        <div className="pointer-events-none absolute rounded-2xl right-0 top-0 z-10 h-full w-12 md:w-28 bg-linear-to-l from-[#white] to-transparent" />
+
+                        <div className="flex w-max animate-marquee gap-4 md:gap-6">
+                            {[...rekanKami, ...rekanKami].map((item, idx) => (
+                                <div key={`${item.id}-${idx}`} className="w-36 md:w-44 shrink-0">
+                                    <CardRekanKami logo={item.logo} />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <style jsx global>{`
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    .animate-marquee {
+        animation: marquee 25s linear infinite;
+    }
+
+    .animate-marquee:hover {
+        animation-play-state: paused;
+    }
+`}</style>
             <FooterKonveksi />
         </main>
     );

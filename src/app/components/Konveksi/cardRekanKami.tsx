@@ -1,17 +1,21 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 type CardProps = {
-    description: string;
+    logo: string;
 };
 
-export default function CardRekanKami({ description }: CardProps) {
+export default function CardRekanKami({ logo }: CardProps) {
     return (
-
-
-
-        <div className="h-40 w-40  p-1 md:p-2 bg-[#E96209] border-2 border-[#3f3f3f] rounded-lg shadow-lg flex items-center justify-center">
-            <p className="text-xs  font-bold text-center text-[#fafafa]">{description}</p>
+        <div className="group relative flex h-24 md:h-28 w-full items-center justify-center rounded-2xl bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-lg">
+            <div className="relative h-full w-full transition-all duration-300 ">
+                <Image
+                    src={logo}
+                    alt=""
+                    fill
+                    className="object-contain"
+                    sizes="180px"
+                />
+            </div>
         </div>
-
     );
 }
