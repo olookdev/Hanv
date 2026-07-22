@@ -65,7 +65,7 @@ export default function NavbarKonveksi() {
 
                     {/* 1. LOGO (Kiri) */}
                     <div className="flex items-center justify-start">
-                        <img src="/logo/logo.png" alt="Logo" className="h-10" />
+                        <img src="/Logo/logo.png" alt="Logo" className="h-10" />
                     </div>
 
                     {/* 2. TOMBOL HAMBURGER */}

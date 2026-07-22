@@ -7,7 +7,7 @@ export const productData = {
                 produk: "Kaos",
                 bahan: "Cotton Combed 30s",
                 lengan: "Pendek",
-                image: "/katalog/tshirt/kaos.png",
+                image: "/katalog/tshirt/Kaos.png",
                 sizes: [
                     { size: "S", lebar: 48, panjang: 68 },
 
@@ -17,7 +17,7 @@ export const productData = {
                 produk: "Kaos Oversize",
                 bahan: "Cotton Combed 24s",
                 lengan: "Pendek",
-                image: "/katalog/tshirt/kaos.png",
+                image: "/katalog/tshirt/Kaos.png",
                 sizes: [
                     { size: "S", lebar: 48, panjang: 68 },
 
@@ -121,7 +121,7 @@ export const productData = {
                 produk: "Coach Jacket",
                 bahan: "Ripstop",
                 lengan: "Pendek",
-                image: "/katalog/jaket/Coach jacket.png",
+                image: "/katalog/jaket/Coach Jacket.png",
                 sizes: [
                     { size: "XS", lebar: 53, panjang: 70.5, lengan: 62 },
                     { size: "S", lebar: 56, panjang: 72, lengan: 63 },
@@ -172,7 +172,7 @@ export const productData = {
                 produk: "Sport Jacket",
                 bahan: "Ripstop",
                 lengan: "Pendek",
-                image: "/katalog/jaket/Sport jacket.png",
+                image: "/katalog/jaket/Sport Jacket.png",
                 sizes: [
                     { size: "S", lebar: 48, panjang: 68 },
 
@@ -214,7 +214,7 @@ export const productData = {
                 produk: "Jersey Basket",
                 bahan: "Ripstop",
                 lengan: "Bolong",
-                image: "/katalog/Sport/jersey basket.png",
+                image: "/katalog/Sport/Jersey basket.png",
                 sizes: [
                     { size: "S", lebar: 48, panjang: 68 },
 
@@ -223,7 +223,7 @@ export const productData = {
                 produk: "Jersey Softball",
                 bahan: "Ripstop",
                 lengan: "Pendek",
-                image: "/katalog/Sport/jersey Softball.png",
+                image: "/katalog/Sport/Jersey Softball.png",
                 sizes: [
                     { size: "S", lebar: 48, panjang: 68 },
 
@@ -288,46 +288,40 @@ export const productData = {
         description: "Merchandise itu barang-barang keren yang bisa dipakai sehari-hari sekaligus nunjukin identitas brand, komunitas, atau event kamu. Jadi bukan cuma sekadar dipakai, tapi juga bisa jadi cara buat nunjukin kebanggaan dan gaya.",
         products: [
             {
-                produk: "Thumblr",
-                bahan: "Ripstop",
-                deskripsi: "tempat minummmmmm mmmmmm mmmmmmm mmmm mmmmmm mmmm mmmmmm mmm mmmmmmm mmmmmmm mmmmmmmmmmmmm",
-                image: "/Produk/T-Shirt/cover.jpeg",
-
+                produk: "Tumbler",
+                bahan: "Stainless Steel / Plastik BPA Free",
+                deskripsi: "Botol minum praktis dan tahan lama untuk menjaga suhu minuman Anda sepanjang hari.",
+                image: "/Produk/Tumbler/cover.jpeg",
             },
             {
                 produk: "Totebag",
-                bahan: "Ripstop",
-                deskripsi: "buat barang",
-                image: "/Produk/T-Shirt/cover.jpeg",
-
+                bahan: "Ripstop / Kanvas",
+                deskripsi: "Tas jinjing serbaguna yang kuat dan luas, cocok untuk membawa perlengkapan harian.",
+                image: "/Produk/Totebag/cover.jpeg",
             },
             {
-                produk: "Lanyard + Id Card",
-                bahan: "Ripstop",
-                deskripsi: "Ripstop",
-                image: "/Produk/T-Shirt/cover.jpeg",
-
+                produk: "Lanyard + ID Card",
+                bahan: "Tali Tisu / Polyester",
+                deskripsi: "Tali gantungan ID card yang nyaman digunakan sehari-hari untuk identitas kantor atau acara.",
+                image: "/Produk/Lanyard/cover.jpeg",
             },
             {
                 produk: "Gantungan Kunci",
-                bahan: "Ripstop",
-                deskripsi: "Ripstop",
-                image: "/Produk/T-Shirt/cover.jpeg",
-
+                bahan: "Akrilik / Karet / Logam",
+                deskripsi: "Aksesori gantungan kunci unik dan menarik untuk mempercantik kunci atau tas Anda.",
+                image: "/Produk/Gantungan-Kunci/cover.jpeg",
             },
             {
                 produk: "Topi",
-                bahan: "Ripstop",
-                deskripsi: "Ripstop",
-                image: "/Produk/T-Shirt/cover.jpeg",
-
+                bahan: "Ripstop / Rafel / Twill",
+                deskripsi: "Topi kasual berbahan nyaman untuk melindungi diri dari sinar matahari sekaligus melengkapi gaya Anda.",
+                image: "/Produk/Topi/cover.jpeg",
             },
             {
                 produk: "Gelang Karet",
-                bahan: "Ripstop",
-                deskripsi: "Ripstop",
-                image: "/Produk/T-Shirt/cover.jpeg",
-
+                bahan: "Silikon / Karet Synthetic",
+                deskripsi: "Gelang karet elastis dan tahan air, sangat cocok untuk merchandise atau kenang-kenangan acara.",
+                image: "/Produk/Gelang-Karet/cover.jpeg",
             },
         ],
     },

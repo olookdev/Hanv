@@ -64,7 +64,7 @@ export default function NavbaClothing() {
 
                     {/* 1. LOGO (Kiri) */}
                     <div className="flex items-center justify-start">
-                        <img src="/logo/logo2.png" alt="Logo" className="h-10" />
+                        <img src="/Logo/logo2.PNG" alt="Logo" className="h-10" />
                     </div>
 
                     {/* 2. TOMBOL HAMBURGER */}
