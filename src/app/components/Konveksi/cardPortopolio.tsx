@@ -1,26 +1,29 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 type CardProps = {
     description: string;
     image: string;
 };
 
-export default function CardPortfolio({ description, image, }: CardProps) {
+export default function CardPortfolio({ description, image }: CardProps) {
     return (
-        <div className="flex w-full flex-col items-center justify-center">
-            {/* Bagian Gambar / Icon */}
-            <div className="relative flex items-center justify-center rounded-t-lg  bg-[#2B6EBC] h-21 w-25 sm:h-28 sm:w-35 md:h-37 md:w-50 xl:h-58 xl:w-80">
+        <div className="flex w-full flex-col overflow-hidden rounded-xl border-2 border-[#3f3f3f] shadow-lg">
+            {/* Bagian Gambar */}
+            <div className="relative w-full aspect-square sm:aspect-4/3 bg-[#2B6EBC]">
                 <Image
                     src={image}
                     fill
-                    alt=""
-                    className="object-cover rounded-t-lg"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    alt={description}
+                    className="object-cover"
+                    sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 320px"
                 />
             </div>
 
-            <div className="h-17 w-28 sm:h-20 sm:w-40 xl:h-25 md:w-53 xl:w-85 p-1 md:p-2 bg-[#E96209] border-2 border-[#3f3f3f] rounded-lg shadow-lg flex items-center justify-center">
-                <p className="text-xs md:text-sm xl:text-xl font-normal md:font-bold text-center text-[#fafafa]">{description}</p>
+            {/* Bagian Deskripsi */}
+            <div className="flex min-h-12 sm:min-h-16 md:min-h-20 items-center justify-center bg-[#E96209] p-1.5 sm:p-2 md:p-3">
+                <p className="line-clamp-2 text-center text-[10px] sm:text-xs md:text-sm xl:text-base font-semibold text-[#fafafa] leading-tight">
+                    {description}
+                </p>
             </div>
         </div>
     );

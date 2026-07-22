@@ -52,8 +52,8 @@ export default function TentangKami() {
         },
         {
             id: 9,
-            deskripsi: "HIMAIKOR UNTIRTA",
-            image: "/portopolio/himaikor.AVIF"
+            deskripsi: "Pusat Pelatihan Atlit Tangerang",
+            image: "/portopolio/atlit_tangerang.AVIF"
         },
         {
             id: 10,
@@ -85,26 +85,27 @@ export default function TentangKami() {
             deskripsi: "UKM E-Sport UNPAM",
             image: "/portopolio/unpam.AVIF"
         },
+
         {
             id: 16,
-            deskripsi: "Pusat Pelatihan Atlit Tangerang",
-            image: "/portopolio/atlit_tangerang.AVIF"
+            deskripsi: "HIMAIKOR UNTIRTA",
+            image: "/portopolio/himaikor.AVIF"
         },
     ];
 
     const rekanKami = [
         { id: 1, logo: "/rekan/logo1.png" },
-        { id: 2, logo: "/rekan/logo1.png" },
-        { id: 3, logo: "/rekan/logo1.png" },
-        { id: 4, logo: "/rekan/logo1.png" },
-        { id: 5, logo: "/rekan/logo1.png" },
-        { id: 6, logo: "/rekan/logo1.png" },
-        { id: 7, logo: "/rekan/logo1.png" },
-        { id: 8, logo: "/rekan/logo1.png" },
-        { id: 9, logo: "/rekan/logo1.png" },
-        { id: 10, logo: "/rekan/logo1.png" },
-        { id: 11, logo: "/rekan/logo1.png" },
-        { id: 12, logo: "/rekan/logo1.png" },
+        { id: 2, logo: "/rekan/logo2.AVIF" },
+        { id: 3, logo: "/rekan/logo3.AVIF" },
+        { id: 4, logo: "/rekan/logo4.AVIF" },
+        { id: 5, logo: "/rekan/logo5.AVIF" },
+        { id: 6, logo: "/rekan/logo6.AVIF" },
+        { id: 7, logo: "/rekan/logo7.AVIF" },
+        { id: 8, logo: "/rekan/logo8.AVIF" },
+        { id: 9, logo: "/rekan/logo9.AVIF" },
+        { id: 10, logo: "/rekan/logo10.AVIF" },
+        { id: 11, logo: "/rekan/logo11.AVIF" },
+        { id: 12, logo: "/rekan/logo12.AVIF" },
     ];
     const kanan = {
         initial: { opacity: 0, x: -100 },
