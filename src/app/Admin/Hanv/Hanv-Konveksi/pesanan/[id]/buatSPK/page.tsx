@@ -351,7 +351,7 @@ export default function BuatSPK() {
                             </div>
 
                             {/* PDF Live Viewer Screen */}
-                            <div className="w-full h-[680px] border border-gray-300 rounded-lg overflow-hidden bg-gray-100 shadow-lg">
+                            <div className="w-full h-170 border border-gray-300 rounded-lg overflow-hidden bg-gray-100 shadow-lg">
                                 <PDFViewer width="100%" height="100%" className="border-none">
                                     <SPKDocument
                                         order={order as any}
