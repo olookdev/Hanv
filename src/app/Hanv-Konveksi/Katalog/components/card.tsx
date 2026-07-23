@@ -131,14 +131,14 @@ export default function Card({
                                     <tbody>
 
                                         <tr className="even:bg-[#fafafa]">
-                                            <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
+                                            <td className="p-2.5 text-left pl-1 bg-[#fafafa] font-semibold text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                 Lebar
                                             </td>
 
                                             {sizes.map((item) => (
                                                 <td
                                                     key={`l-${item.size}`}
-                                                    className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
+                                                    className="p-2.5 text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                 >
                                                     {item.lebar}
                                                 </td>
@@ -146,14 +146,14 @@ export default function Card({
                                         </tr>
 
                                         <tr>
-                                            <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
+                                            <td className="p-2.5 text-left pl-1 bg-[#fafafa] font-semibold text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                 Panjang
                                             </td>
 
                                             {sizes.map((item) => (
                                                 <td
                                                     key={`p-${item.size}`}
-                                                    className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
+                                                    className="p-2.5 text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                 >
                                                     {item.panjang}
                                                 </td>
@@ -161,14 +161,14 @@ export default function Card({
                                         </tr>
                                         {hasLengan && (
                                             <tr>
-                                                <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
+                                                <td className="p-2.5 text-left pl-1 bg-[#fafafa] font-semibold text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                     Lengan
                                                 </td>
 
                                                 {sizes.map((item) => (
                                                     <td
                                                         key={`lg-${item.size}`}
-                                                        className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
+                                                        className="p-2.5 text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                     >
                                                         {item.lengan ?? "-"}
                                                     </td>
@@ -177,14 +177,14 @@ export default function Card({
                                         )}
                                         {hasBahu && (
                                             <tr>
-                                                <td className="p-2.5 text-left pl-3 bg-[#fafafa] font-semibold text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
+                                                <td className="p-2.5 text-left pl-1 bg-[#fafafa] font-semibold text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]">
                                                     Bahu
                                                 </td>
 
                                                 {sizes.map((item) => (
                                                     <td
                                                         key={`bh-${item.size}`}
-                                                        className="p-2.5 text-[10px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
+                                                        className="p-2.5 text-[8px] md:text-sm text-[#3f3f3f] border-t border-[#eee]"
                                                     >
                                                         {item.bahu ?? "-"}
                                                     </td>
