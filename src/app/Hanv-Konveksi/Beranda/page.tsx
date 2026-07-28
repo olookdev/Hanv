@@ -161,7 +161,7 @@ export default function Beranda() {
     // Data pertanyaan dan jawaban FAQ
     const faqData = [
         {
-            question: "Area mana saja yang HANV layani?",
+            question: "Area mana saja yang HANV layani? ",
             answer: "HANV Konveksi melayani disemua area."
         },
         {
