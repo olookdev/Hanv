@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
-
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function LoginPage() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const [mode, setMode] = useState<"admin" | "user">("admin");
+    const [userMode, setUserMode] = useState<"login" | "register">("login");
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -40,6 +43,7 @@ export default function LoginPage() {
                 body: JSON.stringify({
                     username,
                     password,
+                    role: mode,
                 }),
             });
 
@@ -52,11 +56,53 @@ export default function LoginPage() {
 
             triggerToast("Login berhasil! Mengalihkan...", "success");
 
+            const redirectTo = searchParams.get("next") || (mode === "admin" ? "/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk" : "/Hanv-Konveksi/Pesan");
+
             setTimeout(() => {
-                router.push("/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk");
+                router.push(redirectTo);
             }, 1500);
 
         } catch (error) {
+            triggerToast("Terjadi kesalahan jaringan atau server", "error");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleRegister = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (password !== confirmPassword) {
+            triggerToast("Konfirmasi password tidak cocok", "error");
+            return;
+        }
+
+        try {
+            setLoading(true);
+
+            const res = await fetch("/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username,
+                    password,
+                }),
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                triggerToast(data.message || "Gagal mendaftar", "error");
+                return;
+            }
+
+            triggerToast("Pendaftaran berhasil. Silakan login sebagai user.", "success");
+            setMode("user");
+            setPassword("");
+            setConfirmPassword("");
+        } catch {
             triggerToast("Terjadi kesalahan jaringan atau server", "error");
         } finally {
             setLoading(false);
@@ -105,11 +151,33 @@ export default function LoginPage() {
 
                 {/* Panel Kanan (Form Login) */}
                 <div className="w-full md:w-1/2 flex flex-col justify-center p-8 sm:p-12 bg-gray-50">
-                    <h2 className="text-3xl font-bold text-gray-800 text-center mb-8 tracking-tight">
-                        LOGIN
+
+
+                    <h2 className="text-3xl font-bold text-gray-800 text-center mb-4 tracking-tight">
+                        {mode === "admin" ? "LOGIN" : (userMode === "login" ? "LOGIN USER" : "DAFTAR USER")}
                     </h2>
 
-                    <form onSubmit={handleLogin} className="space-y-5">
+
+                    {mode === "user" && (
+                        <div className="flex rounded-full bg-gray-200 p-1 mb-4">
+                            <button
+                                type="button"
+                                onClick={() => setUserMode("login")}
+                                className={`flex-1 rounded-full px-3 py-2 text-sm font-semibold transition ${userMode === "login" ? "bg-[#2F6DBB] text-white" : "text-gray-600"}`}
+                            >
+                                Login
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setUserMode("register")}
+                                className={`flex-1 rounded-full px-3 py-2 text-sm font-semibold transition ${userMode === "register" ? "bg-[#2F6DBB] text-white" : "text-gray-600"}`}
+                            >
+                                Daftar
+                            </button>
+                        </div>
+                    )}
+
+                    <form onSubmit={mode === "admin" || userMode === "login" ? handleLogin : handleRegister} className="space-y-5">
                         {/* Input Username */}
                         <div>
                             <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
@@ -158,15 +226,32 @@ export default function LoginPage() {
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between pt-1 text-xs">
-                            <label className="flex items-center gap-2 text-gray-600 cursor-pointer select-none">
-                                <input type="checkbox" className="rounded text-[#2F6DBB] focus:ring-0" />
-                                Ingat Saya
-                            </label>
-                            <a href="#" className="text-[#2F6DBB] hover:underline font-medium">Lupa Password?</a>
-                        </div>
+                        {mode === "user" && userMode === "register" && (
+                            <div>
+                                <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+                                    Konfirmasi Password
+                                </label>
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    value={confirmPassword}
+                                    onChange={(e) => setConfirmPassword(e.target.value)}
+                                    placeholder="Ulangi password Anda..."
+                                    required={mode === "user"}
+                                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2F6DBB] focus:ring-4 focus:ring-[#2F6DBB]/10 transition-all bg-white text-gray-800 placeholder-gray-400"
+                                />
+                            </div>
+                        )}
 
-                        {/* Tombol Submit */}
+                        {mode === "admin" && (
+                            <div className="flex items-center justify-between pt-1 text-xs">
+                                <label className="flex items-center gap-2 text-gray-600 cursor-pointer select-none">
+                                    <input type="checkbox" className="rounded text-[#2F6DBB] focus:ring-0" />
+                                    Ingat Saya
+                                </label>
+                                <a href="#" className="text-[#2F6DBB] hover:underline font-medium">Lupa Password?</a>
+                            </div>
+                        )}
+
                         <button
                             type="submit"
                             disabled={loading}
@@ -181,7 +266,7 @@ export default function LoginPage() {
                                     <span>MEMPROSES...</span>
                                 </>
                             ) : (
-                                "MASUK"
+                                mode === "admin" ? "MASUK ADMIN" : (userMode === "login" ? "MASUK USER" : "DAFTAR USER")
                             )}
                         </button>
                     </form>

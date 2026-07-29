@@ -2,12 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function NavbarKonveksi() {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
     const pathname = usePathname();
+    const router = useRouter();
 
     // 1. Mencegah / mengunci scroll halaman utama saat dropdown terbuka di HP
     useEffect(() => {
@@ -37,9 +39,34 @@ export default function NavbarKonveksi() {
             }
         };
 
+        const checkLogin = () => {
+            const hasSessionCookie = document.cookie.split(";").some((cookie) => {
+                const [name] = cookie.trim().split("=");
+                return name === "auth_status" || name === "token";
+            });
+            setIsLoggedIn(hasSessionCookie);
+        };
+
+        checkLogin();
         window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener("focus", checkLogin);
+        window.addEventListener("storage", checkLogin);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("focus", checkLogin);
+            window.removeEventListener("storage", checkLogin);
+        };
     }, []);
+
+    const handleLogout = async () => {
+        try {
+            await fetch("/api/logout", { method: "POST", credentials: "include" });
+            setIsLoggedIn(false);
+            router.replace("/Hanv-Konveksi/Login");
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
     const getLinkClass = (path: string | string[]) => {
         const baseClass = "transition-all hover:text-[#E96209] hover:font-bold";
@@ -114,19 +141,39 @@ export default function NavbarKonveksi() {
                             <Link href="/Hanv-Konveksi/Pesan" className={getLinkClass("/Hanv-Konveksi/Pesan")}>
                                 Pesan
                             </Link>
+                            <Link href="/Hanv-Konveksi/Riwayat" className={getLinkClass("/Hanv-Konveksi/Riwayat")}>
+                                Riwayat
+                            </Link>
                             <Link href="/Hanv-Konveksi/Tentang-Kami" className={getLinkClass("/Hanv-Konveksi/Tentang-Kami")}>
                                 Tentang Kami
                             </Link>
+
                         </div>
 
 
-                        <div className="flex items-center justify-start md:justify-end gap-1 border-t pt-3 mt-4 md:mt-0 md:border-none md:pt-0 w-full">
+                        <div className="flex items-center justify-start md:justify-end gap-2 border-t pt-3 mt-4 md:mt-0 md:border-none md:pt-0 w-full">
                             <Link href="/Hanv-Clothing/Beranda" className={getLinkClass("/Hanv-Clothing/Beranda")}>
                                 HANV Clothing
                             </Link>
                             <div className="relative -top-2">
                                 <p className="bg-[#E96209] px-1 rounded-lg text-[#fafafa] text-[9px]">Baru</p>
                             </div>
+                            {isLoggedIn ? (
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className="rounded-full border border-[#E96209] px-3 py-1.5 text-sm font-semibold text-[#E96209] hover:bg-[#E96209] hover:text-white"
+                                >
+                                    Logout
+                                </button>
+                            ) : (
+                                <Link
+                                    href="/Hanv-Konveksi/Login"
+                                    className="rounded-full bg-[#E96209] px-3 py-1.5 text-sm font-semibold text-white"
+                                >
+                                    Login
+                                </Link>
+                            )}
                         </div>
                     </div>
 

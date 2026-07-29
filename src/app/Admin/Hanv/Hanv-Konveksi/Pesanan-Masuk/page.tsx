@@ -10,7 +10,8 @@ import {
     Eye,
     ChevronLeft,
     ChevronRight, Search, ChevronDown, SlidersHorizontal,
-    LoaderCircle
+    LoaderCircle,
+    RotateCcw
 } from "lucide-react";
 
 type Order = {
@@ -154,6 +155,25 @@ export default function PesananMasuk() {
             setLoadingId(null);
         }
     };
+    async function handleRevisi(id: string) {
+        const confirmRevisi = window.confirm("Kirim pesanan ini untuk direvisi oleh pemesan?");
+        if (!confirmRevisi) return;
+
+        try {
+            const res = await fetch(`/api/order/${id}/revisi`, { method: "PATCH" });
+            const json = await res.json();
+
+            if (json.success) {
+                // Order dengan status non-PENDING otomatis hilang dari list ini
+                setData((prevData) => prevData.filter((item) => item.id !== id));
+            } else {
+                alert(json.message ?? "Gagal mengirim revisi");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Terjadi kesalahan");
+        }
+    }
 
     return (
         <main className="bg-[#fafafa] min-h-screen">
@@ -255,6 +275,9 @@ export default function PesananMasuk() {
                                                         </button>
                                                         <button onClick={() => handleApprove(item.id)} className="hover:scale-110 transition cursor-pointer">
                                                             <Check size={18} className="text-green-600" />
+                                                        </button>
+                                                        <button onClick={() => handleRevisi(item.id)} className="hover:scale-110 transition cursor-pointer" title="Kirim revisi">
+                                                            <RotateCcw size={18} className="text-amber-500" />
                                                         </button>
                                                         <button onClick={() => handleDelete(item.id)} disabled={deletingId === item.id} className="hover:scale-110 transition disabled:opacity-50 cursor-pointer">
                                                             <X size={18} className="text-red-500" />

@@ -4,7 +4,8 @@
 import NavbarKonveksi from "@/app/components/Konveksi/navbarKonveksi";
 import Footer from "@/app/components/Konveksi/footerKonveksi";
 import CardJenisProduk from "@/app/components/Konveksi/cardJenisProduk";
-import { useMemo, useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import { CheckCircle2, Plus, Send, X } from "lucide-react";
 // import 
@@ -20,7 +21,11 @@ const defaultSizes = {
     "5XL": 0,
 };
 
-export default function Pesan() {
+function PesanForm() {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const editId = searchParams.get("editId");
+    const [loadingOrder, setLoadingOrder] = useState(!!editId);
     const [errors, setErrors] = useState<{ [key: string]: boolean }>({});
 
     const [enablePersonalData, setEnablePersonalData] = useState(false);
@@ -321,6 +326,123 @@ export default function Pesan() {
         }
     };
 
+    useEffect(() => {
+        if (!editId) return;
+
+        (async () => {
+            try {
+                const res = await fetch(`/api/order/${editId}`);
+                const json = await res.json();
+
+                if (!json.success || !json.data) {
+                    alert("Pesanan tidak ditemukan.");
+                    router.push("/Hanv-Konveksi/Riwayat");
+                    return;
+                }
+
+                const order = json.data;
+
+                if (order.status !== "REVISI") {
+                    alert("Pesanan ini tidak dapat diedit.");
+                    router.push("/Hanv-Konveksi/Riwayat");
+                    return;
+                }
+
+                setFormData({
+                    namaPemesan: order.namaPemesan ?? "",
+                    namaInstansi: order.namaInstansi ?? "",
+                    nomorTelepon: order.nomorTelepon ?? "",
+                    sablonBordir: order.sablonBordir ?? "",
+                    kodeWarna: order.kodeWarna ?? "",
+                    jenisFont: order.jenisFont ?? "",
+                    kancing: order.kancing ?? "",
+                    resleting: order.resleting ?? "",
+                    furing: order.furing ?? "",
+                    kantong: order.kantong ?? "",
+                    linkDesain: order.linkDesain ?? "",
+                    keterangan: order.keterangan ?? "",
+                });
+
+                setKategoriAktif(order.kategori);
+                setProdukDipilih(order.produk);
+                setQtyMerch(order.qtyMerch ?? 0);
+
+                const STANDARD_SIZES = Object.keys(defaultSizes);
+
+                const buildFromItems = (lengan: string) => {
+                    const sizes = { ...defaultSizes };
+                    const custom: { name: string; qty: number }[] = [];
+
+                    (order.items ?? [])
+                        .filter((it: any) => it.lengan === lengan)
+                        .forEach((it: any) => {
+                            if (STANDARD_SIZES.includes(it.ukuran)) {
+                                (sizes as any)[it.ukuran] += it.qty;
+                            } else {
+                                custom.push({ name: it.ukuran, qty: it.qty });
+                            }
+                        });
+
+                    return { sizes, custom };
+                };
+
+                if (order.kategori !== "MERCHS") {
+                    const lenganList: string[] = Array.from(
+                        new Set((order.items ?? []).map((it: any) => it.lengan).filter(Boolean))
+                    );
+
+                    setJenisLengan(lenganList);
+
+                    if (lenganList.includes("Pendek")) {
+                        const { sizes, custom } = buildFromItems("Pendek");
+                        setShortSleeve(sizes);
+                        setCustomShort(custom);
+                    }
+                    if (lenganList.includes("Panjang")) {
+                        const { sizes, custom } = buildFromItems("Panjang");
+                        setLongSleeve(sizes);
+                        setCustomLong(custom);
+                    }
+                    if (lenganList.includes("Bolong")) {
+                        const { sizes, custom } = buildFromItems("Bolong");
+                        setSleeveless(sizes);
+                        setCustomSleeveless(custom);
+                    }
+                }
+
+                const personalRecords = order.personalData ?? [];
+                if (personalRecords.length > 0) {
+                    setEnablePersonalData(true);
+
+                    const cols = Array.from(
+                        new Set(
+                            personalRecords.flatMap((pd: any) => Object.keys(pd.fields ?? {}))
+                        )
+                    ) as string[];
+                    if (cols.length > 0) setColumns(cols);
+
+                    setPersonalData(
+                        [...personalRecords]
+                            .sort((a: any, b: any) => (a.itemIndex ?? 0) - (b.itemIndex ?? 0))
+                            .map((pd: any) => ({
+                                itemIndex: pd.itemIndex,
+                                ukuran: pd.ukuran,
+                                lengan: pd.lengan,
+                                fields: pd.fields ?? {},
+                            }))
+                    );
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Gagal memuat data pesanan.");
+                router.push("/Hanv-Konveksi/Riwayat");
+            } finally {
+                setLoadingOrder(false);
+            }
+        })();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [editId]);
+
     const grandTotal =
         totalPendek +
         totalPanjang +
@@ -473,22 +595,31 @@ export default function Pesan() {
                 personalData: enablePersonalData ? personalData : [],
             };
 
-            const res = await fetch("/api/order", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(body),
-            });
+            const res = await fetch(
+                editId ? `/api/order/${editId}` : "/api/order",
+                {
+                    method: editId ? "PUT" : "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body),
+                }
+            );
 
             const data = await res.json();
 
-            console.log(data);
+            if (!data.success) {
+                alert(data.message ?? "Gagal mengirim pesanan.");
+                return;
+            }
 
-            resetForm();
             setShowConfirm(false);
 
-            alert("Pesanan berhasil dikirim!");
+            if (editId) {
+                alert("Revisi pesanan berhasil dikirim!");
+                router.push("/Hanv-Konveksi/Riwayat");
+            } else {
+                resetForm();
+                alert("Pesanan berhasil dikirim!");
+            }
         } catch (err) {
             console.error(err);
             alert("Terjadi kesalahan.");
@@ -497,17 +628,31 @@ export default function Pesan() {
         }
     };
 
+    if (loadingOrder) {
+        return (
+            <>
+                <NavbarKonveksi />
+                <main className="bg-[#fafafa] min-h-screen pt-24 flex items-center justify-center">
+                    <p className="text-[#6b6b6b]">Memuat data pesanan...</p>
+                </main>
+            </>
+        );
+    }
+
     return (
         <>
+
             <NavbarKonveksi />
             <main className="bg-[#fafafa] min-h-screen pt-24 pb-10 px-4 md:px-10 lg:px-32 flex flex-col items-center">
 
                 <div className="text-center mb-10 max-w-2xl">
                     <h1 className="text-[#1e1e1e] text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-                        Formulir Pemesanan
+                        {editId ? "Formulir Revisi Pesanan" : "Formulir Pemesanan"}
                     </h1>
                     <p className="text-xs md:text-base text-[#6b6b6b] mt-3">
-                        Lengkapi formulir di bawah ini dengan detail, tim kami akan menghubungi Anda segera setelah pesanan diterima.
+                        {editId
+                            ? "Perbaiki data pesanan Anda sesuai catatan revisi, lalu kirim ulang."
+                            : "Lengkapi formulir di bawah ini dengan detail, tim kami akan menghubungi Anda segera setelah pesanan diterima."}
                     </p>
                 </div>
 
@@ -1243,5 +1388,19 @@ function SizeCard({
                 TOTAL : {total}
             </div>
         </div>
+    );
+}
+
+export default function Pesan() {
+    return (
+        <Suspense
+            fallback={
+                <main className="bg-[#fafafa] min-h-screen flex items-center justify-center">
+                    <p className="text-[#6b6b6b]">Memuat...</p>
+                </main>
+            }
+        >
+            <PesanForm />
+        </Suspense>
     );
 }

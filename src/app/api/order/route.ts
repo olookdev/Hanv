@@ -1,8 +1,44 @@
 import prisma from "@/lib/prisma";
 import { evaluateOrder } from "@/lib/fuzzy/evaluator";
+import { jwtVerify } from "jose";
+import { cookies } from "next/headers";
+
+const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+
+async function requireUserAuth() {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+
+    if (!token) {
+        return null;
+    }
+
+    try {
+        const { payload } = await jwtVerify(token, secret);
+        if (payload.role !== "user") {
+            return null;
+        }
+
+        return payload as { id: string; username: string; role: string };
+    } catch {
+        return null;
+    }
+}
 
 export async function POST(req: Request) {
     try {
+        const user = await requireUserAuth();
+
+        if (!user) {
+            return Response.json(
+                {
+                    success: false,
+                    message: "Silakan login sebagai user terlebih dahulu sebelum memesan.",
+                },
+                { status: 401 }
+            );
+        }
+
         const body = await req.json();
 
         const {
@@ -30,6 +66,7 @@ export async function POST(req: Request) {
         // ==========================
         const order = await prisma.order.create({
             data: {
+                userId: user.id,
                 namaPemesan,
                 namaInstansi,
                 nomorTelepon,
