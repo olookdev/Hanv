@@ -13,7 +13,8 @@ import {
     CheckCircle2,
     Package,
     PlusCircle,
-    LayoutDashboard
+    LayoutDashboard,
+    Shirt,
 } from "lucide-react";
 
 export default function SidebarAdmin() {
@@ -22,12 +23,13 @@ export default function SidebarAdmin() {
     const [isOpen, setIsOpen] = useState(false);
 
     const getLinkClass = (path: string) => {
-        const baseClass = "flex items-center gap-3 px-4 py-2.5 rounded-xl font-medium transition-all duration-200 group";
+        const baseClass =
+            "relative flex items-center gap-3 px-4 py-2.5 rounded-xl font-medium transition-all duration-200 group";
         const isActive = pathname === path;
 
         return isActive
-            ? `${baseClass} bg-[#E96209] text-white shadow-md shadow-orange-500/20`
-            : `${baseClass} text-[#fafafa] hover:bg-[#E96209]/50`;
+            ? `${baseClass} bg-white text-[#2B6EBC] shadow-md`
+            : `${baseClass} text-white/80 hover:bg-white/10 hover:text-white`;
     };
 
     const handleLogout = async () => {
@@ -55,15 +57,17 @@ export default function SidebarAdmin() {
 
     return (
         <>
+            {/* TOMBOL TOGGLE MOBILE */}
             <div className="lg:hidden fixed top-3.5 left-4 z-30 flex items-center">
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer transition-colors"
+                    className="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none cursor-pointer transition-colors"
                 >
                     {isOpen ? <X size={18} /> : <Menu size={18} />}
                 </button>
             </div>
 
+            {/* OVERLAY MOBILE */}
             {isOpen && (
                 <div
                     className="fixed inset-0 bg-slate-900/40 z-20 lg:hidden backdrop-blur-sm transition-opacity"
@@ -71,86 +75,119 @@ export default function SidebarAdmin() {
                 />
             )}
 
-            <aside className={`
-                fixed top-0 lg:top-16 left-0 h-full bg-[#2B6EBC] border-r border-[#fafafa] z-20 
-                flex flex-col justify-between w-64 p-4 pb-20 lg:pb-6 transition-transform duration-300 ease-in-out
+            <aside
+                className={`
+                fixed top-0 left-0 z-20 flex h-full w-64 flex-col justify-between mt-16 lg:mt-0
+                bg-linear-to-b from-[#2B6EBC] to-[#204f8a] pb-6 shadow-xl transition-transform duration-300 ease-in-out
                 ${isOpen ? "translate-x-0" : "-translate-x-full"}
-                lg:translate-x-0
-            `}>
-                <div className="space-y-6">
-
-                    {/* KATEGORI: HANV KONVEKSI */}
-                    <div>
-                        <p className="px-3 pt-10 lg:pt-4 text-xl font-semibold text-[#fafafa] uppercase tracking-wider mb-2">
-                            HANV Konveksi
-                        </p>
-                        <div className="space-y-1 ">
-                            <Link
-                                href="/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk"
-                                className={getLinkClass("/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk")}
-                            >
-                                <ShoppingBag size={18} className="opacity-80 group-hover:scale-105 transition-transform" />
-                                <span className="text-[16px]">Pesanan Masuk</span>
-                            </Link>
-                            <Link
-                                href="/Admin/Hanv/Hanv-Konveksi/Pesanan-Diterima"
-                                className={getLinkClass("/Admin/Hanv/Hanv-Konveksi/Pesanan-Diterima")}
-                            >
-                                <ClipboardCheck size={18} className="opacity-80 group-hover:scale-105 transition-transform" />
-                                <span className="text-[16px]">Pesanan Diterima</span>
-                            </Link>
-                            <Link
-                                href="/Admin/Hanv/Hanv-Konveksi/Pesanan-Selesai"
-                                className={getLinkClass("/Admin/Hanv/Hanv-Konveksi/Pesanan-Selesai")}
-                            >
-                                <CheckCircle2 size={18} className="opacity-80 group-hover:scale-105 transition-transform" />
-                                <span className="text-[16px]">Pesanan Selesai</span>
-                            </Link>
+                lg:top-16 lg:h-[calc(100%-4rem)] lg:translate-x-0
+            `}
+            >
+                <div className="flex-1 overflow-y-auto">
+                    {/* BRAND MARK */}
+                    <div className="flex items-center gap-3 px-5 pb-5 pt-8 lg:pt-6">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                            <LayoutDashboard size={20} className="text-white" />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="truncate text-sm font-bold text-white">HANV Admin</p>
+                            <p className="truncate text-[11px] text-white/60">Panel Manajemen</p>
                         </div>
                     </div>
 
-                    {/* KATEGORI: HANV CLOTHING */}
-                    <div>
-                        <p className="px-3 text-xl font-semibold text-[#fafafa] uppercase tracking-wider mb-2">
-                            HANV Clothing
-                        </p>
-                        <div className="space-y-1">
-                            <Link
-                                href="/Admin/Hanv/Hanv-Clothing/Produk"
-                                className={getLinkClass("/Admin/Hanv/Hanv-Clothing/Produk")}
-                            >
-                                <Package size={18} className="opacity-80 group-hover:scale-105 transition-transform" />
-                                <span className="text-[16px]">Daftar Produk</span>
-                            </Link>
-                            <Link
-                                href="/Admin/Hanv/Hanv-Clothing/Tambah-Produk"
-                                className={getLinkClass("/Admin/Hanv/Hanv-Clothing/Tambah-Produk")}
-                            >
-                                <PlusCircle size={18} className="opacity-80 group-hover:scale-105 transition-transform" />
-                                <span className="text-[16px]">Tambah Produk</span>
-                            </Link>
+                    <div className="mx-5 mb-5 h-px bg-white/10" />
+
+                    <nav className="space-y-6 px-3">
+                        {/* KATEGORI: HANV KONVEKSI */}
+                        <div>
+                            <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-white/50">
+                                HANV Konveksi
+                            </p>
+                            <div className="space-y-1">
+                                <Link
+                                    href="/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk"
+                                    className={getLinkClass("/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk")}
+                                >
+                                    <ShoppingBag
+                                        size={18}
+                                        className="shrink-0 opacity-90 transition-transform group-hover:scale-105"
+                                    />
+                                    <span className="text-sm">Pesanan Masuk</span>
+                                </Link>
+                                <Link
+                                    href="/Admin/Hanv/Hanv-Konveksi/Pesanan-Diterima"
+                                    className={getLinkClass("/Admin/Hanv/Hanv-Konveksi/Pesanan-Diterima")}
+                                >
+                                    <ClipboardCheck
+                                        size={18}
+                                        className="shrink-0 opacity-90 transition-transform group-hover:scale-105"
+                                    />
+                                    <span className="text-sm">Pesanan Diterima</span>
+                                </Link>
+                                <Link
+                                    href="/Admin/Hanv/Hanv-Konveksi/Pesanan-Selesai"
+                                    className={getLinkClass("/Admin/Hanv/Hanv-Konveksi/Pesanan-Selesai")}
+                                >
+                                    <CheckCircle2
+                                        size={18}
+                                        className="shrink-0 opacity-90 transition-transform group-hover:scale-105"
+                                    />
+                                    <span className="text-sm">Pesanan Selesai</span>
+                                </Link>
+                            </div>
                         </div>
-                    </div>
+
+                        {/* KATEGORI: HANV CLOTHING */}
+                        <div>
+                            <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-white/50">
+                                HANV Clothing
+                            </p>
+                            <div className="space-y-1">
+                                <Link
+                                    href="/Admin/Hanv/Hanv-Clothing/Produk"
+                                    className={getLinkClass("/Admin/Hanv/Hanv-Clothing/Produk")}
+                                >
+                                    <Package
+                                        size={18}
+                                        className="shrink-0 opacity-90 transition-transform group-hover:scale-105"
+                                    />
+                                    <span className="text-sm">Daftar Produk</span>
+                                </Link>
+                                <Link
+                                    href="/Admin/Hanv/Hanv-Clothing/Tambah-Produk"
+                                    className={getLinkClass("/Admin/Hanv/Hanv-Clothing/Tambah-Produk")}
+                                >
+                                    <PlusCircle
+                                        size={18}
+                                        className="shrink-0 opacity-90 transition-transform group-hover:scale-105"
+                                    />
+                                    <span className="text-sm">Tambah Produk</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </nav>
                 </div>
 
-                {/* --- BAGIAN BAWAH (SETTINGS & LOGOUT) --- */}
-                <div className="border-t border-[#fafafa] pt-4 lg:pb-20 space-y-1">
+                {/* BAGIAN BAWAH */}
+                <div className="mt-4 space-y-1 border-t border-white/10 px-3 pt-4">
                     <Link
                         href="/Admin/Hanv/Pengaturan"
                         className={getLinkClass("/Admin/Hanv/Pengaturan")}
                     >
-                        <Settings size={18} className="opacity-80 group-hover:rotate-45 transition-transform duration-300" />
-                        <span>Pengaturan</span>
+                        <Settings
+                            size={18}
+                            className="shrink-0 opacity-90 transition-transform duration-300 group-hover:rotate-45"
+                        />
+                        <span className="text-sm">Pengaturan</span>
                     </Link>
 
-                    {/* Tombol Keluar */}
                     <button
                         onClick={handleLogout}
-                        className="cursor-pointer flex items-center gap-3 w-full px-4 py-2.5 text-sm font-medium text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all duration-200 group"
+                        className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-rose-200 transition-all duration-200 hover:bg-rose-500/15 hover:text-rose-100"
                     >
                         <LogOut
                             size={18}
-                            className="text-rose-400 group-hover:translate-x-0.5 transition-transform"
+                            className="shrink-0 transition-transform group-hover:translate-x-0.5"
                         />
                         <span>Keluar Akun</span>
                     </button>
