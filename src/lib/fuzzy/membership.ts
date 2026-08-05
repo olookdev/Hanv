@@ -34,9 +34,7 @@ export function calculateMembership(value: number): MembershipValue {
     };
 }
 
-/* ===========================================================
-   RENDAH
-=========================================================== */
+
 
 export function rendah(x: number): number {
     if (x <= 40) return 1;
@@ -45,10 +43,6 @@ export function rendah(x: number): number {
 
     return (70 - x) / (70 - 40);
 }
-
-/* ===========================================================
-   SEDANG
-=========================================================== */
 
 export function sedang(x: number): number {
     if (x <= 40) return 0;
@@ -63,10 +57,6 @@ export function sedang(x: number): number {
 
     return (90 - x) / (90 - 65);
 }
-
-/* ===========================================================
-   TINGGI
-=========================================================== */
 
 export function tinggi(x: number): number {
     if (x <= 70) return 0;
@@ -90,21 +80,9 @@ export function zTidakLayak(alpha: number): number {
     return 60 - alpha * 30;
 }
 
-/**
- * Output Perlu Revisi
- *
- * monoton naik
- */
-
 export function zPerluRevisi(alpha: number): number {
     return 50 + alpha * 25;
 }
-
-/**
- * Output Layak
- *
- * monoton naik
- */
 
 export function zLayak(alpha: number): number {
     return 75 + alpha * 25;

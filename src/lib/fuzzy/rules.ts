@@ -22,19 +22,11 @@ export function evaluateRules(
 
     const rules: RuleResult[] = [];
 
-    /**
-     * ======================================================
-     * RULE 1
-     *
-     * IF Form Rendah
-     * AND Personal Rendah
-     * THEN Tidak Layak
-     * ======================================================
-     */
+
+
 
     {
         const alpha = Math.min(form.rendah, personal.rendah);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -43,17 +35,9 @@ export function evaluateRules(
             });
         }
     }
-
-    /**
-     * RULE 2
-     *
-     * Form Rendah
-     * Personal Sedang
-     */
 
     {
         const alpha = Math.min(form.rendah, personal.sedang);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -62,17 +46,9 @@ export function evaluateRules(
             });
         }
     }
-
-    /**
-     * RULE 3
-     *
-     * Form Rendah
-     * Personal Tinggi
-     */
 
     {
         const alpha = Math.min(form.rendah, personal.tinggi);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -82,16 +58,8 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 4
-     *
-     * Form Sedang
-     * Personal Rendah
-     */
-
     {
         const alpha = Math.min(form.sedang, personal.rendah);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -100,17 +68,9 @@ export function evaluateRules(
             });
         }
     }
-
-    /**
-     * RULE 5
-     *
-     * Form Sedang
-     * Personal Sedang
-     */
 
     {
         const alpha = Math.min(form.sedang, personal.sedang);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -119,17 +79,9 @@ export function evaluateRules(
             });
         }
     }
-
-    /**
-     * RULE 6
-     *
-     * Form Sedang
-     * Personal Tinggi
-     */
 
     {
         const alpha = Math.min(form.sedang, personal.tinggi);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -139,16 +91,8 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 7
-     *
-     * Form Tinggi
-     * Personal Rendah
-     */
-
     {
         const alpha = Math.min(form.tinggi, personal.rendah);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -158,16 +102,8 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 8
-     *
-     * Form Tinggi
-     * Personal Sedang
-     */
-
     {
         const alpha = Math.min(form.tinggi, personal.sedang);
-
         if (alpha > 0) {
             rules.push({
                 alpha,
@@ -177,16 +113,8 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 9
-     *
-     * Form Tinggi
-     * Personal Tinggi
-     */
-
     {
         const alpha = Math.min(form.tinggi, personal.tinggi);
-
         if (alpha > 0) {
             rules.push({
                 alpha,

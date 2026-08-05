@@ -19,7 +19,6 @@ export default function NavbarAdmin() {
     return (
         <nav className="fixed top-0 left-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-100 bg-white/80 px-6 pl-16 shadow-sm backdrop-blur-md lg:pl-8">
 
-            {/* KIRI: Brand */}
             <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2B6EBC]/10">
                     <LayoutDashboard size={16} className="text-[#2B6EBC]" />

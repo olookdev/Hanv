@@ -11,58 +11,43 @@ function calculateFormCompleteness(
     input: FuzzyInput,
     reasons: string[]
 ): number {
-
     let total = 0;
     let filled = 0;
 
-    const check = (
-        value: any,
-        label: string,
-        required: boolean = true
+    const check = (value: any, label: string, required: boolean = true
     ) => {
-
         if (!required) return;
-
         total++;
-
-        if (
-            value !== null &&
-            value !== undefined &&
-            String(value).trim() !== ""
-        ) {
-
+        if (value !== null && value !== undefined && String(value).trim() !== "") {
             filled++;
-
         } else {
-
             reasons.push(`${label} belum diisi`);
-
         }
     };
 
     check(input.order.namaPemesan, "Nama pemesan");
+    check(input.order.namaInstansi, "Nama instansi");
     check(input.order.nomorTelepon, "Nomor telepon");
-    check(input.order.kategori, "Kategori");
-    check(input.order.produk, "Produk");
     check(input.order.sablonBordir, "Jenis sablon / bordir");
+    check(input.order.kodeWarna, "Kode warna");
+    check(input.order.jenisFont, "Jenis font");
     check(input.order.linkDesain, "Link desain");
     check(input.order.keterangan, "Keterangan");
+    check(input.order.kategori, "Kategori");
+    check(input.order.produk, "Produk");
 
     return total === 0 ? 100 : (filled / total) * 100;
 }
 
-/**
- * Menghitung kelengkapan data personal
- */
+// -----------------------------------------------------------------------------------
+
 function calculatePersonalCompleteness(
     input: FuzzyInput,
     reasons: string[]
 ): number {
-
     if (input.personalData.length === 0) {
         return 100;
     }
-
     let total = 0;
     let filled = 0;
 
@@ -71,23 +56,13 @@ function calculatePersonalCompleteness(
         const fields = item.fields ?? {};
 
         Object.entries(fields).forEach(([key, value]) => {
-
             total++;
-
             if (String(value ?? "").trim() !== "") {
-
                 filled++;
-
             } else {
-
-                reasons.push(
-                    `Baris ${index + 1} kolom "${key}" masih kosong`
-                );
-
+                reasons.push(`Baris ${index + 1} kolom "${key}" masih kosong`);
             }
-
         });
-
     });
 
     return total === 0 ? 100 : (filled / total) * 100;

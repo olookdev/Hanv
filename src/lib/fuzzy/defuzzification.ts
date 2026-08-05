@@ -30,10 +30,6 @@ export function defuzzification(rules: RuleResult[]) {
         | "PERLU_REVISI"
         | "LAYAK_DIPROSES";
 
-    /**
-     * Penentuan status akhir
-     */
-
     if (score < 60) {
         status = "TIDAK_LAYAK";
     } else if (score < 75) {
