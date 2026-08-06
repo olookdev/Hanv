@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
     User,
     Lock,
@@ -16,12 +16,12 @@ import {
 
 export default function LoginPage() {
     const router = useRouter();
-    const searchParams = useSearchParams();
+
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
-    const [rememberMe, setRememberMe] = useState(false);
+
 
     const [toast, setToast] = useState<{ show: boolean; message: string; type: "success" | "error" }>({
         show: false,
@@ -52,7 +52,7 @@ export default function LoginPage() {
                 body: JSON.stringify({
                     username,
                     password,
-                    role: "admin",
+
                 }),
             });
 
@@ -65,10 +65,10 @@ export default function LoginPage() {
 
             triggerToast("Login berhasil! Mengalihkan...", "success");
 
-            const redirectTo = searchParams.get("next") || "/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk";
+
 
             setTimeout(() => {
-                router.push(redirectTo);
+                router.push("/Admin/Hanv/Hanv-Konveksi/Pesanan-Masuk");
             }, 1500);
 
         } catch (error) {
