@@ -4,8 +4,10 @@ import {
     Text,
     View,
     StyleSheet,
+    Image,
 } from "@react-pdf/renderer";
 import SizeTable from "./tableSize";
+
 
 type OrderDetail = {
     id: string;
@@ -55,9 +57,21 @@ const styles = StyleSheet.create({
     },
 
     header: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
         marginBottom: 18,
         borderBottom: "2 solid #F06A00",
         paddingBottom: 10,
+    },
+
+    headerLeft: {
+        flex: 1,
+    },
+
+    logo: {
+        width: 45,
+        height: 45,
     },
 
     title: {
@@ -193,23 +207,25 @@ export default function OrderPDF({
                 {/* ================= HEADER ================= */}
 
                 <View style={styles.header}>
+                    <View style={styles.headerLeft}>
+                        <Text style={styles.title}>
+                            HANV KONVEKSI
+                        </Text>
 
-                    <Text style={styles.title}>
-                        HANV KONVEKSI
-                    </Text>
+                        <Text style={styles.subtitle}>
+                            Detail Pesanan
+                        </Text>
 
-                    <Text style={styles.subtitle}>
-                        Detail Pesanan
-                    </Text>
+                        <Text style={styles.subtitle}>
+                            Dibuat : {new Date(order.createdAt).toLocaleString("id-ID")}
+                        </Text>
+                    </View>
 
-                    <Text style={styles.subtitle}>
-                        Dibuat :
-                        {" "}
-                        {new Date(order.createdAt).toLocaleString("id-ID")}
-                    </Text>
-
+                    <Image
+                        src="/Logo/logo.png"
+                        style={styles.logo}
+                    />
                 </View>
-
                 {/* ================= INFORMASI PEMESAN ================= */}
 
                 <View style={styles.section}>

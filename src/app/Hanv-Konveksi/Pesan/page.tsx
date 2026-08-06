@@ -7,6 +7,7 @@ import CardJenisProduk from "@/app/components/Konveksi/cardJenisProduk";
 import { useMemo, useState, useEffect } from "react";
 import Image from "next/image";
 import { CheckCircle2, Plus, Send, X } from "lucide-react";
+import WhatsappButton from "@/app/components/Konveksi/whatsappButton";
 // import 
 const defaultSizes = {
     XS: 0,
@@ -27,8 +28,6 @@ export default function Pesan() {
 
     const [columns, setColumns] = useState([
         "Nama",
-        "Nomor",
-        "Jabatan",
     ]);
 
     const [newColumn, setNewColumn] = useState("");
@@ -321,10 +320,9 @@ export default function Pesan() {
         }
     };
 
-    const grandTotal =
-        totalPendek +
-        totalPanjang +
-        totalBolong;
+    const grandTotal = isMerchs
+        ? qtyMerch
+        : totalPendek + totalPanjang + totalBolong;
 
 
     const [personalData, setPersonalData] = useState<any[]>([]);
@@ -500,7 +498,7 @@ export default function Pesan() {
     return (
         <>
             <NavbarKonveksi />
-            <main className="bg-[#fafafa] min-h-screen pt-24 pb-10 px-4 md:px-10 lg:px-32 flex flex-col items-center">
+            <main className="bg-[#fafafa] min-h-screen pt-24 pb-10 px-2 md:px-10 lg:px-32 flex flex-col items-center">
 
                 <div className="text-center mb-10 max-w-2xl">
                     <h1 className="text-[#1e1e1e] text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight">
@@ -536,7 +534,7 @@ export default function Pesan() {
                     className="w-full max-w-5xl space-y-6"
                 >
                     {/* ===== STEP 1: JENIS PRODUK ===== */}
-                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-2 md:p-8">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
                                 1
@@ -613,7 +611,7 @@ export default function Pesan() {
                                         />
 
                                         <div
-                                            className="border-2 border-[#eee] rounded-xl px-4 py-2.5 text-center min-w-30 text-xs md:text-sm font-medium
+                                            className="border-2 border-[#eee] rounded-xl px-4 py-2.5 text-center min-w-10 text-xs md:text-sm font-medium
                                         transition-all duration-200
                                         hover:border-[#E96209]/40
                                         peer-checked:bg-[#E96209]
@@ -630,7 +628,7 @@ export default function Pesan() {
                     </section>
 
                     {/* ===== STEP 2: DETAIL PEMESANAN ===== */}
-                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-2 md:p-8">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
                                 2
@@ -730,7 +728,7 @@ export default function Pesan() {
                     </section>
 
                     {/* ===== STEP 3: JUMLAH & UKURAN ===== */}
-                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-2 md:p-8">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
                                 3
@@ -753,10 +751,14 @@ export default function Pesan() {
                                     Jumlah
                                 </label>
                                 <input
-                                    type="number"
-                                    min={1}
+                                    type="text"
+                                    inputMode="numeric"
+                                    pattern="[0-9]*"
                                     value={qtyMerch}
-                                    onChange={(e) => setQtyMerch(Number(e.target.value) || 0)}
+                                    onChange={(e) => {
+                                        const value = e.target.value.replace(/\D/g, "");
+                                        setQtyMerch(value === "" ? 0 : Number(value));
+                                    }}
                                     className="w-full md:w-64 rounded-xl border border-[#ddd] p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
                                     placeholder="Masukkan jumlah"
                                 />
@@ -828,7 +830,7 @@ export default function Pesan() {
                     </section>
 
                     {/* ===== STEP 4: DATA TAMBAHAN (OPSIONAL) ===== */}
-                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-5 md:p-8">
+                    <section className="bg-white rounded-2xl border border-[#eee] shadow-sm p-2 md:p-8">
                         <div className="flex items-center justify-between flex-wrap gap-4 mb-2">
                             <div className="flex items-center gap-3">
                                 <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#E96209] text-white font-bold text-sm shrink-0">
@@ -890,12 +892,12 @@ export default function Pesan() {
                                     ))}
                                 </div>
 
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-col sm:flex-row gap-2">
                                     <input
                                         value={newColumn}
                                         onChange={(e) => setNewColumn(e.target.value)}
                                         placeholder="Nama kolom baru, contoh: NIM"
-                                        className="border border-[#ddd] rounded-lg p-2.5 text-sm flex-1 min-w-48 focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
+                                        className="border border-[#ddd] rounded-lg p-2.5 text-sm flex-1 min-w-0 sm:min-w-48 focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
                                     />
 
                                     <button
@@ -906,7 +908,7 @@ export default function Pesan() {
                                                 setNewColumn("");
                                             }
                                         }}
-                                        className="flex items-center gap-1.5 bg-[#1e1e1e] hover:bg-[#333333] text-white px-4 rounded-lg text-sm font-semibold transition-colors"
+                                        className="cursor-pointer flex items-center justify-center gap-1.5 bg-[#1e1e1e] hover:bg-[#333333] text-white px-4 py-2.5 sm:py-0 rounded-lg text-sm font-semibold transition-colors w-full sm:w-auto"
                                     >
                                         <Plus className="w-4 h-4" /> Tambah
                                     </button>
@@ -1062,6 +1064,7 @@ export default function Pesan() {
                         </div>
                     </div>
                 )}
+                <WhatsappButton phoneNumber="6285178498346" message="Halo, saya ingin bertanya tentang HANV Konveksi" />
             </main>
             <Footer />
         </>

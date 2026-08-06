@@ -11,7 +11,12 @@ export default function FooterKonveksi() {
                 <div className="max-w-xl flex flex-col ">
                     <h1 className="text-xl md:text-4xl font-bold mb-5">HANV KONVEKSI</h1>
                     <p className="text-[12px] md:text-[16px]">Jl. Dr Setia Budi Gang Manggis 2 No. 179 RT.02/RW.04 Kel. Pondok Kacang Timur, Kec. Pondok Aren Tangerang Selatan, Banten</p>
-                    <p className="pt-5 text-[12px] md:text-[16px]">Email : HanvApparel@gmail.com</p>
+                    <a
+                        href="mailto:hanvapparel@gmail.com"
+                        className="pt-5 text-[12px] md:text-[16px] block hover:underline hover:text-[#E96209]"
+                    >
+                        Email : hanvapparel@gmail.com
+                    </a>
 
                 </div>
 
@@ -20,18 +25,18 @@ export default function FooterKonveksi() {
                     <div>
                         <h2 className="text-[16px] md:text-2xl pt-8 md-pt-5 font-bold mb-5">Tautan Cepat</h2>
                         <div className="flex flex-col gap-3 text-[12px] md:text-[16px]">
-                            <Link href="/beranda" className="hover:text-[#E96209] hover:font-bold">Beranda</Link>
-                            <Link href="/produk" className="hover:text-[#E96209] hover:font-bold">Katalog</Link>
-                            <Link href="/kontak" className="hover:text-[#E96209] hover:font-bold">Pesan</Link>
-                            <Link href="/kontak" className="hover:text-[#E96209] hover:font-bold">Tentang Kami</Link>
+                            <Link href="/Hanv-Konveksi/Beranda" className="hover:text-[#E96209] hover:font-bold">Beranda</Link>
+                            <Link href="/Hanv-Konveksi/Katalog" className="hover:text-[#E96209] hover:font-bold">Katalog</Link>
+                            <Link href="/Hanv-Konveksi/Pesan" className="hover:text-[#E96209] hover:font-bold">Pesan</Link>
+                            <Link href="/Hanv-Konveksi/Tentang-Kami" className="hover:text-[#E96209] hover:font-bold">Tentang Kami</Link>
                         </div>
 
                     </div>
                     <div>
                         <h2 className="text-[16px] md:text-2xl pt-8 md-pt-5 font-bold mb-5">Ikuti Kami</h2>
                         <div className="flex flex-col gap-3 text-[12px] md:text-[16px]">
-                            <Link href="#" className="hover:text-[#E96209] hover:font-bold">tiktok</Link>
-                            <Link href="https://www.instagram.com/hanv.apparel?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" className="hover:text-[#E96209] hover:font-bold">@hanv.apparel</Link>
+                            <Link href="https://www.tiktok.com/@hanvapparel?_r=1&_t=ZS-98ebe8BgiEX" className="hover:text-[#E96209] hover:font-bold">TikTok</Link>
+                            <Link href="https://www.instagram.com/hanv.apparel?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" className="hover:text-[#E96209] hover:font-bold">Instagram</Link>
                         </div>
                     </div>
 

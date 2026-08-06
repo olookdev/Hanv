@@ -112,21 +112,21 @@ export default function DetailPesanan({
 
 
     return (
-        <div className="fixed inset-0 z-999 bg-black/40 backdrop-blur-sm flex justify-center items-center p-5">
+        <div className="fixed inset-0 z-999 bg-black/40 backdrop-blur-sm flex justify-center items-center p-2">
 
             <div ref={pdfRef} className="w-full max-w-7xl max-h-[95vh] overflow-y-auto bg-white rounded-2xl shadow-2xl">
 
 
                 {/* ================= HEADER ================= */}
 
-                <div className="sticky top-0 bg-white border-b px-8 py-5 flex justify-between items-center rounded-t-2xl z-20">
+                <div className="sticky top-0 bg-white border-b px-2 md:px-5 py-3 md:py-5 flex justify-between items-center rounded-t-2xl z-20">
 
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-800">
+                        <h1 className="md:text-2xl text-xl font-bold text-gray-800">
                             Detail Pesanan
                         </h1>
 
-                        <p className="text-sm text-gray-500 mt-1">
+                        <p className="text-xs text-gray-500 md:mt-1">
                             Dibuat pada{" "}
                             {new Date(order.createdAt).toLocaleString("id-ID")}
                         </p>
@@ -134,7 +134,7 @@ export default function DetailPesanan({
 
                     <button
                         onClick={onClose}
-                        className="w-10 h-10 rounded-full hover:bg-gray-100 transition flex justify-center items-center"
+                        className="w-10 h-10 cursor-pointer rounded-full hover:bg-gray-100 transition flex justify-center items-center"
                     >
                         <X size={22} />
                     </button>
@@ -143,12 +143,12 @@ export default function DetailPesanan({
 
                 {/* ================= CONTENT ================= */}
 
-                <div className="p-8 space-y-8">
+                <div className="md:p-8 p-2 space-y-8">
 
                     <div className="rounded-lg border border-orange-300 bg-orange-50 p-5 mb-6">
 
                         <h2 className="font-bold text-lg text-[#F06A00] mb-4">
-                            Hasil Penilaian Fuzzy Tsukamoto
+                            Hasil Penilaian
                         </h2>
 
                         <div className="grid grid-cols-2 gap-4">
@@ -754,41 +754,30 @@ export default function DetailPesanan({
 
                     </div>
 
-                    {/* ================================================= */}
-                    {/* LINK DESAIN */}
-                    {/* ================================================= */}
-
-
-
                 </div>
 
                 {/* ================= FOOTER ================= */}
 
-                <div className="sticky bottom-0 bg-white border-t px-8 py-5 flex justify-end gap-3 rounded-b-2xl">
+                <div className="sticky bottom-0 bg-white border-t rounded-b-2xl px-4 py-4">
+                    <div className="grid grid-cols-2 gap-3 md:flex md:justify-end">
 
-                    <button
-                        onClick={handleDownload}
-                        className="flex items-center gap-2 px-6 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold transition"
-                    >
-                        <Download size={18} />
-                        Download PDF
-                    </button>
+                        <button
+                            onClick={handleDownload}
+                            className="flex items-center justify-center gap-2 rounded-lg bg-green-600 hover:bg-green-700 px-3 py-3 text-sm font-semibold text-white transition cursor-pointer"
+                        >
+                            <Download size={18} className="hidden md:block" />
+                            <span>Download PDF</span>
+                        </button>
 
-                    <button
-                        onClick={handleNavigateToSPK}
-                        className="flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
-                    >
-                        <FileText size={18} />
-                        Generate SPK
-                    </button>
+                        <button
+                            onClick={handleNavigateToSPK}
+                            className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-3 py-3 text-sm font-semibold text-white transition cursor-pointer"
+                        >
+                            <FileText size={18} className="hidden md:block" />
+                            <span>Generate SPK</span>
+                        </button>
 
-                    <button
-                        onClick={onClose}
-                        className="px-6 py-3 rounded-lg bg-[#F06A00] hover:bg-[#d85d00] text-white font-semibold transition"
-                    >
-                        Tutup
-                    </button>
-
+                    </div>
                 </div>
 
             </div>

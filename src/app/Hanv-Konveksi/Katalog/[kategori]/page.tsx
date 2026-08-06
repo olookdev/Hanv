@@ -9,6 +9,7 @@ import { productData } from "../data";
 import Banner from "../components/banner";
 import { motion } from "framer-motion";
 import CardMerchs from "../components/cardMerchs";
+import WhatsappButton from "@/app/components/Konveksi/whatsappButton";
 
 // 3. Hapus kata 'async' pada fungsi Page
 export default function Page({
@@ -66,7 +67,7 @@ export default function Page({
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
-                            className="flex flex-col gap-6 my-4 bg-white shadow-lg rounded-xl md:p-5"
+                            className="flex flex-col gap-6 my-4 lg:bg-white lg:shadow-lg rounded-xl md:p-5"
                         >
                             {kategori === "Merchs"
                                 ? data?.products.map((item, index) => {
@@ -115,6 +116,7 @@ export default function Page({
                     </div>
 
                 </div>
+                <WhatsappButton phoneNumber="6285178498346" message="Halo, saya ingin bertanya tentang HANV Konveksi" />
             </main>
 
             <FooterKonveksi />

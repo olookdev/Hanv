@@ -31,7 +31,7 @@ export default function CardMerchs({
             <div className="flex flex-col items-center md:items-start justify-center lg:flex-row">
 
                 {/* IMAGE */}
-                <div className="lg:w-72 pt-4 lg:pt-4 lg:pl-4 w-60 shrink-0">
+                <div className="lg:w-72 p4-4 lg:py-4 lg:pl-4 w-60 shrink-0">
                     <div className="relative h-60 md:h-80 lg:h-full min-h-65 rounded-xl overflow-hidden bg-[#fafafa]">
 
                         {image ? (

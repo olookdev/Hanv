@@ -9,7 +9,15 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/tshirt/Kaos.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "XS", lebar: 48, panjang: 67 },
+                    { size: "S", lebar: 50, panjang: 69 },
+                    { size: "M", lebar: 52, panjang: 71 },
+                    { size: "L", lebar: 54, panjang: 74 },
+                    { size: "XL", lebar: 56, panjang: 75 },
+                    { size: "2XL", lebar: 58, panjang: 77 },
+                    { size: "3XL", lebar: 60, panjang: 79 },
+                    { size: "4XL", lebar: 62, panjang: 81 },
+                    { size: "5XL", lebar: 64, panjang: 83 },
 
                 ],
             },
@@ -19,7 +27,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/tshirt/Kaos.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             },
@@ -53,7 +61,14 @@ export const productData = {
                 lengan: "Panjang",
                 image: "/katalog/PDH/PDH.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 50, panjang: 68 },
+                    { size: "M", lebar: 52, panjang: 70 },
+                    { size: "L", lebar: 54, panjang: 72 },
+                    { size: "XL", lebar: 58, panjang: 74 },
+                    { size: "2XL", lebar: 60, panjang: 74 },
+                    { size: "3XL", lebar: 62, panjang: 76 },
+                    { size: "4XL", lebar: 66, panjang: 78 },
+                    { size: "5XL", lebar: 68, panjang: 80 },
 
                 ],
             },
@@ -63,7 +78,14 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/Produk/T-Shirt/cover.jpeg",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 50, panjang: 68 },
+                    { size: "M", lebar: 52, panjang: 70 },
+                    { size: "L", lebar: 54, panjang: 72 },
+                    { size: "XL", lebar: 58, panjang: 74 },
+                    { size: "2XL", lebar: 60, panjang: 74 },
+                    { size: "3XL", lebar: 62, panjang: 76 },
+                    { size: "4XL", lebar: 66, panjang: 78 },
+                    { size: "5XL", lebar: 68, panjang: 80 },
 
                 ],
             },
@@ -96,7 +118,15 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Hoodie.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "XS", lebar: 60, panjang: 65, lengan: 57 },
+                    { size: "S", lebar: 62, panjang: 67, lengan: 58 },
+                    { size: "M", lebar: 64, panjang: 69, lengan: 59 },
+                    { size: "L", lebar: 66, panjang: 71, lengan: 60 },
+                    { size: "XL", lebar: 68, panjang: 73, lengan: 61 },
+                    { size: "2XL", lebar: 70, panjang: 75, lengan: 62 },
+                    { size: "3XL", lebar: 72, panjang: 77, lengan: 63 },
+                    { size: "4XL", lebar: 74, panjang: 79, lengan: 64 },
+                    { size: "5XL", lebar: 76, panjang: 81, lengan: 65 },
 
                 ],
             }, {
@@ -105,7 +135,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Boomber.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             }, {
@@ -114,7 +144,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Parka.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             }, {
@@ -140,7 +170,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Sweater.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             }, {
@@ -165,7 +195,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Denim.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             }, {
@@ -174,7 +204,7 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/jaket/Sport Jacket.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             }, {
@@ -207,7 +237,15 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/Sport/jersey.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "XS", lebar: 48, panjang: 66 },
+                    { size: "S", lebar: 50, panjang: 68 },
+                    { size: "M", lebar: 52, panjang: 70 },
+                    { size: "L", lebar: 54, panjang: 72 },
+                    { size: "XL", lebar: 56, panjang: 74 },
+                    { size: "2XL", lebar: 58, panjang: 76 },
+                    { size: "3XL", lebar: 60, panjang: 78 },
+                    { size: "4XL", lebar: 62, panjang: 80 },
+                    { size: "5XL", lebar: 64, panjang: 82 },
 
                 ],
             }, {
@@ -216,7 +254,7 @@ export const productData = {
                 lengan: "Bolong",
                 image: "/katalog/Sport/Jersey basket.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             }, {
@@ -225,7 +263,40 @@ export const productData = {
                 lengan: "Pendek",
                 image: "/katalog/Sport/Jersey Softball.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "XS", lebar: 48, panjang: 66 },
+                    { size: "S", lebar: 50, panjang: 68 },
+                    { size: "M", lebar: 52, panjang: 70 },
+                    { size: "L", lebar: 54, panjang: 72 },
+                    { size: "XL", lebar: 56, panjang: 74 },
+                    { size: "2XL", lebar: 58, panjang: 76 },
+                    { size: "3XL", lebar: 60, panjang: 78 },
+                    { size: "4XL", lebar: 62, panjang: 80 },
+                    { size: "5XL", lebar: 64, panjang: 82 },
+                ],
+            }, {
+                produk: "Seragam Silat",
+                bahan: "Ripstop",
+                lengan: "Panjang",
+                image: "/katalog/Sport/silat.AVIF",
+                sizes: [
+                    { size: "3S", lebar: 45, panjang: 56 },
+                    { size: "2S", lebar: 47, panjang: 62 },
+                    { size: "S", lebar: 51, panjang: 66 },
+                    { size: "SM", lebar: 53, panjang: 69 },
+                    { size: "M", lebar: 55, panjang: 72 },
+                    { size: "ML", lebar: 57, panjang: 74 },
+                    { size: "L", lebar: 59, panjang: 76 },
+                    { size: "2L", lebar: 61, panjang: 78 },
+                    { size: "XL", lebar: 63, panjang: 80 },
+                    { size: "2XL", lebar: 67, panjang: 82 },
+                ],
+            }, {
+                produk: "Seragam Taekwondo",
+                bahan: "Ripstop",
+                lengan: "Panjang",
+                image: "/katalog/Sport/taekwondo.AVIF",
+                sizes: [
+
 
                 ],
             },
@@ -242,7 +313,14 @@ export const productData = {
                 lengan: "Panjang",
                 image: "/katalog/Jas/Almamater.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+                    { size: "S", lebar: 47, panjang: 62, lengan: 58 },
+                    { size: "M", lebar: 49, panjang: 65, lengan: 60 },
+                    { size: "L", lebar: 52, panjang: 70, lengan: 62 },
+                    { size: "XL", lebar: 55, panjang: 73, lengan: 64 },
+                    { size: "2XL", lebar: 57, panjang: 75, lengan: 66 },
+                    { size: "3XL", lebar: 59, panjang: 77, lengan: 68 },
+                    { size: "4XL", lebar: 62, panjang: 80, lengan: 70 },
+                    { size: "5XL", lebar: 65, panjang: 82, lengan: 72 },
 
                 ],
             },
@@ -252,7 +330,7 @@ export const productData = {
                 lengan: "Panjang, Pendek",
                 image: "/katalog/Jas/Jas Lab.png",
                 sizes: [
-                    { size: "S", lebar: 48, panjang: 68 },
+
 
                 ],
             },
@@ -291,37 +369,37 @@ export const productData = {
                 produk: "Tumbler",
                 bahan: "Stainless Steel / Plastik BPA Free",
                 deskripsi: "Botol minum praktis dan tahan lama untuk menjaga suhu minuman Anda sepanjang hari.",
-                image: "/Produk/Tumbler/cover.jpeg",
+                image: "/katalog/merch/tumbler.AVIF",
             },
             {
                 produk: "Totebag",
                 bahan: "Ripstop / Kanvas",
                 deskripsi: "Tas jinjing serbaguna yang kuat dan luas, cocok untuk membawa perlengkapan harian.",
-                image: "/Produk/Totebag/cover.jpeg",
+                image: "/katalog/merch/totebag.AVIF",
             },
             {
                 produk: "Lanyard + ID Card",
                 bahan: "Tali Tisu / Polyester",
                 deskripsi: "Tali gantungan ID card yang nyaman digunakan sehari-hari untuk identitas kantor atau acara.",
-                image: "/Produk/Lanyard/cover.jpeg",
+                image: "/katalog/merch/lanyardId.AVIF",
             },
             {
                 produk: "Gantungan Kunci",
                 bahan: "Akrilik / Karet / Logam",
                 deskripsi: "Aksesori gantungan kunci unik dan menarik untuk mempercantik kunci atau tas Anda.",
-                image: "/Produk/Gantungan-Kunci/cover.jpeg",
+                image: "/katalog/merch/ganci.AVIF",
             },
             {
                 produk: "Topi",
                 bahan: "Ripstop / Rafel / Twill",
                 deskripsi: "Topi kasual berbahan nyaman untuk melindungi diri dari sinar matahari sekaligus melengkapi gaya Anda.",
-                image: "/Produk/Topi/cover.jpeg",
+                image: "/katalog/merch/topi.AVIF",
             },
             {
                 produk: "Gelang Karet",
                 bahan: "Silikon / Karet Synthetic",
                 deskripsi: "Gelang karet elastis dan tahan air, sangat cocok untuk merchandise atau kenang-kenangan acara.",
-                image: "/Produk/Gelang-Karet/cover.jpeg",
+                image: "/katalog/merch/gelang.AVIF",
             },
         ],
     },

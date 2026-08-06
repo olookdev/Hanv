@@ -7,6 +7,7 @@ import CardPortopolio from "@/app/components/Konveksi/cardPortopolio";
 import CardRekanKami from "@/app/components/Konveksi/cardRekanKami";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import WhatsappButton from "@/app/components/Konveksi/whatsappButton";
 export default function TentangKami() {
 
     const portopolio = [
@@ -236,21 +237,21 @@ export default function TentangKami() {
 
             </div>
 
-            <div className="relative w-full overflow-hidden bg-[#2B6EBC] py-14 md:py-20 px-5 md:px-20">
+            <div className="relative w-full overflow-hidden bg-[#2B6EBC] py-6 sm:py-14 md:py-20 px-3 sm:px-5 md:px-20">
 
                 {/* Garis aksen tipis oranye di atas & bawah section */}
                 <div className="pointer-events-none absolute top-0 left-0 h-1 w-full bg-linear-to-r from-transparent via-[#E96209] to-transparent" />
                 <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-linear-to-r from-transparent via-[#E96209] to-transparent" />
 
                 <div className="relative z-10 max-w-8xl mx-auto">
-                    <div className="relative w-full overflow-hidden rounded-2xl">
-                        {/* Fade kiri & kanan disamakan dengan warna background biru */}
-                        <div className="pointer-events-none absolute rounded-2xl left-0 top-0 z-10 h-full w-12 md:w-28 bg-linear-to-r from-[#ffffff] to-transparent" />
-                        <div className="pointer-events-none absolute rounded-2xl right-0 top-0 z-10 h-full w-12 md:w-28 bg-linear-to-l from-[#white] to-transparent" />
+                    <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl">
+                        {/* Fade kiri & kanan disamakan dengan warna background BIRU */}
+                        <div className="pointer-events-none absolute rounded-xl sm:rounded-2xl left-0 top-0 z-10 h-full w-6 sm:w-12 md:w-28 bg-linear-to-r from-[#2B6EBC] to-transparent" />
+                        <div className="pointer-events-none absolute rounded-xl sm:rounded-2xl right-0 top-0 z-10 h-full w-6 sm:w-12 md:w-28 bg-linear-to-l from-[#2B6EBC] to-transparent" />
 
-                        <div className="flex w-max animate-marquee gap-4 md:gap-6">
+                        <div className="flex w-max animate-marquee gap-2 sm:gap-4 md:gap-6">
                             {[...rekanKami, ...rekanKami].map((item, idx) => (
-                                <div key={`${item.id}-${idx}`} className="w-36 md:w-44 shrink-0">
+                                <div key={`${item.id}-${idx}`} className="w-16 sm:w-36 md:w-44 shrink-0">
                                     <CardRekanKami logo={item.logo} />
                                 </div>
                             ))}
@@ -268,16 +269,20 @@ export default function TentangKami() {
             transform: translateX(-50%);
         }
     }
-
     .animate-marquee {
         animation: marquee 25s linear infinite;
     }
-
+    @media (max-width: 640px) {
+        .animate-marquee {
+            animation-duration: 14s;
+        }
+    }
     .animate-marquee:hover {
         animation-play-state: paused;
     }
 `}</style>
             <FooterKonveksi />
+            <WhatsappButton phoneNumber="6285178498346" message="Halo, saya ingin bertanya tentang HANV Konveksi" />
         </main>
     );
 }

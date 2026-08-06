@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { div } from "framer-motion/client";
+import WhatsappButton from "@/app/components/Konveksi/whatsappButton";
 
 const MotionImage = motion(Image);
 
@@ -152,7 +153,7 @@ export default function Beranda() {
         {
             id: 7,
             produk: "Merchs",
-            image: "/katalog/T-Shirt/cover.png"
+            image: "/katalog/merch/merchs.AVIF"
         },
     ];
 
@@ -243,15 +244,7 @@ export default function Beranda() {
                         lg:[clip-path:polygon(0%_0%,70%_0%,90%_50%,70%_100%,0%_100%)]"
                     >
                         <div className="w-full max-w-xl mx-auto md:mx-0">
-                            {/* Tagline Kecil */}
-                            <motion.span
-                                initial={{ opacity: 0, y: 15 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.3, duration: 0.5 }}
-                                className="inline-block text-[10px] md:text-xs font-bold tracking-widest text-[#1e1e1e] bg-white px-2.5 py-1 rounded-full uppercase mb-3 shadow-sm"
-                            >
-                                Premium Apparel Manufacturer
-                            </motion.span>
+
 
                             {/* Judul Utama */}
                             <motion.h1
@@ -292,7 +285,7 @@ export default function Beranda() {
                                 </Link>
 
                                 <a
-                                    href="https://wa.me/6289606758108"
+                                    href="https://wa.me/6285178498346"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="md:flex hidden items-center justify-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-[#E96209] transition-all duration-200 font-semibold text-xs md:text-sm px-4 py-3 rounded-xl"
@@ -622,6 +615,7 @@ export default function Beranda() {
                 </div>
             </section>
             <FooterKonveksi />
+            <WhatsappButton phoneNumber="6285178498346" message="Halo, saya ingin bertanya tentang HANV Konveksi" />
         </main >
 
     );

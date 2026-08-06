@@ -210,13 +210,11 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
     );
   }
   const heightDisplay =
-    displayImages.length > 3
+    displayImages.length > 4
       ? 120
       : 180;
-  const heightBordir =
-    borderImages.length > 3
-      ? 100
-      : 150;
+  const heightBordir = 80
+
 
   const personalColumns = [
     ...new Set(
@@ -243,155 +241,52 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
       </Page>
 
       {/* HALAMAN 2: Gambar Display & Detail Bordir */}
+      {/* HALAMAN 2: Gambar Display, Detail Bordir + Ukuran, dan Info Pengiriman */}
       <Page size="A4" style={styles.page}>
         <HeaderComponent namaInstansi={order.namaInstansi} />
 
         {/* ================= JENIS ================= */}
-        <View
-          style={{
-            flexDirection: "row",
-            marginBottom: 5,
-          }}
-        >
-          <View
-            style={{
-              width: 70,
-              backgroundColor: "#006699",
-              padding: 4,
-              borderTopLeftRadius: 5,
-              borderBottomLeftRadius: 5,
-            }}
-          >
-            <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>
-              JENIS
-            </Text>
+        <View style={{ flexDirection: "row", marginBottom: 5 }}>
+          <View style={{ width: 70, backgroundColor: "#006699", padding: 4, borderTopLeftRadius: 5, borderBottomLeftRadius: 5 }}>
+            <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>JENIS</Text>
           </View>
-
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: "#ff6622",
-              padding: 4,
-              borderTopRightRadius: 5,
-              borderBottomRightRadius: 5,
-            }}
-          >
-            <Text style={{ fontSize: 11 }}>
-              {order.produk}
-            </Text>
+          <View style={{ flex: 1, backgroundColor: "#ff6622", padding: 4, borderTopRightRadius: 5, borderBottomRightRadius: 5 }}>
+            <Text style={{ fontSize: 11 }}>{order.produk}</Text>
           </View>
         </View>
 
         {/* ================= BAHAN & KODE ================= */}
-        <View
-          style={{
-            flexDirection: "row",
-            gap: 6,
-            marginBottom: 8,
-          }}
-        >
-
-          {/* BAHAN */}
-          <View
-            style={{
-              flex: 1,
-              flexDirection: "row",
-            }}
-          >
-            <View
-              style={{
-                width: 70,
-                backgroundColor: "#006699",
-                padding: 4,
-                borderTopLeftRadius: 5,
-                borderBottomLeftRadius: 5,
-              }}
-            >
-              <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>
-                BAHAN
-              </Text>
+        <View style={{ flexDirection: "row", gap: 6, marginBottom: 8 }}>
+          <View style={{ flex: 1, flexDirection: "row" }}>
+            <View style={{ width: 70, backgroundColor: "#006699", padding: 4, borderTopLeftRadius: 5, borderBottomLeftRadius: 5 }}>
+              <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>BAHAN</Text>
             </View>
-
-            <View
-              style={{
-                flex: 1,
-                backgroundColor: "#ff6622",
-                padding: 4,
-                borderTopRightRadius: 5,
-                borderBottomRightRadius: 5,
-              }}
-            >
-              <Text style={{ fontSize: 11 }}>
-                {bahan}
-              </Text>
+            <View style={{ flex: 1, backgroundColor: "#ff6622", padding: 4, borderTopRightRadius: 5, borderBottomRightRadius: 5 }}>
+              <Text style={{ fontSize: 11 }}>{bahan}</Text>
             </View>
           </View>
 
-          {/* KODE */}
-          <View
-            style={{
-              flex: 1,
-              flexDirection: "row",
-            }}
-          >
-            <View
-              style={{
-                width: 70,
-                backgroundColor: "#006699",
-                padding: 4,
-                borderTopLeftRadius: 5,
-                borderBottomLeftRadius: 5,
-              }}
-            >
-              <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>
-                KODE
-              </Text>
+          <View style={{ flex: 1, flexDirection: "row" }}>
+            <View style={{ width: 70, backgroundColor: "#006699", padding: 4, borderTopLeftRadius: 5, borderBottomLeftRadius: 5 }}>
+              <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>KODE</Text>
             </View>
-
-            <View
-              style={{
-                flex: 1,
-                backgroundColor: "#ff6622",
-                padding: 4,
-                borderTopRightRadius: 5,
-                borderBottomRightRadius: 5,
-              }}
-            >
-              <Text style={{ fontSize: 11 }}>
-                {kode}
-              </Text>
+            <View style={{ flex: 1, backgroundColor: "#ff6622", padding: 4, borderTopRightRadius: 5, borderBottomRightRadius: 5 }}>
+              <Text style={{ fontSize: 11 }}>{kode}</Text>
             </View>
           </View>
-
         </View>
 
-
-
-
-
+        {/* ================= DISPLAY ================= */}
         <Text style={styles.sectionTitle}>DISPLAY</Text>
-
-        <View
-          style={{
-            border: "1 solid #ddd",
-            padding: 6,
-            marginBottom: 10,
-          }}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              flexWrap: "wrap",
-              gap: 3,
-            }}
-          >
+        <View style={{ border: "1 solid #ddd", padding: 5, marginBottom: 8 }}>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 5 }}>
             {displayImages.map((img, index) => (
               <Image
                 key={index}
                 src={img}
                 style={{
-                  width: "31%",
-                  height: heightDisplay,
+                  width: displayImages.length > 3 ? "24%" : "32%",
+                  height: displayImages.length > 4 ? 120 : 160,
                   objectFit: "contain",
                 }}
               />
@@ -399,127 +294,93 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>
-          DETAIL BORDIR
-        </Text>
+        <View style={{ flexDirection: "row", gap: 10 }}>
 
-        <View
-          style={{
-            flexDirection: "row",
-            flexWrap: "wrap",
-            gap: 3,
-            marginBottom: 15,
-          }}
-        >
-          {borderImages.map((img, index) => (
-            <Image
-              key={index}
-              src={img}
-              style={{
-                width: "31%",
-                height: heightBordir,
-                objectFit: "contain",
-                border: "1 solid #ddd",
-              }}
-            />
-          ))}
-        </View>
-
-        <View
-          style={{
-            marginTop: 10,
-          }}
-        >
-          <Text style={styles.sectionTitle}>
-            UKURAN
-          </Text>
-
-          <View
-            style={{
-              flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: "flex-start",
-              alignItems: "flex-start",
-            }}
-          >
-            <SizeTableSPK items={order.items} />
-          </View>
-        </View>
-
-
-
-      </Page>
-
-      <Page size="A4" style={styles.page}>
-        <HeaderComponent namaInstansi={order.namaInstansi} />
-
-        {/* CONTAINER UTAMA BLOCK INFORMASI */}
-        <View style={{ marginTop: 20, borderTop: "1 solid #e5e7eb", paddingTop: 15 }}>
-
-          {/* ROW 1: KETERANGAN */}
-          <View style={{ marginBottom: 16 }}>
-            {/* Label Aksen Menurun */}
-            <View style={{ borderLeft: "4 solid #006699", paddingLeft: 8, marginBottom: 6 }}>
-              <Text style={{ color: "#006699", fontSize: 12, fontFamily: "Helvetica-Bold" }}>
-                KETERANGAN
-              </Text>
+          {/* KOLOM KIRI — DIPERLEBAR */}
+          <View style={{ flex: 3.2 }}>
+            <Text style={styles.sectionTitle}>DETAIL BORDIR</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 5, marginBottom: 10 }}>
+              {borderImages.map((img, index) => (
+                <Image
+                  key={index}
+                  src={img}
+                  style={{
+                    width: "23%",
+                    height: 70,
+                    objectFit: "contain",
+                  }}
+                />
+              ))}
             </View>
-            {/* Isi Konten (Diperbesar) */}
-            <View style={{ backgroundColor: "#f9fafb", border: "1 solid #d1d5db", padding: 10, borderRadius: 4 }}>
-              <Text style={{ fontSize: 11, color: "#1f2937", lineHeight: 1.5 }}>
-                {keteranganAdmin || "-"}
-              </Text>
-            </View>
-          </View>
 
-          {/* ROW 2: LINK GDRIVE */}
-          <View style={{ marginBottom: 16 }}>
-            {/* Label Aksen Menurun */}
-            <View style={{ borderLeft: "4 solid #006699", paddingLeft: 8, marginBottom: 6 }}>
-              <Text style={{ color: "#006699", fontSize: 12, fontFamily: "Helvetica-Bold" }}>
-                LINK GDRIVE
-              </Text>
-            </View>
-            {/* Isi Konten (Diperbesar) */}
-            <View style={{ backgroundColor: "#f3f4f6", border: "1 solid #d1d5db", padding: 10, borderRadius: 4 }}>
-              <Text style={{ fontSize: 10, color: "#1d4ed8", fontFamily: "Courier-Bold" }}>
-                {linkGdrive || "-"}
-              </Text>
+            {/* INFO PENGIRIMAN — sekarang menempel di bawah DETAIL BORDIR */}
+            <View style={{ borderTop: "1 solid #e5e7eb", paddingTop: 8 }}>
+
+              {/* KETERANGAN */}
+              <View style={{ marginBottom: 8 }}>
+                <View style={{ borderLeft: "3 solid #006699", paddingLeft: 6, marginBottom: 4 }}>
+                  <Text style={{ color: "#006699", fontSize: 10, fontFamily: "Helvetica-Bold" }}>
+                    KETERANGAN
+                  </Text>
+                </View>
+                <View style={{ backgroundColor: "#f9fafb", border: "1 solid #d1d5db", padding: 6, borderRadius: 4 }}>
+                  <Text style={{ fontSize: 9, color: "#1f2937", lineHeight: 1.4 }}>
+                    {keteranganAdmin || "-"}
+                  </Text>
+                </View>
+              </View>
+
+              {/* LINK GDRIVE */}
+              <View style={{ marginBottom: 8 }}>
+                <View style={{ borderLeft: "3 solid #006699", paddingLeft: 6, marginBottom: 4 }}>
+                  <Text style={{ color: "#006699", fontSize: 10, fontFamily: "Helvetica-Bold" }}>
+                    LINK GDRIVE
+                  </Text>
+                </View>
+                <View style={{ backgroundColor: "#f3f4f6", border: "1 solid #d1d5db", padding: 6, borderRadius: 4 }}>
+                  <Text style={{ fontSize: 8, color: "#1d4ed8", fontFamily: "Courier-Bold" }}>
+                    {linkGdrive || "-"}
+                  </Text>
+                </View>
+              </View>
+
+              {/* ALAMAT KIRIM */}
+              <View style={{ marginBottom: 8 }}>
+                <View style={{ borderLeft: "3 solid #006699", paddingLeft: 6, marginBottom: 4 }}>
+                  <Text style={{ color: "#006699", fontSize: 10, fontFamily: "Helvetica-Bold" }}>
+                    ALAMAT KIRIM
+                  </Text>
+                </View>
+                <View style={{ backgroundColor: "#f9fafb", border: "1 solid #d1d5db", padding: 6, borderRadius: 4 }}>
+                  <Text style={{ fontSize: 9, color: "#1f2937", lineHeight: 1.4 }}>
+                    {alamat || "-"}
+                  </Text>
+                </View>
+              </View>
+
+              {/* PENERIMA */}
+              <View>
+                <View style={{ borderLeft: "3 solid #006699", paddingLeft: 6, marginBottom: 4 }}>
+                  <Text style={{ color: "#006699", fontSize: 10, fontFamily: "Helvetica-Bold" }}>
+                    PENERIMA
+                  </Text>
+                </View>
+                <View style={{ backgroundColor: "#f9fafb", border: "1 solid #d1d5db", padding: 6, borderRadius: 4 }}>
+                  <Text style={{ fontSize: 9, color: "#1f2937", fontFamily: "Helvetica-Bold" }}>
+                    {order.namaPemesan || "-"}
+                  </Text>
+                </View>
+              </View>
             </View>
           </View>
 
-          {/* ROW 3: ALAMAT KIRIM */}
-          <View style={{ marginBottom: 16 }}>
-            {/* Label Aksen Menurun */}
-            <View style={{ borderLeft: "4 solid #006699", paddingLeft: 8, marginBottom: 6 }}>
-              <Text style={{ color: "#006699", fontSize: 12, fontFamily: "Helvetica-Bold", }}>
-                ALAMAT KIRIM
-              </Text>
-            </View>
-            {/* Isi Konten (Diperbesar) */}
-            <View style={{ backgroundColor: "#f9fafb", border: "1 solid #d1d5db", padding: 10, borderRadius: 4 }}>
-              <Text style={{ fontSize: 11, color: "#1f2937", lineHeight: 1.5 }}>
-                {alamat || "-"}
-              </Text>
+          {/* KOLOM KANAN — UKURAN, MENURUN KE BAWAH */}
+          <View style={{ flex: 1 }}>
+            <Text style={styles.sectionTitle}>UKURAN</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+              <SizeTableSPK items={order.items} />
             </View>
           </View>
-
-          {/* ROW 4: PENERIMA */}
-          <View style={{ marginBottom: 16 }}>
-            {/* Label Aksen Menurun */}
-            <View style={{ borderLeft: "4 solid #006699", paddingLeft: 8, marginBottom: 6 }}>
-              <Text style={{ color: "#006699", fontSize: 12, fontFamily: "Helvetica-Bold", }}>
-                PENERIMA
-              </Text>
-            </View>
-            {/* Isi Konten (Diperbesar) */}
-            <View style={{ backgroundColor: "#f9fafb", border: "1 solid #d1d5db", padding: 10, borderRadius: 4 }}>
-              <Text style={{ fontSize: 11, color: "#1f2937", fontFamily: "Helvetica-Bold" }}>
-                {order.namaPemesan || "-"}
-              </Text>
-            </View>
-          </View>
-
         </View>
       </Page>
 

@@ -226,19 +226,19 @@ export default function PesananMasuk() {
                                                 <td className="border-b border-gray-400 p-4 text-center">
 
                                                     {item.fuzzyStatus === "LAYAK_DIPROSES" && (
-                                                        <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                                                        <span className="px-3 py-1 rounded-full bg-green-100 text-green-700  text-[9px] md:text-xs font-semibold">
                                                             Layak
                                                         </span>
                                                     )}
 
                                                     {item.fuzzyStatus === "PERLU_REVISI" && (
-                                                        <span className="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs font-semibold">
+                                                        <span className="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-[9px] md:text-xs font-semibold">
                                                             Revisi
                                                         </span>
                                                     )}
 
                                                     {item.fuzzyStatus === "TIDAK_LAYAK" && (
-                                                        <span className="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">
+                                                        <span className="px-3 py-1 rounded-full bg-red-100 text-red-700 text-[9px] md:text-xs font-semibold">
                                                             Tidak Layak
                                                         </span>
                                                     )}
