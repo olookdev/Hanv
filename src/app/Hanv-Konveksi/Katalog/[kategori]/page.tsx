@@ -1,6 +1,6 @@
-"use client"; // 1. Tambahkan direktif ini di baris paling atas
+"use client";
 
-import React, { use } from "react"; // 2. Import 'use' dari react
+import React, { use } from "react";
 import NavbarKonveksi from "@/app/components/Konveksi/navbarKonveksi";
 import FooterKonveksi from "@/app/components/Konveksi/footerKonveksi";
 import Sidebar from "../components/sidebar";
@@ -11,15 +11,12 @@ import { motion } from "framer-motion";
 import CardMerchs from "../components/cardMerchs";
 import WhatsappButton from "@/app/components/Konveksi/whatsappButton";
 
-// 3. Hapus kata 'async' pada fungsi Page
 export default function Page({
     params,
 }: {
     params: Promise<{ kategori: string }>;
 }) {
-    // 4. Gunakan React 'use()' untuk unwrap params di Client Component
     const { kategori } = use(params);
-
     const data = productData[kategori as keyof typeof productData];
 
     const containerVariants = {
@@ -32,36 +29,27 @@ export default function Page({
     };
 
     const cardVariants = {
-        hidden: {
-            opacity: 0,
-            y: 35,
-        },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 1.0,
-            },
-        },
+        hidden: { opacity: 0, y: 35 },
+        visible: { opacity: 1, y: 0, transition: { duration: 1.0 } },
     };
 
     return (
         <>
             <NavbarKonveksi />
 
-            <main className="bg-[#fafafa] min-h-screen pt-18 overflow-x-hidden">
+            {/* overflow-x-hidden DIHAPUS dari sini */}
+            <main className="bg-[#fafafa] min-h-screen pt-18">
                 <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-4 lg:gap-8 px-4 lg:px-6 relative">
 
-                    <div className="w-full lg:w-64 lg:fixed lg:top-18 lg:overflow-y-auto">
-                        <Sidebar />
+                    {/* OUTER — breakpoint disamakan jadi lg: */}
+                    <div className="w-full lg:w-64">
+                        <div className="lg:sticky lg:top-18 lg:mb-4">
+                            <Sidebar />
+                        </div>
                     </div>
 
-                    <div className="flex-1 lg:pl-72">
-                        <Banner
-                            title={data?.title}
-                            description={data?.description}
-                        />
-
+                    <div className="flex-1 min-w-0">
+                        <Banner title={data?.title} description={data?.description} />
                         <motion.div
                             variants={containerVariants}
                             initial="hidden"
@@ -77,7 +65,6 @@ export default function Page({
                                         deskripsi: string;
                                         image: string;
                                     };
-
                                     return (
                                         <CardMerchs
                                             key={index}
@@ -100,7 +87,6 @@ export default function Page({
                                             panjang: number;
                                         }[];
                                     };
-
                                     return (
                                         <ProductCard
                                             key={index}

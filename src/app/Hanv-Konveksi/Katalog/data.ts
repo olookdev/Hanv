@@ -290,15 +290,6 @@ export const productData = {
                     { size: "XL", lebar: 63, panjang: 80 },
                     { size: "2XL", lebar: 67, panjang: 82 },
                 ],
-            }, {
-                produk: "Seragam Taekwondo",
-                bahan: "Ripstop",
-                lengan: "Panjang",
-                image: "/katalog/Sport/taekwondo.AVIF",
-                sizes: [
-
-
-                ],
             },
         ],
     },

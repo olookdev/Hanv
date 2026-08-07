@@ -179,7 +179,7 @@ export default function Pesan() {
         {
             title: "SPORT",
             image: "/katalog/Sport/jersey.png",
-            items: ["Jersey", "Jersey Basket", "Jersey Softball"],
+            items: ["Jersey", "Jersey Basket", "Jersey Softball", "Seragam Silat"],
         },
         {
             title: "VEST",
@@ -209,7 +209,7 @@ export default function Pesan() {
         },
         {
             title: "MERCHS",
-            image: "/katalog/tshirt/Kaos.png",
+            image: "/katalog/merch/merchs.AVIF",
             items: [
                 "Tumbler",
                 "Totebag",

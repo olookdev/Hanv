@@ -77,7 +77,7 @@ export default function SidebarAdmin() {
 
             <aside
                 className={`
-                fixed top-0 left-0 z-20 flex h-full w-64 flex-col justify-between mt-16 lg:mt-0
+                fixed top-0 left-0 z-20 flex h-full w-54 flex-col justify-between mt-16 lg:mt-0
                 bg-linear-to-b from-[#2B6EBC] to-[#204f8a] pb-6 shadow-xl transition-transform duration-300 ease-in-out
                 ${isOpen ? "translate-x-0" : "-translate-x-full"}
                 lg:top-16 lg:h-[calc(100%-4rem)] lg:translate-x-0
