@@ -19,6 +19,8 @@ interface OrderData {
 
   linkDesain: string | null;
   keterangan: string | null;
+  bahan: string | null;
+  deadline: string | null;
 
   items: {
     id: string;

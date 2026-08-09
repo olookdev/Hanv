@@ -18,6 +18,7 @@ import {
 type Order = {
     id: string;
     createdAt: string;
+    deadline: string | null;
     namaPemesan: string;
     namaInstansi: string | null;
     nomorTelepon: string;
@@ -316,6 +317,7 @@ export default function PesananMasuk() {
                                         <tr className="bg-[#F06A00] text-white">
                                             <th className="rounded-tl-lg border-b border-[#1a1a1a] px-3 py-4 text-center">No</th>
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Tanggal</th>
+                                            <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Deadline</th>
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Nama</th>
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Instansi</th>
                                             <th className="border-b border-[#1a1a1a] px-3 py-4 text-center">Kontak</th>
@@ -335,9 +337,23 @@ export default function PesananMasuk() {
                                                 <td className="border-b border-gray-400 p-4 text-center">
                                                     {new Date(item.createdAt).toLocaleDateString("id-ID")}
                                                 </td>
+                                                <td className="border-b border-gray-400 p-4 text-center">
+                                                    {item.deadline
+                                                        ? new Date(item.deadline).toLocaleDateString("id-ID")
+                                                        : "-"}
+                                                </td>
                                                 <td className="border-b border-gray-400 p-4 text-center">{item.namaPemesan}</td>
                                                 <td className="border-b border-gray-400 p-4 text-center">{item.namaInstansi ?? "-"}</td>
-                                                <td className="border-b border-gray-400 p-4 text-center">{item.nomorTelepon}</td>
+                                                <td className="border-b border-gray-400 p-4 text-center">
+                                                    <a
+                                                        href={`https://wa.me/${item.nomorTelepon.startsWith('0') ? '62' + item.nomorTelepon.slice(1) : item.nomorTelepon}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="text-blue-500 hover:underline"
+                                                    >
+                                                        {item.nomorTelepon}
+                                                    </a>
+                                                </td>
                                                 <td className="border-b border-gray-400 p-4 text-center">{item.produk}</td>
                                                 <td className="border-b border-gray-400 p-4 text-center font-semibold">{getTotalQty(item)}</td>
                                                 <td className="border-b border-gray-400 p-4 text-center">

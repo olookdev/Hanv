@@ -33,6 +33,9 @@ type OrderDetail = {
     linkDesain: string | null;
     keterangan: string | null;
 
+    bahan: string | null;
+    deadline: string | null;
+
     items: {
         id: string;
         ukuran: string;
@@ -250,26 +253,6 @@ export default function OrderPDF({
 
                             <View style={styles.item}>
                                 <Text style={styles.label}>
-                                    Instansi
-                                </Text>
-
-                                <Text style={styles.value}>
-                                    {order.namaInstansi ?? "-"}
-                                </Text>
-                            </View>
-
-                            <View style={styles.item}>
-                                <Text style={styles.label}>
-                                    Nomor Telepon
-                                </Text>
-
-                                <Text style={styles.value}>
-                                    {order.nomorTelepon}
-                                </Text>
-                            </View>
-
-                            <View style={styles.item}>
-                                <Text style={styles.label}>
                                     Tanggal Pesanan
                                 </Text>
 
@@ -284,6 +267,48 @@ export default function OrderPDF({
                                     )}
                                 </Text>
                             </View>
+
+                            <View style={styles.item}>
+                                <Text style={styles.label}>
+                                    Instansi
+                                </Text>
+
+                                <Text style={styles.value}>
+                                    {order.namaInstansi ?? "-"}
+                                </Text>
+                            </View>
+
+                            <View style={styles.item}>
+                                <Text style={styles.label}>
+                                    Deadline Pesanan
+                                </Text>
+                                <Text style={styles.value}>
+                                    {order.deadline
+                                        ? new Date(order.deadline).toLocaleDateString(
+                                            "id-ID",
+                                            {
+                                                day: "numeric",
+                                                month: "long",
+                                                year: "numeric",
+                                            }
+                                        )
+                                        : "-"}
+                                </Text>
+                            </View>
+
+                            <View style={styles.item}>
+                                <Text style={styles.label}>
+                                    Nomor Telepon
+                                </Text>
+
+                                <Text style={styles.value}>
+                                    {order.nomorTelepon}
+                                </Text>
+                            </View>
+
+
+
+
 
                         </View>
 
@@ -330,6 +355,15 @@ export default function OrderPDF({
 
                                 <Text style={styles.value}>
                                     {order.sablonBordir}
+                                </Text>
+                            </View>
+
+                            <View style={styles.item}>
+                                <Text style={styles.label}>
+                                    Bahan
+                                </Text>
+                                <Text style={styles.value}>
+                                    {order.bahan ?? "-"}
                                 </Text>
                             </View>
 

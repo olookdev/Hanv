@@ -31,6 +31,8 @@ type OrderDetail = {
 
     linkDesain: string | null;
     keterangan: string | null;
+    bahan: string | null;
+    deadline: string | null;
 
     fuzzyScore?: number | null;
 
@@ -276,61 +278,92 @@ export default function DetailPesanan({
 
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-6 p-6">
-
+                        <div className="grid md:grid-cols-3 gap-6 p-6">
                             <div>
-                                <label className="text-sm text-gray-500">
-                                    Nama Pemesan
-                                </label>
+                                <div className="mb-4">
+                                    <label className="text-sm text-gray-500">
+                                        Nama Pemesan
+                                    </label>
 
-                                <p className="font-semibold text-gray-800 mt-1">
-                                    {order.namaPemesan}
-                                </p>
+                                    <p className="font-semibold text-gray-800 mt-1">
+                                        {order.namaPemesan}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <label className="text-sm text-gray-500">
+                                        Instansi
+                                    </label>
+
+                                    <p className="font-semibold text-gray-800 mt-1">
+                                        {order.namaInstansi ?? "-"}
+                                    </p>
+                                </div>
                             </div>
 
-                            <div>
-                                <label className="text-sm text-gray-500">
-                                    Instansi
-                                </label>
 
-                                <p className="font-semibold text-gray-800 mt-1">
-                                    {order.namaInstansi ?? "-"}
-                                </p>
+                            <div>
+                                <div className="mb-4">
+                                    <label className="text-sm text-gray-500">
+                                        Tanggal Pesanan
+                                    </label>
+
+                                    <p className="font-semibold mt-1">
+                                        {new Date(order.createdAt).toLocaleDateString(
+                                            "id-ID",
+                                            {
+                                                day: "numeric",
+                                                month: "long",
+                                                year: "numeric",
+                                            }
+                                        )}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label className="text-sm text-gray-500">
+                                        Nomor Telepon
+                                    </label>
+
+                                    <div className="flex items-center gap-2 mt-1">
+
+                                        <Phone size={16} />
+
+                                        <p className="font-semibold">
+                                            {order.nomorTelepon}
+                                        </p>
+
+                                    </div>
+
+                                </div>
                             </div>
-
                             <div>
                                 <label className="text-sm text-gray-500">
-                                    Nomor Telepon
+                                    Deadline
                                 </label>
 
                                 <div className="flex items-center gap-2 mt-1">
 
-                                    <Phone size={16} />
+
 
                                     <p className="font-semibold">
-                                        {order.nomorTelepon}
+                                        {order.deadline
+                                            ? new Date(order.deadline).toLocaleDateString(
+                                                "id-ID",
+                                                {
+                                                    day: "numeric",
+                                                    month: "long",
+                                                    year: "numeric",
+                                                }
+                                            )
+                                            : "Tidak ada deadline"}
                                     </p>
 
                                 </div>
 
                             </div>
 
-                            <div>
-                                <label className="text-sm text-gray-500">
-                                    Tanggal Pesanan
-                                </label>
 
-                                <p className="font-semibold mt-1">
-                                    {new Date(order.createdAt).toLocaleDateString(
-                                        "id-ID",
-                                        {
-                                            day: "numeric",
-                                            month: "long",
-                                            year: "numeric",
-                                        }
-                                    )}
-                                </p>
-                            </div>
+
 
                         </div>
 
@@ -377,6 +410,19 @@ export default function DetailPesanan({
                                 </p>
 
                             </div>
+
+                            <div>
+
+                                <label className="text-sm text-gray-500">
+                                    Bahan
+                                </label>
+
+                                <p className="font-semibold mt-1">
+                                    {order.bahan}
+                                </p>
+
+                            </div>
+
 
                             <div>
 

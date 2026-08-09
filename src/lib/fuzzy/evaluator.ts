@@ -47,6 +47,7 @@ function calculateFormCompleteness(
     check(input.order.sablonBordir, "Jenis sablon / bordir");
     check(input.order.linkDesain, "Link desain");
     check(input.order.keterangan, "Keterangan");
+    check(input.order.bahan, "Bahan pesanan");
 
     return total === 0 ? 100 : (filled / total) * 100;
 }

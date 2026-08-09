@@ -340,6 +340,8 @@ export default function Pesan() {
         kantong: "",
         linkDesain: "",
         keterangan: "",
+        bahan: "",
+        deadline: "",
     });
 
     const handleInputChange = (
@@ -420,6 +422,8 @@ export default function Pesan() {
             kantong: "",
             linkDesain: "",
             keterangan: "",
+            bahan: "",
+            deadline: "",
         });
 
         // Produk
@@ -669,6 +673,11 @@ export default function Pesan() {
                                 value={formData.sablonBordir}
                                 onChange={(v) => handleInputChange("sablonBordir", v)}
                             />
+                            <Input
+                                label="Bahan"
+                                value={formData.bahan}
+                                onChange={(v) => handleInputChange("bahan", v)}
+                            />
 
                             <Input
                                 label="Kode Warna"
@@ -711,6 +720,19 @@ export default function Pesan() {
                                 onChange={(v) => handleInputChange("linkDesain", v)}
                             />
                         </div>
+
+                        <div className="mt-5">
+                            <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">
+                                Deadline
+                            </label>
+                            <input
+                                type="date"
+                                className="w-full rounded-xl border border-[#ddd] p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E96209]/40 focus:border-[#E96209] transition"
+                                value={formData.deadline}
+                                onChange={(e) => handleInputChange("deadline", e.target.value)}
+                            />
+                        </div>
+
 
                         <div className="mt-5">
                             <label className="mb-2 block text-sm font-semibold text-[#1e1e1e]">

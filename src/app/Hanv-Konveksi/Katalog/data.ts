@@ -5,8 +5,8 @@ export const productData = {
         products: [
             {
                 produk: "Kaos",
-                bahan: "Cotton Combed 30s",
-                lengan: "Pendek",
+                bahan: "Cotton Combed 20s,24s,30s",
+                lengan: "Pendek, Panjang",
                 image: "/katalog/tshirt/Kaos.png",
                 sizes: [
                     { size: "XS", lebar: 48, panjang: 67 },
@@ -23,7 +23,7 @@ export const productData = {
             },
             {
                 produk: "Kaos Oversize",
-                bahan: "Cotton Combed 24s",
+                bahan: "Cotton Combed 20s,24s,30s",
                 lengan: "Pendek",
                 image: "/katalog/tshirt/Kaos.png",
                 sizes: [
@@ -33,7 +33,7 @@ export const productData = {
             },
             {
                 produk: "Polo",
-                bahan: "Cotton Combed 24s",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/tshirt/POLO.png",
                 sizes: [
@@ -57,7 +57,7 @@ export const productData = {
         products: [
             {
                 produk: "PDH Lapangan",
-                bahan: "Ripstop",
+                bahan: "Drill",
                 lengan: "Panjang",
                 image: "/katalog/PDH/PDH.png",
                 sizes: [
@@ -74,9 +74,9 @@ export const productData = {
             },
             {
                 produk: "WorkShirt",
-                bahan: "Ripstop",
+                bahan: "Drill",
                 lengan: "Pendek",
-                image: "/Produk/T-Shirt/cover.jpeg",
+                image: "/katalog/PDH/workshirt.AVIF",
                 sizes: [
                     { size: "S", lebar: 50, panjang: 68 },
                     { size: "M", lebar: 52, panjang: 70 },
@@ -98,8 +98,8 @@ export const productData = {
         products: [
             {
                 produk: "WorkJacket",
-                bahan: "Ripstop",
-                lengan: "Pendek",
+                bahan: "Baby Canvas",
+                lengan: "panjang",
                 image: "/katalog/jaket/Workjacket.png",
                 sizes: [
                     { size: "S", lebar: 54, panjang: 66, lengan: 60 },
@@ -114,7 +114,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Hoodie",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Hoodie.png",
                 sizes: [
@@ -131,7 +131,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Boomber",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Boomber.png",
                 sizes: [
@@ -140,7 +140,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Parka",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Parka.png",
                 sizes: [
@@ -149,8 +149,8 @@ export const productData = {
                 ],
             }, {
                 produk: "Coach Jacket",
-                bahan: "Ripstop",
-                lengan: "Pendek",
+                bahan: "Parasut",
+                lengan: "panjang",
                 image: "/katalog/jaket/Coach Jacket.png",
                 sizes: [
                     { size: "XS", lebar: 53, panjang: 70.5, lengan: 62 },
@@ -166,7 +166,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Sweater",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Sweater.png",
                 sizes: [
@@ -175,7 +175,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Trucker",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Trucker.png",
                 sizes: [
@@ -191,7 +191,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Denim",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Denim.png",
                 sizes: [
@@ -200,7 +200,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Sport Jacket",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Sport Jacket.png",
                 sizes: [
@@ -209,7 +209,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Varsity",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/jaket/Varsity.png",
                 sizes: [
@@ -233,7 +233,7 @@ export const productData = {
         products: [
             {
                 produk: "Jersey",
-                bahan: "Ripstop",
+                bahan: "Milano, Emboss, Bilabong, Brazil, Benzema",
                 lengan: "Pendek",
                 image: "/katalog/Sport/jersey.png",
                 sizes: [
@@ -250,7 +250,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Jersey Basket",
-                bahan: "Ripstop",
+                bahan: "Milano, Emboss, Bilabong, Brazil, Benzema",
                 lengan: "Bolong",
                 image: "/katalog/Sport/Jersey basket.png",
                 sizes: [
@@ -259,7 +259,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Jersey Softball",
-                bahan: "Ripstop",
+                bahan: "Milano, Emboss, Bilabong, Brazil, Benzema",
                 lengan: "Pendek",
                 image: "/katalog/Sport/Jersey Softball.png",
                 sizes: [
@@ -275,7 +275,7 @@ export const productData = {
                 ],
             }, {
                 produk: "Seragam Silat",
-                bahan: "Ripstop",
+                bahan: "Drill",
                 lengan: "Panjang",
                 image: "/katalog/Sport/silat.AVIF",
                 sizes: [
@@ -300,7 +300,7 @@ export const productData = {
         products: [
             {
                 produk: "Almamater",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Panjang",
                 image: "/katalog/Jas/Almamater.png",
                 sizes: [
@@ -317,7 +317,7 @@ export const productData = {
             },
             {
                 produk: "Jas Laboratorium",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Panjang, Pendek",
                 image: "/katalog/Jas/Jas Lab.png",
                 sizes: [
@@ -334,7 +334,7 @@ export const productData = {
         products: [
             {
                 produk: "Vest",
-                bahan: "Ripstop",
+                bahan: "-",
                 lengan: "Pendek",
                 image: "/katalog/Vest/Vest.png",
                 sizes: [
@@ -364,7 +364,7 @@ export const productData = {
             },
             {
                 produk: "Totebag",
-                bahan: "Ripstop / Kanvas",
+                bahan: "- / Kanvas",
                 deskripsi: "Tas jinjing serbaguna yang kuat dan luas, cocok untuk membawa perlengkapan harian.",
                 image: "/katalog/merch/totebag.AVIF",
             },
@@ -382,7 +382,7 @@ export const productData = {
             },
             {
                 produk: "Topi",
-                bahan: "Ripstop / Rafel / Twill",
+                bahan: "- / Rafel / Twill",
                 deskripsi: "Topi kasual berbahan nyaman untuk melindungi diri dari sinar matahari sekaligus melengkapi gaya Anda.",
                 image: "/katalog/merch/topi.AVIF",
             },

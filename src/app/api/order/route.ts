@@ -20,6 +20,8 @@ export async function POST(req: Request) {
             keterangan,
             kategori,
             produk,
+            bahan,
+            deadline,
             qtyMerch,
             items,
             personalData,
@@ -44,7 +46,10 @@ export async function POST(req: Request) {
                 keterangan,
                 kategori,
                 produk,
+                bahan,
                 qtyMerch,
+
+                deadline: deadline ? new Date(deadline) : null,
 
                 items: {
                     create: items ?? [],

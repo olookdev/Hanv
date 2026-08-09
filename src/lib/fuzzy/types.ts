@@ -10,7 +10,8 @@ export interface FuzzyInput {
         nomorTelepon: string;
         kategori: string;
         produk: string;
-
+        deadline?: Date | null;
+        bahan?: string | null;
         sablonBordir: string;
         kodeWarna?: string | null;
         jenisFont?: string | null;
