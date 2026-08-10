@@ -2,29 +2,14 @@
 
 import { MembershipValue } from "./types";
 
-/**
- * Membership function
- * Domain : 0 - 100
- *
- * Rendah
- * Sedang
- * Tinggi
- *
- *           Tinggi
- *              /--------
- *             /
- *            /
- *
- *     Sedang
- *       /\
- *      /  \
- *     /    \
- *
- * Rendah
- * -------\
- *         \
- *          \
- */
+
+//   Membership function
+//   Domain : 0 - 100
+//  
+//   Rendah
+//   Sedang
+//   Tinggi
+
 
 export function calculateMembership(value: number): MembershipValue {
     return {
@@ -34,9 +19,7 @@ export function calculateMembership(value: number): MembershipValue {
     };
 }
 
-/* ===========================================================
-   RENDAH
-=========================================================== */
+// ---------------------------RENDAH---------------------------
 
 export function rendah(x: number): number {
     if (x <= 40) return 1;
@@ -46,9 +29,7 @@ export function rendah(x: number): number {
     return (70 - x) / (70 - 40);
 }
 
-/* ===========================================================
-   SEDANG
-=========================================================== */
+// ---------------------------SEDANG---------------------------
 
 export function sedang(x: number): number {
     if (x <= 40) return 0;
@@ -64,9 +45,7 @@ export function sedang(x: number): number {
     return (90 - x) / (90 - 65);
 }
 
-/* ===========================================================
-   TINGGI
-=========================================================== */
+// ---------------------------TINGGI---------------------------
 
 export function tinggi(x: number): number {
     if (x <= 70) return 0;
@@ -76,9 +55,7 @@ export function tinggi(x: number): number {
     return (x - 70) / (100 - 70);
 }
 
-/* ===========================================================
-   OUTPUT TSUKAMOTO
-=========================================================== */
+// ---------------------------OUTPUT TSUKAMOTO---------------------------
 
 /**
  * Output Tidak Layak

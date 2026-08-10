@@ -1,5 +1,6 @@
 // src/lib/fuzzy/rules.ts
 
+import { Ruler } from "lucide-react";
 import {
     calculateMembership,
     zLayak,
@@ -22,15 +23,10 @@ export function evaluateRules(
 
     const rules: RuleResult[] = [];
 
-    /**
-     * ======================================================
-     * RULE 1
-     *
-     * IF Form Rendah
-     * AND Personal Rendah
-     * THEN Tidak Layak
-     * ======================================================
-     */
+    // Rule 1
+    // Form Rendah
+    // Personal Rendah
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.rendah, personal.rendah);
@@ -44,12 +40,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 2
-     *
-     * Form Rendah
-     * Personal Sedang
-     */
+    // Rule 2
+    // Form Rendah
+    // Personal Sedang
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.rendah, personal.sedang);
@@ -63,12 +57,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 3
-     *
-     * Form Rendah
-     * Personal Tinggi
-     */
+    //    Rule 3
+    // Form Rendah
+    // Personal Tinggi
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.rendah, personal.tinggi);
@@ -82,12 +74,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 4
-     *
-     * Form Sedang
-     * Personal Rendah
-     */
+    // Rule 4
+    // Form Sedang
+    // Personal Rendah
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.sedang, personal.rendah);
@@ -101,12 +91,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 5
-     *
-     * Form Sedang
-     * Personal Sedang
-     */
+    // Rule 5
+    // Form Sedang
+    // Personal Sedang
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.sedang, personal.sedang);
@@ -120,12 +108,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 6
-     *
-     * Form Sedang
-     * Personal Tinggi
-     */
+    // Rule 6
+    // Form Sedang
+    // Personal Tinggi
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.sedang, personal.tinggi);
@@ -139,12 +125,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 7
-     *
-     * Form Tinggi
-     * Personal Rendah
-     */
+    // Rule 7
+    // Form Tinggi
+    // Personal Rendah
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.tinggi, personal.rendah);
@@ -158,12 +142,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 8
-     *
-     * Form Tinggi
-     * Personal Sedang
-     */
+    // Rule 8
+    // Form Tinggi
+    // Personal Sedang
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.tinggi, personal.sedang);
@@ -177,12 +159,10 @@ export function evaluateRules(
         }
     }
 
-    /**
-     * RULE 9
-     *
-     * Form Tinggi
-     * Personal Tinggi
-     */
+    //    Rule 9
+    // Form Tinggi
+    // Personal Tinggi
+    // -------------------------------------------------------------
 
     {
         const alpha = Math.min(form.tinggi, personal.tinggi);
