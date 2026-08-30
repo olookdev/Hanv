@@ -145,9 +145,6 @@ export default function TentangKami() {
         },
     };
 
-
-
-
     return (
         <main className="bg-[#fafafa] overflow-x-hidden">
             <NavbarKonveksi />
@@ -197,7 +194,7 @@ export default function TentangKami() {
                         </motion.p>
                     </div>
                 </div>
-                <motion.h1 {...atas} transition={{ duration: 1.5 }} className="text-[#3f3f3f] text-2xl md:text-4xl lg:text-6xl font-bold mt-5 md:mt-15 flex justify-center">Portopolio <span className="text-[#E96209]">Kami</span></motion.h1>
+                <motion.h1 {...atas} transition={{ duration: 1.5 }} className="text-[#3f3f3f] text-2xl md:text-4xl lg:text-6xl font-bold mt-5 md:mt-15 flex justify-center">Portofolio <span className="text-[#E96209]">Kami</span></motion.h1>
 
                 <motion.div
                     variants={containerVariants}

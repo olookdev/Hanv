@@ -105,7 +105,9 @@ const styles = StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justify: 'center',
+    marginLeft: 30,
+    gap: 15,
     paddingBottom: 5,
   },
   logo: {
@@ -243,7 +245,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
       </Page>
 
       {/* HALAMAN 2: Gambar Display & Detail Bordir */}
-      {/* HALAMAN 2: Gambar Display, Detail Bordir + Ukuran, dan Info Pengiriman */}
+
       <Page size="A4" style={styles.page}>
         <HeaderComponent namaInstansi={order.namaInstansi} />
 
@@ -253,7 +255,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
             <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>JENIS</Text>
           </View>
           <View style={{ flex: 1, backgroundColor: "#ff6622", padding: 4, borderTopRightRadius: 5, borderBottomRightRadius: 5 }}>
-            <Text style={{ fontSize: 11 }}>{order.produk}</Text>
+            <Text style={{ fontSize: 11, fontWeight: "bold" }}>{order.produk}</Text>
           </View>
         </View>
 
@@ -264,7 +266,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>BAHAN</Text>
             </View>
             <View style={{ flex: 1, backgroundColor: "#ff6622", padding: 4, borderTopRightRadius: 5, borderBottomRightRadius: 5 }}>
-              <Text style={{ fontSize: 11 }}>{bahan}</Text>
+              <Text style={{ fontSize: 11, fontWeight: "bold" }}>{bahan}</Text>
             </View>
           </View>
 
@@ -273,7 +275,7 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               <Text style={{ color: "#fff", fontSize: 11, fontWeight: "bold" }}>KODE</Text>
             </View>
             <View style={{ flex: 1, backgroundColor: "#ff6622", padding: 4, borderTopRightRadius: 5, borderBottomRightRadius: 5 }}>
-              <Text style={{ fontSize: 11 }}>{kode}</Text>
+              <Text style={{ fontSize: 11, fontWeight: "bold" }}>{kode}</Text>
             </View>
           </View>
         </View>
@@ -335,12 +337,12 @@ export default function SPKDocument({ order, displayImages, borderImages, sizeCa
               {/* LINK GDRIVE */}
               <View style={{ marginBottom: 8 }}>
                 <View style={{ borderLeft: "3 solid #006699", paddingLeft: 6, marginBottom: 4 }}>
-                  <Text style={{ color: "#006699", fontSize: 10, fontFamily: "Helvetica-Bold" }}>
+                  <Text style={{ color: "#006699", fontSize: 10, }}>
                     LINK GDRIVE
                   </Text>
                 </View>
                 <View style={{ backgroundColor: "#f3f4f6", border: "1 solid #d1d5db", padding: 6, borderRadius: 4 }}>
-                  <Text style={{ fontSize: 8, color: "#1d4ed8", fontFamily: "Courier-Bold" }}>
+                  <Text style={{ fontSize: 8, color: "#1d4ed8", }}>
                     {linkGdrive || "-"}
                   </Text>
                 </View>

@@ -66,7 +66,7 @@ export default function SizeTableSPK({ items }: Props) {
                         {/* Header — hanya nama lengan */}
                         <View
                             style={{
-                                backgroundColor: "#F06A00",
+                                backgroundColor: "#ff6622",
                                 padding: 6,
                             }}
                         >
@@ -141,12 +141,12 @@ export default function SizeTableSPK({ items }: Props) {
                             style={{
                                 backgroundColor: "#fff4ec",
                                 padding: 6,
-                                borderTop: "1 solid #F06A00",
+                                borderTop: "1 solid #ff6622",
                             }}
                         >
                             <Text
                                 style={{
-                                    color: "#F06A00",
+                                    color: "#ff6622",
                                     fontWeight: "bold",
                                     fontSize: 11,
                                     textAlign: "right",

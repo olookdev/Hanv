@@ -85,19 +85,9 @@ export default function SidebarAdmin() {
             >
                 <div className="flex-1 overflow-y-auto">
                     {/* BRAND MARK */}
-                    <div className="flex items-center gap-3 px-5 pb-5 pt-8 lg:pt-6">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
-                            <LayoutDashboard size={20} className="text-white" />
-                        </div>
-                        <div className="min-w-0">
-                            <p className="truncate text-sm font-bold text-white">HANV Admin</p>
-                            <p className="truncate text-[11px] text-white/60">Panel Manajemen</p>
-                        </div>
-                    </div>
 
-                    <div className="mx-5 mb-5 h-px bg-white/10" />
 
-                    <nav className="space-y-6 px-3">
+                    <nav className="space-y-6 px-3 pt-6">
                         {/* KATEGORI: HANV KONVEKSI */}
                         <div>
                             <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-white/50">
