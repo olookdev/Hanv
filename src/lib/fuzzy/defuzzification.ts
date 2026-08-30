@@ -1,11 +1,6 @@
-// src/lib/fuzzy/defuzzification.ts
-
 import { RuleResult } from "./types";
 
-/**
- * Menghitung nilai crisp menggunakan
- * metode Defuzzifikasi Tsukamoto
- */
+
 export function defuzzification(rules: RuleResult[]) {
     if (rules.length === 0) {
         return {

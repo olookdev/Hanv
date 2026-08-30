@@ -1,8 +1,21 @@
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
+
 -- CreateEnum
-CREATE TYPE "OrderStatus" AS ENUM ('PENDING', 'APPROVED', 'FINISHED', 'REVISI');
+CREATE TYPE "public"."OrderStatus" AS ENUM ('PENDING', 'APPROVED', 'FINISHED', 'REVISI');
 
 -- CreateTable
-CREATE TABLE "Order" (
+CREATE TABLE "public"."Admin" (
+    "id" TEXT NOT NULL,
+    "username" TEXT NOT NULL,
+    "password" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Admin_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."Order" (
     "id" TEXT NOT NULL,
     "namaPemesan" TEXT NOT NULL,
     "namaInstansi" TEXT,
@@ -19,7 +32,7 @@ CREATE TABLE "Order" (
     "kategori" TEXT NOT NULL,
     "produk" TEXT NOT NULL,
     "qtyMerch" INTEGER,
-    "status" "OrderStatus" NOT NULL DEFAULT 'PENDING',
+    "status" "public"."OrderStatus" NOT NULL DEFAULT 'PENDING',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "evaluatedAt" TIMESTAMP(3),
@@ -28,13 +41,15 @@ CREATE TABLE "Order" (
     "fuzzyScore" DOUBLE PRECISION,
     "fuzzyStatus" TEXT,
     "personalCompleteness" DOUBLE PRECISION,
+    "bahan" TEXT,
+    "deadline" TIMESTAMP(3),
     "userId" TEXT,
 
     CONSTRAINT "Order_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "OrderItem" (
+CREATE TABLE "public"."OrderItem" (
     "id" TEXT NOT NULL,
     "orderId" TEXT NOT NULL,
     "lengan" TEXT,
@@ -45,7 +60,7 @@ CREATE TABLE "OrderItem" (
 );
 
 -- CreateTable
-CREATE TABLE "PersonalData" (
+CREATE TABLE "public"."PersonalData" (
     "id" TEXT NOT NULL,
     "orderId" TEXT NOT NULL,
     "lengan" TEXT,
@@ -57,17 +72,7 @@ CREATE TABLE "PersonalData" (
 );
 
 -- CreateTable
-CREATE TABLE "Admin" (
-    "id" TEXT NOT NULL,
-    "username" TEXT NOT NULL,
-    "password" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT "Admin_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "User" (
+CREATE TABLE "public"."User" (
     "id" TEXT NOT NULL,
     "username" TEXT NOT NULL,
     "password" TEXT NOT NULL,
@@ -78,22 +83,23 @@ CREATE TABLE "User" (
 );
 
 -- CreateIndex
-CREATE INDEX "OrderItem_orderId_idx" ON "OrderItem"("orderId");
+CREATE UNIQUE INDEX "Admin_username_key" ON "public"."Admin"("username" ASC);
 
 -- CreateIndex
-CREATE INDEX "PersonalData_orderId_idx" ON "PersonalData"("orderId");
+CREATE INDEX "OrderItem_orderId_idx" ON "public"."OrderItem"("orderId" ASC);
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Admin_username_key" ON "Admin"("username");
+CREATE INDEX "PersonalData_orderId_idx" ON "public"."PersonalData"("orderId" ASC);
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_username_key" ON "User"("username");
+CREATE UNIQUE INDEX "User_username_key" ON "public"."User"("username" ASC);
 
 -- AddForeignKey
-ALTER TABLE "Order" ADD CONSTRAINT "Order_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "public"."Order" ADD CONSTRAINT "Order_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "public"."Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "PersonalData" ADD CONSTRAINT "PersonalData_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."PersonalData" ADD CONSTRAINT "PersonalData_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "public"."Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+

@@ -60,6 +60,13 @@ export type Order = {
     createdAt: string;
     items: OrderItem[];
     personalData: PersonalDataItem[];
+    notifications: {
+        id: string;
+        title: string;
+        message: string;
+        type: string;
+        createdAt: string;
+    }[];
 };
 
 export default function RiwayatList({ initialOrders }: { initialOrders: Order[] }) {
@@ -150,6 +157,18 @@ export default function RiwayatList({ initialOrders }: { initialOrders: Order[] 
                                         <DetailRow icon={Building2} label="Instansi" value={order.namaInstansi} />
                                     )}
                                 </div>
+
+                                {/* Catatan admin — hanya tampil kalau status REVISI atau DITOLAK dan ada notifikasi */}
+                                {(order.status === "REVISI" || order.status === "DITOLAK") && order.notifications[0] && (
+                                    <div className="mt-4 rounded-xl bg-red-50 border border-red-100 p-3">
+                                        <p className="text-xs font-semibold text-red-700 mb-1">
+                                            {order.notifications[0].title}
+                                        </p>
+                                        <p className="text-xs text-red-600 leading-relaxed line-clamp-2">
+                                            {order.notifications[0].message}
+                                        </p>
+                                    </div>
+                                )}
 
                                 <div className="mt-5 flex gap-2">
                                     <button
@@ -281,6 +300,22 @@ function DetailModal({
                             Dipesan pada {formatDate(order.createdAt)}
                         </span>
                     </div>
+                    {/* CATATAN ADMIN */}
+                    {(order.status === "REVISI" || order.status === "DITOLAK") && order.notifications[0] && (
+                        <section>
+                            <div className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-100 p-4">
+                                <AlertTriangle className="h-5 w-5 shrink-0 text-red-500 mt-0.5" />
+                                <div>
+                                    <h3 className="text-sm font-bold text-red-700 mb-1">
+                                        {order.notifications[0].title}
+                                    </h3>
+                                    <p className="text-sm text-red-600 leading-relaxed">
+                                        {order.notifications[0].message}
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+                    )}
 
                     {/* INFO PEMESAN */}
                     <section>

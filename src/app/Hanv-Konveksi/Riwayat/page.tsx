@@ -62,6 +62,10 @@ export default async function RiwayatPage() {
         include: {
             items: true,
             personalData: true,
+            notifications: {
+                orderBy: { createdAt: "desc" },
+                take: 1,
+            },
         },
         orderBy: {
             createdAt: "desc",
@@ -141,6 +145,10 @@ export default async function RiwayatPage() {
                                 personalData: o.personalData.map((pd) => ({
                                     ...pd,
                                     fields: typeof pd.fields === 'string' ? JSON.parse(pd.fields) : (pd.fields as Record<string, string> | null),
+                                })),
+                                notifications: o.notifications.map((n) => ({
+                                    ...n,
+                                    createdAt: n.createdAt.toISOString(),
                                 })),
                             }))}
                         />

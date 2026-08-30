@@ -4,9 +4,7 @@ import { defuzzification } from "./defuzzification";
 import { evaluateRules } from "./rules";
 import { FuzzyInput, FuzzyResult } from "./types";
 
-/**
- * Menghitung persentase kelengkapan form utama
- */
+
 function calculateFormCompleteness(
     input: FuzzyInput,
     reasons: string[]
@@ -68,9 +66,7 @@ function calculatePersonalCompleteness(
     return total === 0 ? 100 : (filled / total) * 100;
 }
 
-/**
- * Evaluasi fuzzy
- */
+
 export function evaluateOrder(
     input: FuzzyInput
 ): FuzzyResult {
@@ -98,9 +94,6 @@ export function evaluateOrder(
     const result =
         defuzzification(rules);
 
-    /**
-     * Jika semua lengkap
-     */
 
     if (reasons.length === 0) {
 

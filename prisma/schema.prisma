@@ -25,6 +25,8 @@ model Order {
   kategori             String
   produk               String
   qtyMerch             Int?
+  bahan                String?
+  deadline             DateTime?
   status               OrderStatus    @default(PENDING)
   createdAt            DateTime       @default(now())
   updatedAt            DateTime       @updatedAt
@@ -38,6 +40,7 @@ model Order {
   user                 User?          @relation(fields: [userId], references: [id])
   items                OrderItem[]
   personalData         PersonalData[]
+  notifications Notification[]
 }
 
 model OrderItem {
@@ -77,6 +80,7 @@ model User {
   role      String   @default("user")
   createdAt DateTime @default(now())
   orders    Order[]
+  notifications Notification[] 
 }
 
 enum OrderStatus {
@@ -84,4 +88,29 @@ enum OrderStatus {
   APPROVED
   FINISHED
   REVISI
+  DITOLAK 
+}
+
+enum NotificationType {
+  ORDER_APPROVED
+  ORDER_REVISI
+  ORDER_DITOLAK
+  INFO
+}
+
+model Notification {
+  id        String            @id @default(cuid())
+  userId    String
+  orderId   String?
+  title     String
+  message   String
+  type      NotificationType  @default(INFO)
+  isRead    Boolean           @default(false)
+  createdAt DateTime          @default(now())
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([orderId])
 }

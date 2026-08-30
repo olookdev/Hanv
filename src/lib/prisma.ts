@@ -8,7 +8,7 @@ declare global {
     var prismaGlobal: undefined | ReturnType<typeof prismaClientSingleton>;
 }
 
-// Menggunakan globalThis agar instans tidak dibuat ulang saat Next.js reload (HMR)
+
 const prisma = globalThis.prismaGlobal ?? prismaClientSingleton();
 
 export default prisma;

@@ -1,8 +1,5 @@
-// src/lib/fuzzy/types.ts
 
-/**
- * Input yang diterima evaluator fuzzy
- */
+
 export interface FuzzyInput {
     order: {
         namaPemesan: string;
@@ -35,26 +32,22 @@ export interface FuzzyInput {
     }[];
 }
 
-/**
- * Nilai hasil preprocessing
- */
+// Nilai hasil preprocessing
+
 export interface FuzzyVariable {
     formCompleteness: number;
     personalCompleteness: number;
 }
 
-/**
- * Derajat keanggotaan
- */
+// Derajat keanggotaan
+
 export interface MembershipValue {
     rendah: number;
     sedang: number;
     tinggi: number;
 }
 
-/**
- * Rule fuzzy
- */
+// Rule
 export interface RuleResult {
     alpha: number;
     z: number;
@@ -64,9 +57,7 @@ export interface RuleResult {
     | "LAYAK_DIPROSES";
 }
 
-/**
- * Hasil akhir evaluator
- */
+// Hasil akhir evaluasi 
 export interface FuzzyResult {
     score: number;
 

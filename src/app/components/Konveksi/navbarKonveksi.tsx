@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import NotificationBell from "@/app/components/Konveksi/notificationBell";
 
 export default function NavbarKonveksi() {
     const [isOpen, setIsOpen] = useState(false);
@@ -159,13 +160,17 @@ export default function NavbarKonveksi() {
                                 <p className="bg-[#E96209] px-1 rounded-lg text-[#fafafa] text-[9px]">Baru</p>
                             </div>
                             {isLoggedIn ? (
-                                <button
-                                    type="button"
-                                    onClick={handleLogout}
-                                    className="rounded-full border border-[#E96209] px-3 py-1.5 text-sm font-semibold text-[#E96209] hover:bg-[#E96209] hover:text-white"
-                                >
-                                    Logout
-                                </button>
+
+                                <>
+                                    <NotificationBell />
+                                    <button
+                                        type="button"
+                                        onClick={handleLogout}
+                                        className="rounded-full border border-[#E96209] px-3 py-1.5 text-sm font-semibold text-[#E96209] hover:bg-[#E96209] hover:text-white"
+                                    >
+                                        Logout
+                                    </button>
+                                </>
                             ) : (
                                 <Link
                                     href="/Hanv-Konveksi/Login"

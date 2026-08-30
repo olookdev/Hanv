@@ -1,4 +1,4 @@
-// src/lib/fuzzy/rules.ts
+
 
 import {
     calculateMembership,
@@ -9,9 +9,7 @@ import {
 
 import { RuleResult } from "./types";
 
-/**
- * Menjalankan seluruh rule fuzzy
- */
+
 export function evaluateRules(
     formCompleteness: number,
     personalCompleteness: number

@@ -1,30 +1,5 @@
-// src/lib/fuzzy/membership.ts
-
 import { MembershipValue } from "./types";
 
-/**
- * Membership function
- * Domain : 0 - 100
- *
- * Rendah
- * Sedang
- * Tinggi
- *
- *           Tinggi
- *              /--------
- *             /
- *            /
- *
- *     Sedang
- *       /\
- *      /  \
- *     /    \
- *
- * Rendah
- * -------\
- *         \
- *          \
- */
 
 export function calculateMembership(value: number): MembershipValue {
     return {
@@ -38,19 +13,14 @@ export function calculateMembership(value: number): MembershipValue {
 
 export function rendah(x: number): number {
     if (x <= 40) return 1;
-
     if (x >= 70) return 0;
-
     return (70 - x) / (70 - 40);
 }
 
 export function sedang(x: number): number {
     if (x <= 40) return 0;
-
     if (x >= 90) return 0;
-
     if (x === 65) return 1;
-
     if (x > 40 && x < 65) {
         return (x - 40) / (65 - 40);
     }
@@ -66,15 +36,7 @@ export function tinggi(x: number): number {
     return (x - 70) / (100 - 70);
 }
 
-/* ===========================================================
-   OUTPUT TSUKAMOTO
-=========================================================== */
-
-/**
- * Output Tidak Layak
- *
- * monoton turun
- */
+// Output 
 
 export function zTidakLayak(alpha: number): number {
     return 60 - alpha * 30;
