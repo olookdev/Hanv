@@ -88,7 +88,7 @@ export default function SidebarAdmin() {
 
 
                     <nav className="space-y-6 px-3 pt-6">
-                        {/* KATEGORI: HANV KONVEKSI */}
+                        {/* KATEGRI: HANV KONVEKSI */}
                         <div>
                             <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-white/50">
                                 HANV Konveksi
