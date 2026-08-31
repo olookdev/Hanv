@@ -10,6 +10,9 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Hanv Apparel",
   description: "Hanv Apparel adalah platform e-commerce yang menyediakan berbagai produk fashion berkualitas tinggi, termasuk pakaian, aksesoris, dan perlengkapan gaya hidup. Temukan koleksi terbaru kami dan nikmati pengalaman berbelanja yang mudah dan menyenangkan.",
+  icons: {
+    icon: '/logo/logo.png', // Mengarah ke folder public/favicon.png
+  },
 };
 
 export default function RootLayout({
