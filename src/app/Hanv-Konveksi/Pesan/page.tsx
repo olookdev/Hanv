@@ -38,6 +38,17 @@ export default function Pesan() {
     const [longSleeve, setLongSleeve] = useState(defaultSizes);
     const [sleeveless, setSleeveless] = useState(defaultSizes);
 
+    const [confirmedShortSleeve, setConfirmedShortSleeve] =
+        useState(defaultSizes);
+
+    const [confirmedLongSleeve, setConfirmedLongSleeve] =
+        useState(defaultSizes);
+
+    const [confirmedSleeveless, setConfirmedSleeveless] =
+        useState(defaultSizes);
+
+    const [sizeConfirmed, setSizeConfirmed] = useState(false);
+
     const [jenisLengan, setJenisLengan] = useState<string[]>([]);
 
     const [customShort, setCustomShort] = useState<
@@ -140,25 +151,25 @@ export default function Pesan() {
         };
 
         if (jenisLengan.includes("Pendek")) {
-            appendSizes(shortSleeve, "Pendek");
+            appendSizes(confirmedShortSleeve, "Pendek");
             appendCustomSizes(customShort, "Pendek");
         }
 
         if (jenisLengan.includes("Panjang")) {
-            appendSizes(longSleeve, "Panjang");
+            appendSizes(confirmedLongSleeve, "Panjang");
             appendCustomSizes(customLong, "Panjang");
         }
 
         if (jenisLengan.includes("Bolong")) {
-            appendSizes(sleeveless, "Bolong");
+            appendSizes(confirmedSleeveless, "Bolong");
             appendCustomSizes(customSleeveless, "Bolong");
         }
 
         return rows;
     }, [
-        shortSleeve,
-        longSleeve,
-        sleeveless,
+        confirmedShortSleeve,
+        confirmedLongSleeve,
+        confirmedSleeveless,
         customShort,
         customLong,
         customSleeveless,
@@ -243,30 +254,56 @@ export default function Pesan() {
     useEffect(() => {
         if (!enablePersonalData) return;
 
-        if (isMerchs) {
-            setPersonalData(
-                Array.from({ length: qtyMerch }, (_, i) => ({
-                    itemIndex: i,
-                    fields: Object.fromEntries(
-                        columns.map(col => [col, ""])
-                    ),
-                    ukuran: null,
-                    lengan: null,
-                }))
-            );
-        } else {
-            setPersonalData(
-                generatedRows.map((row, i) => ({
+        setPersonalData((prev) => {
+            // =========================
+            // MERCHANDISE
+            // =========================
+            if (isMerchs) {
+                return Array.from({ length: qtyMerch }, (_, i) => {
+                    const oldItem = prev[i];
+
+                    return {
+                        itemIndex: i,
+                        ukuran: oldItem?.ukuran ?? null,
+                        lengan: oldItem?.lengan ?? null,
+                        fields: Object.fromEntries(
+                            columns.map((col) => [
+                                col,
+                                oldItem?.fields?.[col] ?? "",
+                            ])
+                        ),
+                    };
+                });
+            }
+
+            // =========================
+            // PAKAIAN
+            // =========================
+
+            return generatedRows.map((row, i) => {
+                const oldItem = prev[i];
+
+                return {
                     itemIndex: i,
                     ukuran: row.ukuran,
                     lengan: row.lengan,
+
                     fields: Object.fromEntries(
-                        columns.map(col => [col, ""])
+                        columns.map((col) => [
+                            col,
+                            oldItem?.fields?.[col] ?? "",
+                        ])
                     ),
-                }))
-            );
-        }
-    }, [generatedRows, qtyMerch, enablePersonalData, isMerchs, columns,]);
+                };
+            });
+        });
+    }, [
+        generatedRows,
+        qtyMerch,
+        enablePersonalData,
+        isMerchs,
+        columns,
+    ]);
 
     const updatePersonalData = (
         index: number,
@@ -438,6 +475,11 @@ export default function Pesan() {
         setLongSleeve({ ...defaultSizes });
         setSleeveless({ ...defaultSizes });
 
+        setConfirmedShortSleeve({ ...defaultSizes });
+        setConfirmedLongSleeve({ ...defaultSizes });
+        setConfirmedSleeveless({ ...defaultSizes });
+        setSizeConfirmed(false);
+
         // Ukuran custom
         setCustomShort([]);
         setCustomLong([]);
@@ -498,6 +540,15 @@ export default function Pesan() {
             setIsSubmitting(false);
         }
     };
+
+    const confirmSizes = () => {
+        setConfirmedShortSleeve({ ...shortSleeve });
+        setConfirmedLongSleeve({ ...longSleeve });
+        setConfirmedSleeveless({ ...sleeveless });
+
+        setSizeConfirmed(true);
+    };
+
 
     return (
         <>
@@ -837,6 +888,16 @@ export default function Pesan() {
                                             total={totalBolong}
                                         />
                                     )}
+                                </div>
+                                <div className="mt-5 flex justify-end">
+                                    <button
+                                        type="button"
+                                        onClick={confirmSizes}
+                                        className="flex items-center gap-2 rounded-xl bg-[#E96209] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#c9530a] hover:scale-105"
+                                    >
+                                        <CheckCircle2 className="w-4 h-4" />
+                                        Konfirmasi Ukuran
+                                    </button>
                                 </div>
                             </>
                         )}
