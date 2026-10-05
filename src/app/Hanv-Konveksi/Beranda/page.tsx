@@ -71,7 +71,7 @@ export default function Beranda() {
         },
         {
             id: 4,
-            description: "Gratis Konsultasi",
+            description: "Konsultasi Gratis",
             Icon: Speech,
         },
         {
