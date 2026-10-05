@@ -76,7 +76,7 @@ export default function Beranda() {
         },
         {
             id: 5,
-            description: "Gratis Desain",
+            description: "Desain Gratis",
             Icon: Wallpaper,
         },
         {
